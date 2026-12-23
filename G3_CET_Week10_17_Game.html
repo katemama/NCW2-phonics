@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地下王國單字大冒險 (Week 10–17 單字意思與應用遊戲)</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --bg: #f0fdfa;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 18px;
+    background: linear-gradient(180deg, #ecfeff 0%, #f0fdfa 50%, #fefce8 100%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: white;
+    padding: 24px 20px;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.25);
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 1.02rem;
+    opacity: 0.95;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    border: 2px solid #ccfbf1;
+  }
+
+  .stats {
+    display: flex;
+    gap: 16px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: #0f172a;
+  }
+
+  .stat-pill {
+    background: #f1f5f9;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .stat-pill.score { background: #fef3c7; color: #b45309; }
+  .stat-pill.streak { background: #dcfce7; color: #15803d; }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-sm {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #1e293b;
+    transition: all 0.15s;
+    font-size: 0.92rem;
+  }
+  .btn-sm:hover { transform: translateY(-1px); background: #cbd5e1; }
+  .btn-sm.active-sound { background: #ccfbf1; color: #0f766e; }
+
+  /* 週次選擇 */
+  .week-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .week-chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid #99f6e4;
+    background: white;
+    color: #0f766e;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.95rem;
+  }
+  .week-chip:hover { background: #f0fdfa; }
+  .week-chip.active {
+    background: #0f766e;
+    color: white;
+    border-color: #0f766e;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+  }
+
+  /* 遊戲模式分頁 */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .mode-btn {
+    padding: 14px 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    background: white;
+    color: #334155;
+    font-weight: 800;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .mode-btn span {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+  }
+  .mode-btn:hover { border-color: var(--primary); }
+  .mode-btn.active {
+    background: #0f172a;
+    color: white;
+    border-color: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
+  }
+
+  .panel {
+    display: none;
+    background: white;
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    border: 2px solid #e2e8f0;
+  }
+  .panel.active { display: block; }
+
+  /* 題目卡片 */
+  .progress-wrap {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #f59e0b);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  .badge-week {
+    background: var(--accent-light);
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  .q-main {
+    text-align: center;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 18px;
+    border: 2px dashed #cbd5e1;
+    margin-bottom: 20px;
+  }
+
+  .q-word {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #0f766e;
+    margin: 6px 0;
+  }
+
+  .q-sentence {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.6;
+    margin: 10px 0;
+  }
+
+  .blank {
+    display: inline-block;
+    min-width: 110px;
+    border-bottom: 4px solid var(--accent);
+    color: var(--accent);
+    padding: 0 8px;
+    font-weight: 900;
+  }
+
+  .q-zh-hint {
+    font-size: 1.05rem;
+    color: #475569;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .speak-btn {
+    margin-top: 8px;
+    background: #ccfbf1;
+    color: #0f766e;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .speak-btn:hover { background: #99f6e4; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .opt-btn {
+    padding: 18px 16px;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 16px;
+    background: white;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0fdfa;
+    transform: translateY(-2px);
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: #14532d;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: #7f1d1d;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback-box.ok {
+    display: block;
+    background: var(--correct-bg);
+    color: #14532d;
+    border: 2px solid #86efac;
+  }
+  .feedback-box.no {
+    display: block;
+    background: var(--wrong-bg);
+    color: #7f1d1d;
+    border: 2px solid #fca5a5;
+  }
+
+  .next-row {
+    text-align: center;
+    margin-top: 18px;
+  }
+
+  .primary-btn {
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 32px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    transition: transform 0.15s;
+  }
+  .primary-btn:hover { transform: scale(1.03); }
+
+  /* 連連看配對遊戲 */
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .match-card {
+    padding: 16px;
+    border-radius: 14px;
+    border: 2.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .match-card:hover:not(.matched) { border-color: #0d9488; background: #f0fdfa; }
+  .match-card.selected {
+    border-color: #d97706;
+    background: #fef3c7;
+    transform: scale(1.03);
+  }
+  .match-card.matched {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #15803d;
+    opacity: 0.65;
+    cursor: default;
+  }
+  .match-card.shake {
+    border-color: #dc2626;
+    background: #fee2e2;
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* 單字探索圖鑑 */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .g-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    transition: border-color 0.2s;
+  }
+  .g-card:hover { border-color: #0d9488; background: #ffffff; }
+  .g-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .g-word {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f766e;
+  }
+  .g-pos {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .g-zh {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .g-scene {
+    font-size: 0.92rem;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .g-ex {
+    font-size: 0.96rem;
+    color: #334155;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* 結算畫面 */
+  .result-box {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .stars {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+    .options-grid { grid-template-columns: 1fr; }
+    .glossary-grid { grid-template-columns: 1fr; }
+    .q-word { font-size: 2rem; }
+    .q-sentence { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🕳️ 地下王國單字大冒險</h1>
+    <p>Week 10–17《The Underground Crowd》｜搞懂每個單字的「意思」與「怎麼用」</p>
+  </header>
+
+  <div class="top-bar">
+    <div class="stats">
+      <div class="stat-pill score">⭐ 總分：<span id="totalScore">0</span></div>
+      <div class="stat-pill streak">🔥 連勝：<span id="streakCount">0</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn-sm active-sound" id="soundToggle" onclick="toggleSound()">🔊 音效：開</button>
+    </div>
+  </div>
+
+  <div class="week-bar" id="weekBar">
+    <button class="week-chip active" onclick="selectWeek('all', this)">全部挑戰 (W10–17)</button>
+    <button class="week-chip" onclick="selectWeek('w10', this)">Week 10 (13字)</button>
+    <button class="week-chip" onclick="selectWeek('w11', this)">Week 11 (10字)</button>
+    <button class="week-chip" onclick="selectWeek('w12_13', this)">Week 12&amp;13 (6字)</button>
+    <button class="week-chip" onclick="selectWeek('w14_15', this)">Week 14&amp;15 (10字)</button>
+    <button class="week-chip" onclick="selectWeek('w16_17', this)">Week 16&amp;17 (10字)</button>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="switchMode('meaning', this)">
+      <span>🎯</span>意思猜猜樂
+    </button>
+    <button class="mode-btn" onclick="switchMode('context', this)">
+      <span>✍️</span>情境填空王
+    </button>
+    <button class="mode-btn" onclick="switchMode('match', this)">
+      <span>🧩</span>配對連連看
+    </button>
+    <button class="mode-btn" onclick="switchMode('glossary', this)">
+      <span>📖</span>單字小圖鑑
+    </button>
+  </div>
+
+  <!-- 模式 1：意思猜猜樂 -->
+  <div id="panel-meaning" class="panel active">
+    <div class="progress-wrap"><div class="progress-bar" id="m-progress"></div></div>
+    <div id="m-game">
+      <div class="q-meta">
+        <span>第 <span id="m-idx">1</span> / <span id="m-total">10</span> 題</span>
+        <span class="badge-week" id="m-week">Week 10</span>
+      </div>
+      <div class="q-main">
+        <div style="font-size:0.95rem; color:#64748b; font-weight:700;">這個英文單字是什麼意思？</div>
+        <div class="q-word" id="m-word">underground</div>
+        <div style="color:#475569; font-weight:700;" id="m-ipa">/ˈʌndɚˌgraʊnd/</div>
+        <button class="speak-btn" onclick="speakWord(mQuestions[mIdx].word)">🔊 聽發音</button>
+      </div>
+      <div class="options-grid" id="m-options"></div>
+      <div class="feedback-box" id="m-feedback"></div>
+      <div class="next-row">
+        <button class="primary-btn" id="m-next" style="display:none;" onclick="nextMeaning()">下一題 ➔</button>
+      </div>
+    </div>
+    <div id="m-result" class="result-box" style="display:none;"></div>
+  </div>
+
+  <!-- 模式 2：情境填空王 -->
+  <div id="panel-context" class="panel">
+    <div class="progress-wrap"><div class="progress-bar" id="c-progress"></div></div>
+    <div id="c-game">
+      <div class="q-meta">
+        <span>第 <span id="c-idx">1</span> / <span id="c-total">10</span> 題</span>
+        <span class="badge-week" id="c-week">Week 10</span>
+      </div>
+      <div class="q-main">
+        <div style="font-size:0.95rem; color:#64748b; font-weight:700;">請選出最適合填入空格的單字！</div>
+        <div class="q-sentence" id="c-sentence"></div>
+        <div class="q-zh-hint" id="c-hint"></div>
+        <button class="speak-btn" onclick="speakWord(cQuestions[cIdx].full)">🔊 朗讀完整句子</button>
+      </div>
+      <div class="options-grid" id="c-options"></div>
+      <div class="feedback-box" id="c-feedback"></div>
+      <div class="next-row">
+        <button class="primary-btn" id="c-next" style="display:none;" onclick="nextContext()">下一題 ➔</button>
+      </div>
+    </div>
+    <div id="c-result" class="result-box" style="display:none;"></div>
+  </div>
+
+  <!-- 模式 3：配對連連看 -->
+  <div id="panel-match" class="panel">
+    <div class="q-meta">
+      <span>把左邊的英文單字和右邊的中文意思配在一起！（每回合 6 組）</span>
+      <span id="match-progress" style="color:#0f766e;">完成：0 / 6</span>
+    </div>
+    <div class="match-board" id="matchBoard">
+      <div class="match-col" id="matchEn"></div>
+      <div class="match-col" id="matchZh"></div>
+    </div>
+    <div id="matchFeedback" style="text-align:center; margin-top:18px; font-weight:800; font-size:1.15rem; min-height:28px;"></div>
+    <div class="next-row">
+      <button class="primary-btn" onclick="initMatch()">🔄 換一組新的挑戰</button>
+    </div>
+  </div>
+
+  <!-- 模式 4：單字小圖鑑 -->
+  <div id="panel-glossary" class="panel">
+    <div style="margin-bottom:10px; font-weight:700; color:#475569;">
+      💡 點擊喇叭聽發音，看看每個單字「用在什麼地方」與例句！
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</div>
+
+<script>
+// 單字資料庫（完整收錄 Week 10 到 Week 17，共 49 字）
+const vocabData = [
+  // Week 10 (13 words)
+  { week: "w10", weekLabel: "Week 10", word: "underground", pos: "adv./adj.", ipa: "/ˈʌndɚˌgraʊnd/", zh: "地下的、在地下", scene: "常用在：地底動物的家、地鐵、地下隧道", ex: "Some animals build ____ homes to stay safe.", exZh: "有些動物在「地下」築巢來保持安全。" },
+  { week: "w10", weekLabel: "Week 10", word: "dig", pos: "v. (過去式 dug)", ipa: "/dɪg/", zh: "挖掘", scene: "常用在：挖洞、挖沙子、找東西", ex: "The dog likes to ____ a hole in the yard.", exZh: "這隻狗喜歡在院子裡「挖」洞。" },
+  { week: "w10", weekLabel: "Week 10", word: "burrow", pos: "n./v.", ipa: "/ˈbɝo/", zh: "地洞、挖洞穴", scene: "常用在：兔子、鼴鼠在地底挖的洞", ex: "The rabbit can ____ under the ground to make a home.", exZh: "兔子可以在地底「挖洞」做家。" },
+  { week: "w10", weekLabel: "Week 10", word: "tunnel", pos: "n.", ipa: "/ˈtʌnḷ/", zh: "隧道、地道", scene: "常用在：火車穿過山洞、地下通道", ex: "The train went through a long ____ under the mountain.", exZh: "火車穿過山底下一條很長的「隧道」。" },
+  { week: "w10", weekLabel: "Week 10", word: "crowd", pos: "n.", ipa: "/kraʊd/", zh: "人群、群眾", scene: "常用在：排隊的人潮、演唱會很多人的地方", ex: "A large ____ of people waited outside the restaurant.", exZh: "一大「群」人在餐廳外面排隊。" },
+  { week: "w10", weekLabel: "Week 10", word: "especially", pos: "adv.", ipa: "/ɪˈspɛʃəli/", zh: "尤其、特別", scene: "常用在：在一群東西裡挑出最喜歡的那一個", ex: "I like all fruits, and I ____ like sweet strawberries.", exZh: "我喜歡所有水果，「尤其」喜歡甜草莓。" },
+  { week: "w10", weekLabel: "Week 10", word: "nature", pos: "n.", ipa: "/ˈnetʃɚ/", zh: "大自然、自然", scene: "常用在：森林、山川、樹木和野生動物", ex: "We went to the forest to enjoy ____ and see birds.", exZh: "我們去森林享受「大自然」和看小鳥。" },
+  { week: "w10", weekLabel: "Week 10", word: "rich", pos: "adj.", ipa: "/rɪtʃ/", zh: "豐富的、富有的", scene: "常用在：肥沃的土壤、富有的人、營養豐富", ex: "The farmer planted vegetables in ____ soil.", exZh: "農夫把蔬菜種在「肥沃的」土壤裡。" },
+  { week: "w10", weekLabel: "Week 10", word: "nutrient", pos: "n.", ipa: "/ˈnutriənt/", zh: "養分、營養物", scene: "常用在：食物或泥土裡幫助生物長大的東西", ex: "Plants get ____ from the soil to grow tall.", exZh: "植物從泥土吸收「養分」來長高。" },
+  { week: "w10", weekLabel: "Week 10", word: "section", pos: "n.", ipa: "/ˈsɛkʃən/", zh: "部分、區段", scene: "常用在：把橘子分成一瓣瓣、把房間分區", ex: "Cut the orange into small ____ for everyone.", exZh: "把橘子切成小「塊/部分」分給大家。" },
+  { week: "w10", weekLabel: "Week 10", word: "mammal", pos: "n.", ipa: "/ˈmæmḷ/", zh: "哺乳動物", scene: "常用在：狗、貓、兔子、人類等有毛髮並喝母奶的動物", ex: "A rabbit is a furry ____ that feeds milk to its babies.", exZh: "兔子是會餵小寶寶喝奶的「哺乳動物」。" },
+  { week: "w10", weekLabel: "Week 10", word: "muscle", pos: "n.", ipa: "/ˈmʌsḷ/", zh: "肌肉", scene: "常用在：運動後變得更強壯的地方、身體力氣來源", ex: "After weeks of exercise, Mark has stronger ____.", exZh: "運動好幾週後，馬克有更強壯的「肌肉」。" },
+  { week: "w10", weekLabel: "Week 10", word: "shovel", pos: "n./v.", ipa: "/ˈʃʌvḷ/", zh: "鏟子、用鏟子挖", scene: "常用在：鏟土、鏟雪、海邊玩沙的工具", ex: "I used a ____ to dig a hole for the little tree.", exZh: "我用「鏟子」挖了一個洞來種小樹。" },
+
+  // Week 11 (10 words)
+  { week: "w11", weekLabel: "Week 11", word: "cover", pos: "v./n.", ipa: "/ˈkʌvɚ/", zh: "覆蓋、遮蔽", scene: "常用在：蓋被子、蓋鍋蓋、落葉鋪滿地面", ex: "Fall leaves ____ the ground in the park.", exZh: "秋天的落葉「覆蓋」了公園的地面。" },
+  { week: "w11", weekLabel: "Week 11", word: "tiny", pos: "adj.", ipa: "/ˈtaɪni/", zh: "微小的、極小的", scene: "常用在：形容螞蟻、小種子、非常小的東西", ex: "A ____ ant is carrying a crumb of bread.", exZh: "一隻「微小的」螞蟻正在搬麵包屑。" },
+  { week: "w11", weekLabel: "Week 11", word: "hide", pos: "v. (過去式 hid)", ipa: "/haɪd/", zh: "躲藏、隱藏", scene: "常用在：玩捉迷藏、動物躲開天敵", ex: "Small animals ____ under rocks from danger.", exZh: "小動物會「躲藏」在石頭下面避開危險。" },
+  { week: "w11", weekLabel: "Week 11", word: "predator", pos: "n.", ipa: "/ˈprɛdətɚ/", zh: "掠食者、捕食者", scene: "常用在：老鷹、狐狸等會獵捕其他動物的生物", ex: "An owl is a ____ that hunts mice at night.", exZh: "貓頭鷹是晚上會抓老鼠的「掠食者」。" },
+  { week: "w11", weekLabel: "Week 11", word: "dead", pos: "adj.", ipa: "/dɛd/", zh: "死的、枯死的", scene: "常用在：枯葉、枯木、不再活著的生物", ex: "Worms help turn ____ leaves into good soil.", exZh: "蚯蚓幫忙把「枯死的」樹葉變成好泥土。" },
+  { week: "w11", weekLabel: "Week 11", word: "important", pos: "adj.", ipa: "/ɪmˈpɔrtənt/", zh: "重要的", scene: "常用在：形容水、健康、家人等不可或缺的事", ex: "Drinking enough water is very ____ for our health.", exZh: "喝足夠的水對健康非常「重要」。" },
+  { week: "w11", weekLabel: "Week 11", word: "waste", pos: "n./v.", ipa: "/west/", zh: "廢棄物、浪費", scene: "常用在：不要浪費食物、動物排泄物/垃圾", ex: "Please do not ____ food or water.", exZh: "請不要「浪費」食物或水。" },
+  { week: "w11", weekLabel: "Week 11", word: "hatch", pos: "v.", ipa: "/hætʃ/", zh: "孵化", scene: "常用在：小鳥、小雞、蟲子從蛋裡破殼而出", ex: "Baby birds will ____ from the eggs soon.", exZh: "小鳥很快就會從蛋裡「孵化」出來。" },
+  { week: "w11", weekLabel: "Week 11", word: "surface", pos: "n.", ipa: "/ˈsɝfɪs/", zh: "表面", scene: "常用在：地面表層、水面、桌子表面", ex: "Moles come up to the ____ only sometimes.", exZh: "鼴鼠只有偶爾會跑到地面「表面」。" },
+  { week: "w11", weekLabel: "Week 11", word: "spend", pos: "v. (過去式 spent)", ipa: "/spɛnd/", zh: "花費、度過", scene: "常用在：花時間陪家人、花錢買東西", ex: "I like to ____ time reading with my family.", exZh: "我喜歡「花」時間和家人一起看書。" },
+
+  // Week 12&13 (6 words)
+  { week: "w12_13", weekLabel: "Week 12&13", word: "nearly", pos: "adv.", ipa: "/ˈnɪrli/", zh: "幾乎、差不多", scene: "常用在：時間快到了、快寫完了（接近 100%）", ex: "It is ____ eight o'clock, so let's go to school!", exZh: "「幾乎」八點了，我們去上學吧！" },
+  { week: "w12_13", weekLabel: "Week 12&13", word: "blind", pos: "adj.", ipa: "/blaɪnd/", zh: "瞎的、看不見的", scene: "常用在：形容地底動物幾乎看不見東西", ex: "Many underground worms are ____ and cannot see.", exZh: "許多地底的蟲是「看不見的」。" },
+  { week: "w12_13", weekLabel: "Week 12&13", word: "instead of", pos: "prep.", ipa: "/ɪnˈstɛd ʌv/", zh: "而不是", scene: "常用在：選擇 A 不選 B 的時候", ex: "I drank milk ____ juice this morning.", exZh: "我今天早上喝牛奶，「而不是」果汁。" },
+  { week: "w12_13", weekLabel: "Week 12&13", word: "sense", pos: "n./v.", ipa: "/sɛns/", zh: "感官、感覺", scene: "常用在：視覺、嗅覺、聽覺、觸覺等五官", ex: "Dogs have a very strong ____ of smell.", exZh: "狗狗有非常敏銳的嗅覺「感官」。" },
+  { week: "w12_13", weekLabel: "Week 12&13", word: "meal", pos: "n.", ipa: "/mil/", zh: "一餐、餐點", scene: "常用在：早餐、午餐、晚餐", ex: "Breakfast is the first ____ of the day.", exZh: "早餐是一天當中的第一「餐」。" },
+  { week: "w12_13", weekLabel: "Week 12&13", word: "throughout", pos: "prep.", ipa: "/θruˈaʊt/", zh: "貫穿、遍及", scene: "常用在：從頭到尾、整個冬天、世界各地", ex: "Some animals sleep ____ the cold winter.", exZh: "有些動物在「整個」寒冷的冬天都在睡覺。" },
+
+  // Week 14&15 (10 words)
+  { week: "w14_15", weekLabel: "Week 14&15", word: "hunt", pos: "v.", ipa: "/hʌnt/", zh: "獵捕、搜尋", scene: "常用在：獅子捕獵、動物找食物", ex: "Foxes ____ for small animals at night.", exZh: "狐狸在晚上會「獵捕」小動物。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "area", pos: "n.", ipa: "/ˈɛriə/", zh: "地區、區域", scene: "常用在：遊戲區、住宅區、森林某一片地", ex: "This ____ of the park is for kids to play.", exZh: "公園的這個「區域」是給小朋友玩的。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "endangered", pos: "adj.", ipa: "/ɪnˈdendʒɚd/", zh: "瀕臨絕種的", scene: "常用在：數量非常稀少、快消失的動物", ex: "We must protect ____ animals like pandas.", exZh: "我們必須保護像熊貓一樣「瀕臨絕種的」動物。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "as if", pos: "idiom", ipa: "/əz ɪf/", zh: "彷彿、好像", scene: "常用在：比喻看起來很像某種情況", ex: "It looks ____ it is going to rain soon.", exZh: "看起來「好像」快要下雨了。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "about", pos: "adv./prep.", ipa: "/əˈbaʊt/", zh: "關於、大約", scene: "常用在：談論某件事、大約多少數量", ex: "This book is ____ animals that live underground.", exZh: "這本書是「關於」住在地底的動物。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "partly", pos: "adv.", ipa: "/ˈpɑrtli/", zh: "部分地", scene: "常用在：不是全部，只有一部分（如多雲時晴）", ex: "The sky is ____ cloudy this afternoon.", exZh: "今天下午的天空是「部分」多雲的。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "treeless", pos: "adj.", ipa: "/ˈtriləs/", zh: "沒有樹木的", scene: "常用在：草原、沙漠等看不到樹的地方", ex: "The prairie dog lives on a wide, ____ plain.", exZh: "草原犬鼠住在寬廣且「沒有樹木的」平原上。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "form", pos: "n./v.", ipa: "/fɔrm/", zh: "形狀、形式、形成", scene: "常用在：雲朵的形狀、水變成冰的形式", ex: "Ice is the solid ____ of water.", exZh: "冰是水的固體「形式」。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "inch", pos: "n.", ipa: "/ɪntʃ/", zh: "英吋", scene: "常用在：量尺上的長度單位（約 2.54 公分）", ex: "The tiny bug is only one ____ long.", exZh: "這隻小蟲只有一「英吋」長。" },
+  { week: "w14_15", weekLabel: "Week 14&15", word: "sign", pos: "n.", ipa: "/saɪn/", zh: "跡象、標誌", scene: "常用在：路標、腳印等代表某件事的線索", ex: "Footprints in the mud are a ____ of an animal.", exZh: "泥土裡的腳印是動物經過的「跡象」。" },
+
+  // Week 16&17 (10 words)
+  { week: "w16_17", weekLabel: "Week 16&17", word: "distance", pos: "n.", ipa: "/ˈdɪstəns/", zh: "距離", scene: "常用在：家到學校有多遠、兩點之間", ex: "It is a short ____ from my house to the park.", exZh: "從我家到公園的「距離」很短。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "during", pos: "prep.", ipa: "/ˈdʊrɪŋ/", zh: "在……期間", scene: "常用在：下課期間、暑假期間、上課時", ex: "We play soccer with friends ____ recess.", exZh: "我們在下課「期間」和朋友踢足球。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "bright", pos: "adj.", ipa: "/braɪt/", zh: "明亮的、聰明的", scene: "常用在：陽光很亮、燈光、形容人很聰明", ex: "The sun is very ____ today, so wear sunglasses.", exZh: "今天太陽很「明亮」，所以要戴太陽眼鏡。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "chemical", pos: "n./adj.", ipa: "/ˈkɛmɪkḷ/", zh: "化學物質、化學的", scene: "常用在：清潔劑、動物發出的氣味物質", ex: "Some bugs spray a ____ to stay safe.", exZh: "有些蟲會噴出「化學物質」來保護自己。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "active", pos: "adj.", ipa: "/ˈæktɪv/", zh: "活躍的、積極的", scene: "常用在：愛運動的人、晚上活動力強的動物", ex: "Owls are very ____ at night.", exZh: "貓頭鷹在晚上非常「活躍」。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "eyesight", pos: "n.", ipa: "/ˈaɪˌsaɪt/", zh: "視力", scene: "常用在：眼睛看得清不清楚", ex: "Eagles have amazing ____ to see far away.", exZh: "老鷹有很棒的「視力」，可以看得很遠。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "benefit", pos: "n./v.", ipa: "/ˈbɛnəfɪt/", zh: "好處、益處", scene: "常用在：運動或吃蔬菜對身體的優點", ex: "One ____ of exercise is getting stronger.", exZh: "運動的一個「好處」是變得更強壯。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "survive", pos: "v.", ipa: "/sɚˈvaɪv/", zh: "生存、存活", scene: "常用在：在寒冷冬天或惡劣環境活下來", ex: "Polar bears need thick fur to ____ in the cold.", exZh: "北極熊需要厚毛皮才能在寒冷中「生存」。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "adult", pos: "n./adj.", ipa: "/əˈdʌlt/", zh: "成人、成年的", scene: "常用在：爸爸媽媽等已經長大的人或動物", ex: "Ask an ____ for help if you get lost.", exZh: "如果迷路了，請找「大人」幫忙。" },
+  { week: "w16_17", weekLabel: "Week 16&17", word: "closely", pos: "adv.", ipa: "/ˈklosli/", zh: "仔細地、密切地", scene: "常用在：仔細觀察、認真看細節", ex: "Look ____ at the picture to find the hidden cat.", exZh: "「仔細地」看這張圖，找出藏起來的貓。" }
+];
+
+let selectedWeek = 'all';
+let currentMode = 'meaning';
+let totalScore = 0;
+let streak = 0;
+let soundOn = true;
+let audioCtx = null;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(freq, dur, type='sine') {
+  if (!soundOn) return;
+  try {
+    const ctx = getCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function sfxGood() {
+  playTone(523.25, 0.12);
+  setTimeout(() => playTone(659.25, 0.18), 90);
+}
+function sfxBad() {
+  playTone(220, 0.25, 'sawtooth');
+}
+function sfxWin() {
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.2), i * 110));
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const btn = document.getElementById('soundToggle');
+  btn.textContent = soundOn ? '🔊 音效：開' : '🔇 音效：關';
+  btn.classList.toggle('active-sound', soundOn);
+}
+
+function speakWord(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  window.speechSynthesis.speak(u);
+}
+
+function addScore(ok) {
+  if (ok) {
+    streak++;
+    totalScore += 10 + (streak >= 3 ? 5 : 0);
+    sfxGood();
+  } else {
+    streak = 0;
+    sfxBad();
+  }
+  document.getElementById('totalScore').textContent = totalScore;
+  document.getElementById('streakCount').textContent = streak;
+}
+
+function getPool() {
+  return selectedWeek === 'all' ? vocabData : vocabData.filter(v => v.week === selectedWeek);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function selectWeek(wk, btn) {
+  selectedWeek = wk;
+  document.querySelectorAll('.week-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  refreshCurrentMode();
+}
+
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + mode).classList.add('active');
+  refreshCurrentMode();
+}
+
+function refreshCurrentMode() {
+  if (currentMode === 'meaning') initMeaning();
+  if (currentMode === 'context') initContext();
+  if (currentMode === 'match') initMatch();
+  if (currentMode === 'glossary') renderGlossary();
+}
+
+// ===== 模式 1：意思猜猜樂 =====
+let mQuestions = [], mIdx = 0, mCorrect = 0, mAnswered = false;
+
+function initMeaning() {
+  const pool = shuffle(getPool());
+  mQuestions = pool.slice(0, Math.min(10, pool.length));
+  mIdx = 0; mCorrect = 0;
+  document.getElementById('m-game').style.display = 'block';
+  document.getElementById('m-result').style.display = 'none';
+  document.getElementById('m-total').textContent = mQuestions.length;
+  renderMeaning();
+}
+
+function renderMeaning() {
+  mAnswered = false;
+  const q = mQuestions[mIdx];
+  document.getElementById('m-idx').textContent = mIdx + 1;
+  document.getElementById('m-week').textContent = q.weekLabel;
+  document.getElementById('m-word').textContent = q.word;
+  document.getElementById('m-ipa').textContent = q.ipa + '  (' + q.pos + ')';
+  document.getElementById('m-progress').style.width = ((mIdx) / mQuestions.length * 100) + '%';
+  document.getElementById('m-feedback').className = 'feedback-box';
+  document.getElementById('m-next').style.display = 'none';
+
+  const distractors = shuffle(vocabData.filter(v => v.word !== q.word)).slice(0, 3).map(v => v.zh);
+  const opts = shuffle([q.zh, ...distractors]);
+
+  const box = document.getElementById('m-options');
+  box.innerHTML = '';
+  opts.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (mAnswered) return;
+      mAnswered = true;
+      const ok = opt === q.zh;
+      if (ok) { b.classList.add('correct'); mCorrect++; }
+      else {
+        b.classList.add('wrong');
+        [...box.children].forEach(c => { if (c.textContent === q.zh) c.classList.add('correct'); });
+      }
+      addScore(ok);
+      const fb = document.getElementById('m-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = `${ok ? '🎉 答對了！' : '💡 正確意思是：<strong>' + q.zh + '</strong>'}<br>📌 ${q.scene}<br>📝 例句：${q.ex.replace('____', '<strong>' + q.word + '</strong>')}（${q.exZh}）`;
+      document.getElementById('m-next').style.display = 'inline-block';
+      document.getElementById('m-next').textContent = (mIdx < mQuestions.length - 1) ? '下一題 ➔' : '看成績 🏁';
+    };
+    box.appendChild(b);
+  });
+}
+
+function nextMeaning() {
+  if (mIdx < mQuestions.length - 1) { mIdx++; renderMeaning(); }
+  else {
+    sfxWin();
+    document.getElementById('m-progress').style.width = '100%';
+    document.getElementById('m-game').style.display = 'none';
+    const r = document.getElementById('m-result');
+    const ratio = mCorrect / mQuestions.length;
+    const stars = ratio >= 0.9 ? '⭐⭐⭐' : ratio >= 0.6 ? '⭐⭐' : '⭐';
+    r.innerHTML = `<div class="stars">${stars}</div><h2>挑戰完成！答對 ${mCorrect} / ${mQuestions.length} 題</h2><p style="color:#475569;">做得好！可以再玩一次或挑戰其他模式喔！</p><button class="primary-btn" onclick="initMeaning()">🔄 再玩一輪</button>`;
+    r.style.display = 'block';
+  }
+}
+
+// ===== 模式 2：情境填空王 =====
+let cQuestions = [], cIdx = 0, cCorrect = 0, cAnswered = false;
+
+function initContext() {
+  const pool = shuffle(getPool());
+  cQuestions = pool.slice(0, Math.min(10, pool.length)).map(v => ({
+    ...v,
+    full: v.ex.replace('____', v.word)
+  }));
+  cIdx = 0; cCorrect = 0;
+  document.getElementById('c-game').style.display = 'block';
+  document.getElementById('c-result').style.display = 'none';
+  document.getElementById('c-total').textContent = cQuestions.length;
+  renderContext();
+}
+
+function renderContext() {
+  cAnswered = false;
+  const q = cQuestions[cIdx];
+  document.getElementById('c-idx').textContent = cIdx + 1;
+  document.getElementById('c-week').textContent = q.weekLabel;
+  document.getElementById('c-sentence').innerHTML = q.ex.replace('____', '<span class="blank" id="c-blank">?</span>');
+  document.getElementById('c-hint').textContent = '中文提示：' + q.exZh;
+  document.getElementById('c-progress').style.width = ((cIdx) / cQuestions.length * 100) + '%';
+  document.getElementById('c-feedback').className = 'feedback-box';
+  document.getElementById('c-next').style.display = 'none';
+
+  const distractors = shuffle(vocabData.filter(v => v.word !== q.word)).slice(0, 3).map(v => v.word);
+  const opts = shuffle([q.word, ...distractors]);
+
+  const box = document.getElementById('c-options');
+  box.innerHTML = '';
+  opts.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (cAnswered) return;
+      cAnswered = true;
+      const ok = opt === q.word;
+      document.getElementById('c-blank').textContent = q.word;
+      if (ok) { b.classList.add('correct'); cCorrect++; }
+      else {
+        b.classList.add('wrong');
+        [...box.children].forEach(c => { if (c.textContent === q.word) c.classList.add('correct'); });
+      }
+      addScore(ok);
+      const fb = document.getElementById('c-feedback');
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = `${ok ? '🌟 超棒的！' : '💪 答案是：<strong>' + q.word + '</strong>（' + q.zh + '）'}<br>📌 ${q.scene}`;
+      document.getElementById('c-next').style.display = 'inline-block';
+      document.getElementById('c-next').textContent = (cIdx < cQuestions.length - 1) ? '下一題 ➔' : '看成績 🏁';
+    };
+    box.appendChild(b);
+  });
+}
+
+function nextContext() {
+  if (cIdx < cQuestions.length - 1) { cIdx++; renderContext(); }
+  else {
+    sfxWin();
+    document.getElementById('c-progress').style.width = '100%';
+    document.getElementById('c-game').style.display = 'none';
+    const r = document.getElementById('c-result');
+    const ratio = cCorrect / cQuestions.length;
+    const stars = ratio >= 0.9 ? '⭐⭐⭐' : ratio >= 0.6 ? '⭐⭐' : '⭐';
+    r.innerHTML = `<div class="stars">${stars}</div><h2>情境填空完成！答對 ${cCorrect} / ${cQuestions.length} 題</h2><p style="color:#475569;">你越來越會把單字用在對的句子裡囉！</p><button class="primary-btn" onclick="initContext()">🔄 再挑戰一次</button>`;
+    r.style.display = 'block';
+  }
+}
+
+// ===== 模式 3：配對連連看 =====
+let matchSelectedEn = null, matchSelectedZh = null, matchedCount = 0;
+
+function initMatch() {
+  matchSelectedEn = null; matchSelectedZh = null; matchedCount = 0;
+  document.getElementById('matchFeedback').textContent = '';
+  const items = shuffle(getPool()).slice(0, 6);
+  document.getElementById('match-progress').textContent = `完成：0 / ${items.length}`;
+
+  const enCol = document.getElementById('matchEn');
+  const zhCol = document.getElementById('matchZh');
+  enCol.innerHTML = ''; zhCol.innerHTML = '';
+
+  shuffle(items).forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-card';
+    d.textContent = item.word;
+    d.dataset.key = item.word;
+    d.onclick = () => {
+      if (d.classList.contains('matched')) return;
+      speakWord(item.word);
+      enCol.querySelectorAll('.match-card').forEach(c => c.classList.remove('selected'));
+      d.classList.add('selected');
+      matchSelectedEn = d;
+      checkMatch(items.length);
+    };
+    enCol.appendChild(d);
+  });
+
+  shuffle(items).forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-card';
+    d.textContent = item.zh;
+    d.dataset.key = item.word;
+    d.onclick = () => {
+      if (d.classList.contains('matched')) return;
+      zhCol.querySelectorAll('.match-card').forEach(c => c.classList.remove('selected'));
+      d.classList.add('selected');
+      matchSelectedZh = d;
+      checkMatch(items.length);
+    };
+    zhCol.appendChild(d);
+  });
+}
+
+function checkMatch(total) {
+  if (!matchSelectedEn || !matchSelectedZh) return;
+  const e = matchSelectedEn, z = matchSelectedZh;
+  matchSelectedEn = null; matchSelectedZh = null;
+
+  if (e.dataset.key === z.dataset.key) {
+    e.classList.remove('selected'); z.classList.remove('selected');
+    e.classList.add('matched'); z.classList.add('matched');
+    matchedCount++;
+    addScore(true);
+    document.getElementById('match-progress').textContent = `完成：${matchedCount} / ${total}`;
+    if (matchedCount === total) {
+      sfxWin();
+      document.getElementById('matchFeedback').innerHTML = '🏆 全部配對成功！太厲害了！';
+      document.getElementById('matchFeedback').style.color = '#15803d';
+    }
+  } else {
+    e.classList.add('shake'); z.classList.add('shake');
+    addScore(false);
+    setTimeout(() => {
+      e.classList.remove('selected', 'shake');
+      z.classList.remove('selected', 'shake');
+    }, 350);
+  }
+}
+
+// ===== 模式 4：單字小圖鑑 =====
+function renderGlossary() {
+  const grid = document.getElementById('glossaryGrid');
+  grid.innerHTML = '';
+  getPool().forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'g-card';
+    card.innerHTML = `
+      <div class="g-top">
+        <div>
+          <span class="g-word">${v.word}</span>
+          <span class="g-pos">${v.pos}</span>
+        </div>
+        <button class="speak-btn" style="margin:0; padding:5px 12px;" onclick="speakWord('${v.word.replace(/'/g, "\\'")}')">🔊</button>
+      </div>
+      <div class="g-zh">${v.zh} <span style="font-size:0.82rem; color:#64748b; font-weight:600;">(${v.weekLabel})</span></div>
+      <div class="g-scene">💡 ${v.scene}</div>
+      <div class="g-ex">• ${v.ex.replace('____', '<strong>' + v.word + '</strong>')}<br>• ${v.exZh}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// 初始化
+initMeaning();
+</script>
+</body>
+</html>
