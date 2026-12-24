@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fall G3 INT 英文文法與單字複習總整理 + 學校講義重點與綜合測驗</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --secondary: #0d9488;
+    --secondary-light: #f0fdfa;
+    --accent: #f59e0b;
+    --accent-light: #fffbeb;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 14px 18px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-size: 2.05rem;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    font-size: 1.12rem;
+    opacity: 0.92;
+  }
+
+  /* Main Mode Switcher (Distinct dark slate container & tinted pills so it stands out from sub-tabs) */
+  .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .main-tab-btn {
+    padding: 10px 20px;
+    border: 2px solid #94a3b8;
+    background: #f1f5f9;
+    color: #1e293b;
+    border-radius: 12px;
+    font-size: 1.14rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .main-tab-btn:hover {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1e40af;
+  }
+
+  .main-tab-btn.active {
+    background: #1e293b;
+    color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .main-tab-btn.school-tab.active {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+  }
+
+  .main-tab-btn.quiz-tab.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+  }
+
+  .main-tab-btn.biweekly-tab.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+  }
+
+  .main-tab-btn.vocab-tab.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+  }
+
+  .main-tab-btn.book-tab.active {
+    background: #0369a1;
+    border-color: #0369a1;
+    box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
+  }
+
+  .main-tab-btn.claude-tab.active {
+    background: #d97706;
+    border-color: #d97706;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+  }
+
+  .main-tab-btn.claude-tab-2.active {
+    background: #b45309;
+    border-color: #b45309;
+    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.25);
+  }
+
+  .main-tab-btn.claude-tab-3.active {
+    background: #92400e;
+    border-color: #92400e;
+    box-shadow: 0 4px 10px rgba(146, 64, 14, 0.25);
+  }
+
+  .view-section {
+    display: none;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  /* Sub Nav Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .tab-btn {
+    padding: 10px 18px;
+    border: 2px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .section-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    color: #1e3a8a;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-badge {
+    font-size: 1.16rem;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* Resource Table */
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.12rem;
+  }
+
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  tr:hover td {
+    background-color: #f8fafc;
+  }
+
+  .week-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .topic-en {
+    font-weight: 700;
+    color: var(--text-main);
+    display: block;
+  }
+
+  .topic-zh {
+    font-size: 1.04rem;
+    color: var(--text-muted);
+  }
+
+  .link-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.18rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .btn-video { background-color: #fee2e2; color: #b91c1c; }
+  .btn-practice { background-color: #dcfce7; color: #15803d; }
+  .btn-quizlet { background-color: #e0e7ff; color: #3730a3; }
+
+  /* Checkbox progress */
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+  }
+
+  .check-item input[type="checkbox"]:checked + a {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  /* Grammar Cards */
+  .grammar-block { display: none; }
+  .grammar-block.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .rule-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 14px;
+  }
+
+  .rule-box.teal { background: var(--secondary-light); border-left-color: var(--secondary); }
+  .rule-box.amber { background: var(--accent-light); border-left-color: var(--accent); }
+
+  .highlight {
+    color: #dc2626;
+    font-weight: 700;
+    background: #fef2f2;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .example-sentence {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 1.1rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .sub-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #ffffff;
+  }
+
+  .sub-card h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+  }
+
+  ul.clean-list { padding-left: 20px; }
+  ul.clean-list li { margin-bottom: 6px; }
+
+  /* School Worksheet Practice Styles */
+  .ws-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 1200px) {
+    .ws-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .ws-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+    .ws-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .ws-input {
+    padding: 7px 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    width: 145px;
+    color: var(--primary);
+    background: #ffffff;
+    outline: none;
+  }
+
+  .ws-input:focus {
+    border-color: var(--secondary);
+  }
+
+  .ws-check-btn {
+    padding: 7px 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ws-check-btn:hover {
+    background: #cbd5e1;
+  }
+
+  .ws-clear-btn {
+    padding: 7px 12px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ws-clear-btn:hover {
+    background: #fecaca;
+  }
+
+  .ws-item.ws-correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+
+  .ws-item.ws-wrong {
+    border-color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .ws-status {
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .ws-status.ok { color: var(--success); }
+  .ws-status.err { color: var(--danger); }
+
+  .ws-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 1.26rem;
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ans-toggle-btn {
+    padding: 8px 16px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .ans-toggle-btn:hover {
+    background: #0f766e;
+  }
+
+  .ws-ans {
+    display: none;
+    color: #0f766e;
+    font-weight: 700;
+    background: #ccfbf1;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 1.18rem;
+    width: fit-content;
+  }
+
+  .show-answers .ws-ans,
+  .ws-item.ws-show-ans .ws-ans {
+    display: inline-block;
+  }
+
+  .show-hints .err-word {
+    text-decoration: underline wavy #dc2626 2px;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* Quiz Styles */
+  .quiz-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--purple-light);
+    border: 2px solid #ddd6fe;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .score-display {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--purple);
+  }
+
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-submit {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 3px 8px rgba(124, 58, 237, 0.25);
+  }
+
+  .btn-submit:hover { background: #6d28d9; }
+
+  .btn-reset {
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .btn-reset:hover { background: #cbd5e1; }
+
+  .btn-print {
+    background: #0d9488;
+    color: white;
+  }
+
+  .btn-print:hover { background: #0f766e; }
+
+  .quiz-part-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--purple-light);
+  }
+
+  .question-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 14px;
+  }
+
+  .q-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #ffffff;
+    transition: border-color 0.2s;
+  }
+
+  .q-card.correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+
+  .q-card.incorrect {
+    border-color: var(--danger);
+    background: #fef2f2;
+  }
+
+  .q-text {
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .q-tag {
+    display: inline-block;
+    font-size: 0.92rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.12rem;
+    background: #f8fafc;
+    transition: all 0.15s;
+  }
+
+  .opt-label:hover {
+    border-color: var(--purple);
+    background: var(--purple-light);
+  }
+
+  .opt-label input[type="radio"] {
+    accent-color: var(--purple);
+    width: 16px;
+    height: 16px;
+  }
+
+  .fill-input {
+    padding: 6px 10px;
+    font-size: 1.14rem;
+    font-weight: 600;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    width: 175px;
+    color: var(--primary);
+    outline: none;
+  }
+
+  .fill-input:focus {
+    border-color: var(--purple);
+  }
+
+  .feedback-msg {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback-msg.show {
+    display: block;
+  }
+
+  .feedback-msg.ok { color: var(--success); }
+  .feedback-msg.err { color: var(--danger); }
+
+  @media (max-width: 600px) {
+    .question-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    header, .main-nav, .nav-tabs, .quiz-header-bar, .quiz-actions, .feedback-msg, .ans-toggle-btn, .ws-subtabs, .ws-mini-actions { display: none !important; }
+    .view-section { display: none !important; }
+    .view-section.active { display: block !important; }
+    .grammar-block { page-break-inside: avoid; }
+    .section-card, .q-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+  }
+
+  /* ===== 作業紙模式（僅套用於Homework與雙/三週考卷） ===== */
+  .ws-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .ws-subtab-btn {
+    padding: 8px 18px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 10px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ws-subtab-btn.active {
+    background: #0f766e;
+    color: #fff;
+    border-color: #0f766e;
+  }
+
+  .ws-subtab-btn.bi-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .ws-paper {
+    background: #ffffff;
+    border: 1.5px solid #334155;
+    border-radius: 6px;
+    padding: 26px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    display: none;
+  }
+
+  .ws-paper.active {
+    display: block;
+  }
+
+  .ws-paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ws-paper-school {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .ws-paper-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .ws-paper-meta {
+    font-size: 0.98rem;
+    color: #334155;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .ws-paper-meta span {
+    border-bottom: 1.5px solid #334155;
+    padding: 0 10px;
+    min-width: 76px;
+    display: inline-block;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .ws-sec-heading {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 18px 0 4px 0;
+  }
+
+  .ws-sec-sub {
+    font-size: 0.98rem;
+    color: #334155;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .ws-word-bank {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 1.06rem;
+  }
+
+  .ws-word-bank th {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1.5px solid #334155;
+    padding: 6px 10px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .ws-word-bank td {
+    border: 1.5px solid #334155;
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 700;
+    color: #1e293b;
+    background: #ffffff;
+    width: 20%;
+  }
+
+  .ws-paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ws-paper .ws-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #cbd5e1;
+    border-radius: 0;
+    padding: 12px 6px;
+    font-size: 1.14rem;
+    line-height: 1.85;
+    display: block;
+  }
+
+  .ws-paper .ws-item:last-child {
+    border-bottom: none;
+  }
+
+  .ws-inline-input {
+    border: none;
+    border-bottom: 2px solid #334155;
+    background: transparent;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    padding: 0 6px;
+    margin: 0 4px;
+    width: 145px;
+    text-align: center;
+    outline: none;
+  }
+
+  .ws-inline-input:focus {
+    border-bottom-color: #0f766e;
+    background: #f0fdfa;
+  }
+
+  .ws-writing-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .ws-writing-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.8px solid #475569;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    padding: 4px 4px;
+    outline: none;
+  }
+
+  .ws-writing-input:focus {
+    border-bottom-color: #0f766e;
+    background: #f0fdfa;
+  }
+
+  .ws-extra-line {
+    border-bottom: 1.8px solid #475569;
+    height: 24px;
+  }
+
+  .ws-mini-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .ws-paper .ws-check-btn {
+    padding: 3px 9px;
+    font-size: 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+  }
+
+  .ws-speak-btn {
+    padding: 3px 9px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .ws-speak-btn:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+  }
+  .ws-paper .ws-clear-btn {
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  .ws-paper .ws-item.ws-correct {
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    padding-left: 10px;
+  }
+
+  .ws-paper .ws-item.ws-wrong {
+    background: #fef2f2;
+    border-left: 4px solid var(--danger);
+    padding-left: 10px;
+  }
+
+  .ws-paper .ws-ans {
+    margin-top: 6px;
+    font-size: 0.98rem;
+  }
+
+  @media print {
+    .ws-subtabs, .ws-mini-actions { display: none !important; }
+    .ws-paper {
+      display: none !important;
+    }
+    .view-section.active .ws-paper.active {
+      display: block !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      page-break-after: auto !important;
+    }
+    .ws-inline-input, .ws-writing-input {
+      border-bottom: 1.5px solid #000 !important;
+      color: #000 !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>📚 Fall G3 INT 英文文法與單字複習總表（含 KCIS 期末考講義精華）</h1>
+      <p>Week 10 – Week 17 線上練習（含 Final Exam Vocabulary Review）、KCIS 學校講義（p.24–58）、Homework（W10、W11、W12&13、W14&15）、雙週考卷（W10&11）與互動綜合測驗</p>
+    </div>
+  </header>
+
+  <!-- 主分頁切換 -->
+  <div class="main-nav">
+    <button class="main-tab-btn active" onclick="switchMainView('resources-view', this)">🔗 線上複習資源</button>
+    <button class="main-tab-btn" onclick="switchMainView('grammar-view', this)">📖 文法總覽</button>
+    <button class="main-tab-btn school-tab" onclick="switchMainView('school-view', this)">🏫 KCIS 學校講義精華（p.24–58）</button>
+    <button class="main-tab-btn vocab-tab" onclick="switchMainView('vocab-ws-view', this)">📘 Homework（W10、W11、W12&13、W14&15）</button>
+    <button class="main-tab-btn biweekly-tab" onclick="switchMainView('biweekly-view', this)">📝 雙/三週考卷原題（Week 10–11 & 12–14）</button>
+    <button class="main-tab-btn book-tab" onclick="switchMainView('book-view', this)">🌍 閱讀繪本：The Underground Crowd</button>
+    <button class="main-tab-btn claude-tab" onclick="switchMainView('claude-artifact-view', this)">🧩 互動式教材（3 份）</button>
+    <button class="main-tab-btn quiz-tab" onclick="switchMainView('quiz-view', this)">✍️ 期末模擬綜合測驗（共 25 題・自動批改）</button>
+  </div>
+
+  <!-- ==================== 第一部分 A：線上複習資源 ==================== -->
+  <div id="resources-view" class="view-section active">
+    <div class="section-card" style="border-color:#a5b4fc; background:linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);">
+      <h2 class="section-title" style="color:#3730a3;">🌟 Week 10–Week 17 Vocabulary Review（期末考總複習單字卡）</h2>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <div style="font-weight:700; color:#1e293b;">115_1 Fall G3 INT Final Exam Vocabulary Review (Week 10–17)</div>
+          <div style="font-size:0.98rem; color:#475569;">一次複習 Week 10 至 Week 17 完整期末考單字庫（Quizlet Flashcards）。</div>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="chk-w10-17-final-qz">
+          <a href="https://quizlet.com/tw/1202787721/115_1-fall-g3-int-final-exam-vocabulary-review-week-10-17-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" rel="noopener noreferrer" class="btn-link btn-quizlet">📖 Week 10–17 Vocabulary Review</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">🔗 線上複習資源總覽（可勾選完成狀態）</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>週次</th>
+              <th>文法主題（對應學校進度）</th>
+              <th>👀 教學影片 (YouTube)</th>
+              <th>📝 文法線上練習</th>
+              <th>🗂️ 單字卡複習 (Quizlet)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">Week 10 & 11</span></td>
+              <td>
+                <span class="topic-en">Irregular Plural Nouns</span>
+                <span class="topic-zh">不規則複數名詞（Unit 2, p.24–26, p.37）</span>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w10-vid">
+                  <a href="https://www.youtube.com/watch?v=eab2rFbtCZ0" target="_blank" class="btn-link btn-video">▶ 觀看影片</a>
+                </div>
+              </td>
+              <td>
+                <div class="link-list">
+                  <div class="check-item">
+                    <input type="checkbox" id="chk-w10-ww">
+                    <a href="https://wordwall.net/resource/116169458" target="_blank" class="btn-link btn-practice">🎮 Wordwall 練習</a>
+                  </div>
+                  <div class="check-item">
+                    <input type="checkbox" id="chk-w10-bl">
+                    <a href="https://dashboard.blooket.com/set/617ab0d185a340b845bc1ef7" target="_blank" class="btn-link btn-practice">🏆 Blooket 遊戲</a>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="link-list">
+                  <div class="check-item">
+                    <input type="checkbox" id="chk-w10-qz">
+                    <a href="https://quizlet.com/tw/1058449850/fall-g3-int-vocabulary-review-week-10-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 10 單字</a>
+                  </div>
+                  <div class="check-item">
+                    <input type="checkbox" id="chk-w11-qz">
+                    <a href="https://quizlet.com/tw/1198764421/fall-g3-int-vocabulary-review-week-11-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 11 單字</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="week-badge">Week 12 & 13</span></td>
+              <td>
+                <span class="topic-en">Common and Proper Nouns</span>
+                <span class="topic-zh">普通名詞與專有名詞（Unit 2, p.27–29, p.38）</span>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w12-vid">
+                  <a href="https://www.youtube.com/watch?v=yuuyewH_cpI" target="_blank" class="btn-link btn-video">▶ 觀看影片</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w12-ww">
+                  <a href="https://wordwall.net/resource/116169485" target="_blank" class="btn-link btn-practice">🎮 Wordwall 練習</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w12-qz">
+                  <a href="https://quizlet.com/tw/1198917186/fall-g3-int-vocabulary-review-week-1213-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 12-13 單字</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="week-badge">Week 14</span></td>
+              <td>
+                <span class="topic-en">Present Tense Verbs</span>
+                <span class="topic-zh">現在式動詞（Unit 3, p.41–43, p.56）</span>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w14-vid">
+                  <a href="https://www.youtube.com/watch?v=Df6Q8aLv0xo&ab_channel=ReadKids" target="_blank" class="btn-link btn-video">▶ 觀看影片</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w14-ww">
+                  <a href="https://wordwall.net/resource/95794036" target="_blank" class="btn-link btn-practice">🎮 Wordwall 練習</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w14-qz">
+                  <a href="https://quizlet.com/tw/1194815051/fall-g3-int-vocabulary-review-week-1415-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 14-15 單字</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="week-badge">Week 15 & 16</span></td>
+              <td>
+                <span class="topic-en">Past, Future & Irregular Verbs</span>
+                <span class="topic-zh">過去式、未來式與不規則動詞（Unit 3, p.44–49, p.57–58）</span>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w15-vid">
+                  <a href="https://youtu.be/0lH6x_3MSeM?si=3lMtnVw9J9AVqBzh" target="_blank" class="btn-link btn-video">▶ 觀看影片</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w15-ww">
+                  <a href="https://wordwall.net/resource/97595237" target="_blank" class="btn-link btn-practice">🎮 Wordwall 練習</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w16-qz">
+                  <a href="https://quizlet.com/tw/1198931831/fall-g3-int-vocabulary-review-week-1617-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 16-17 單字</a>
+                </div>
+              </td>
+            </tr>
+          
+            <tr>
+              <td><span class="week-badge">Week 17</span></td>
+              <td>
+                <span class="topic-en">Irregular Verbs + Vocabulary</span>
+                <span class="topic-zh">不規則動詞與單字複習（Week 17）</span>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w17-vid">
+                  <a href="https://www.youtube.com/watch?v=aj632WmQnZc&ab_channel=Nessy" target="_blank" class="btn-link btn-video">▶ 觀看影片</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w17-ww">
+                  <a href="https://wordwall.net/resource/97595863" target="_blank" class="btn-link btn-practice">🎮 Wordwall 練習</a>
+                </div>
+              </td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w17-qz">
+                  <a href="https://quizlet.com/tw/1198931831/fall-g3-int-vocabulary-review-week-1617-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" class="btn-link btn-quizlet">📖 Week 16-17 單字</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Week 10–17</span></td>
+              <td>
+                <span class="topic-en">Final Exam Vocabulary Review</span>
+                <span class="topic-zh">期末考全冊單字總複習（Week 10–17）</span>
+              </td>
+              <td><span style="color:#94a3b8;">—</span></td>
+              <td><span style="color:#94a3b8;">—</span></td>
+              <td>
+                <div class="check-item">
+                  <input type="checkbox" id="chk-w10-17-qz">
+                  <a href="https://quizlet.com/tw/1202787721/115_1-fall-g3-int-final-exam-vocabulary-review-week-10-17-flash-cards/?i=4u0m5h&x=1jqt" target="_blank" rel="noopener noreferrer" class="btn-link btn-quizlet">📖 Week 10–17 Vocabulary Review</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== 第一部分 B：文法總覽 ==================== -->
+  <div id="grammar-view" class="view-section">
+    <!-- 文法重點切換按鈕 -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showGrammar('all', this)">📑 顯示全部文法筆記</button>
+      <button class="tab-btn" onclick="showGrammar('g1', this)">1. 不規則複數名詞 (W10-11)</button>
+      <button class="tab-btn" onclick="showGrammar('g2', this)">2. 普通與專有名詞 (W12-13)</button>
+      <button class="tab-btn" onclick="showGrammar('g3', this)">3. 現在式動詞 (W14)</button>
+      <button class="tab-btn" onclick="showGrammar('g4', this)">4. 過去、未來與不規則動詞 (W15-16)</button>
+    </div>
+
+    <!-- 文法 1 -->
+    <div id="g1" class="section-card grammar-block active">
+      <h2 class="section-title">1️⃣ Week 10 & 11：Irregular Plural Nouns（不規則複數名詞） <span class="page-badge">學校講義 Unit 2 p.24–26, p.37</span></h2>
+      <div class="rule-box">
+        <strong>核心觀念：</strong>一般名詞變複數是直接加 <code>-s</code> 或 <code>-es</code>，但學校講義特別列出以下必考的不規則變化單字（含單數與複數易混淆陷阱）。
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>變化類型</th>
+              <th>規則說明</th>
+              <th>學校講義必考單字（單數 → 複數）</th>
+              <th>講義經典例句</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>母音改變</strong></td>
+              <td>字中間的母音發音與拼法改變</td>
+              <td>man → <span class="highlight">men</span> / woman → <span class="highlight">women</span><br>foot → <span class="highlight">feet</span> / tooth → <span class="highlight">teeth</span><br>goose → <span class="highlight">geese</span> / mouse → <span class="highlight">mice</span></td>
+              <td>The <span class="highlight">geese</span> are making loud noises.<br>（鵝群正發出很大的叫聲。）</td>
+            </tr>
+            <tr>
+              <td><strong>字尾 f / fe 變化</strong></td>
+              <td>去掉 <code>f</code> 或 <code>fe</code>，改為 <strong>-ves</strong></td>
+              <td>leaf → <span class="highlight">leaves</span> / wolf → <span class="highlight">wolves</span><br>knife → <span class="highlight">knives</span> / thief → <span class="highlight">thieves</span></td>
+              <td>We use forks and <span class="highlight">knives</span> to eat the steak.<br>（我們用刀叉吃牛排。）</td>
+            </tr>
+            <tr>
+              <td><strong>特殊變化</strong></td>
+              <td>字尾加 <code>-ren</code> 或完全不同字形</td>
+              <td>child → <span class="highlight">children</span> / ox → <span class="highlight">oxen</span><br>person → <span class="highlight">people</span></td>
+              <td>Many <span class="highlight">people</span> work hard to earn money.<br>（許多人努力工作賺錢。）</td>
+            </tr>
+            <tr>
+              <td><strong>字尾子音 + y</strong></td>
+              <td>去掉 <code>y</code>，改為 <strong>-ies</strong></td>
+              <td>baby → <span class="highlight">babies</span> / lady → <span class="highlight">ladies</span><br>city → <span class="highlight">cities</span></td>
+              <td><span class="highlight">Ladies</span> sing in the street.<br>（女士們在街上唱歌。）</td>
+            </tr>
+            <tr>
+              <td><strong>單複數同形</strong></td>
+              <td>單數與複數拼法完全相同</td>
+              <td>sheep → <span class="highlight">sheep</span> / deer → <span class="highlight">deer</span> / fish → <span class="highlight">fish</span></td>
+              <td>I see five <span class="highlight">sheep</span> on the farm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 文法 2 -->
+    <div id="g2" class="section-card grammar-block active">
+      <h2 class="section-title">2️⃣ Week 12 & 13：Common and Proper Nouns（普通名詞與專有名詞） <span class="page-badge">學校講義 Unit 2 p.27–29, p.38</span></h2>
+      <div class="rule-box">
+        <strong>學校講義六大專有名詞分類（字首必須大寫）：</strong><br>
+        ① <strong>星期：</strong>Monday, Wednesday, Saturday, Thursday<br>
+        ② <strong>月份：</strong>June, July, September, May<br>
+        ③ <strong>節日：</strong>Christmas, Thanksgiving, Labor Day, Children's Day（注意兩個字首都要大寫！）<br>
+        ④ <strong>稱謂與人名縮寫：</strong>Mr. Bush, Dr. Grant, Ms. Johnson, J. B. Morgan<br>
+        ⑤ <strong>國家、城市與地標：</strong>Japan, Taiwan, Spain, Hsinchu City, Taipei 101, Taipei Main Station, the Eiffel Tower<br>
+        ⑥ <strong>品牌名稱：</strong>Nike, Coca Cola, Starbucks, McDonald's
+      </div>
+    </div>
+
+    <!-- 文法 3 -->
+    <div id="g3" class="section-card grammar-block active">
+      <h2 class="section-title">3️⃣ Week 14：Present Tense Verbs（現在式動詞） <span class="page-badge">學校講義 Unit 3 p.41–43, p.56</span></h2>
+      <div class="rule-box teal">
+        <strong>學校講義時間提示字：</strong><code>always</code>（總是）、<code>often</code>（經常）、<code>sometimes</code>（有時候）、<code>today</code>（今天）、<code>on Mondays / on Tuesdays</code>（每週一/二）、<code>every morning / night / day / week / weekend / year</code>
+      </div>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h4>複數主詞與 I / You → 動詞原形（不加 s）</h4>
+          <ul class="clean-list">
+            <li><strong>The farmers</strong> <span class="highlight">feed</span> the cows.（農夫們餵牛。）</li>
+            <li><strong>Red leaves</strong> <span class="highlight">fall</span> in autumn.（紅葉在秋天落下。）</li>
+            <li><strong>Those children</strong> often <span class="highlight">play</span> basketball.（那些孩子常打籃球。）</li>
+            <li><strong>Women</strong> <span class="highlight">talk</span> in the corner.（女人們在角落聊天。）</li>
+            <li><strong>Ladies</strong> <span class="highlight">sing</span> in the street.（女士們在街上唱歌。）</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h4>單數主詞（He / She / It / 單數名詞）→ 動詞加 -s / -es / -ies</h4>
+          <ul class="clean-list">
+            <li><strong>The spider</strong> <span class="highlight">waits</span> a long time.（蜘蛛等了很久。）</li>
+            <li><strong>The bell</strong> <span class="highlight">rings</span> every two hours.（鐘每兩小時響一次。）</li>
+            <li><strong>The mouse</strong> <span class="highlight">runs</span> fast.（那隻老鼠跑得很快。）</li>
+            <li><strong>My sister</strong> <span class="highlight">carries</span> a heavy school bag.（我姊姊背著重書包。）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 文法 4 -->
+    <div id="g4" class="section-card grammar-block active">
+      <h2 class="section-title">4️⃣ Week 15 & 16：Past, Future & Irregular Verbs（過去式、未來式與不規則動詞） <span class="page-badge">學校講義 Unit 3 p.44–49, p.57–58</span></h2>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h4>Past Tense 規則變化 & 時間提示字</h4>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:6px;">時間提示：yesterday, last night, last week, last weekend, two months ago, one hour ago, this morning</p>
+          <ul class="clean-list">
+            <li><strong>一般加 -ed：</strong>learn → <span class="highlight">learned</span>, walk → <span class="highlight">walked</span>, test → <span class="highlight">tested</span>, join → <span class="highlight">joined</span></li>
+            <li><strong>子音 + y 去 y 加 -ied：</strong>study → <span class="highlight">studied</span></li>
+            <li><strong>短母音 + 子音重複字尾：</strong>jog → <span class="highlight">jogged</span>, drop → <span class="highlight">dropped</span></li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>Future Tense 未來式（will + 原形動詞）</h4>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:6px;">時間提示：tomorrow, tomorrow afternoon, next week, next month, next semester, later, soon, tonight</p>
+          <ul class="clean-list">
+            <li>Hebe <span class="highlight">will go</span> to the shop soon.</li>
+            <li>The performance <span class="highlight">will start</span> soon!</li>
+            <li>I <span class="highlight">will hand</span> in my homework tomorrow.</li>
+            <li>Her baby <span class="highlight">will join</span> the crawling contest soon.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-card" style="margin-top:16px; background:#fffbeb; border-color:#fde68a;">
+        <h4 style="color:#b45309; margin-bottom:10px;">⭐ 學校講義必背不規則動詞表（Unit 3 p.47–49, p.58）</h4>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>原形 → 過去式</th>
+                <th>原形 → 過去式</th>
+                <th>原形 → 過去式</th>
+                <th>原形 → 過去式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>am / is → <span class="highlight">was</span></td>
+                <td>are → <span class="highlight">were</span></td>
+                <td>go → <span class="highlight">went</span></td>
+                <td>see → <span class="highlight">saw</span></td>
+              </tr>
+              <tr>
+                <td>sit → <span class="highlight">sat</span></td>
+                <td>tell → <span class="highlight">told</span></td>
+                <td>take → <span class="highlight">took</span></td>
+                <td>hide → <span class="highlight">hid</span></td>
+              </tr>
+              <tr>
+                <td>grow → <span class="highlight">grew</span></td>
+                <td>drink → <span class="highlight">drank</span></td>
+                <td>swim → <span class="highlight">swam</span></td>
+                <td>buy → <span class="highlight">bought</span></td>
+              </tr>
+              <tr>
+                <td>win → <span class="highlight">won</span></td>
+                <td>fall → <span class="highlight">fell</span></td>
+                <td>break → <span class="highlight">broke</span></td>
+                <td>eat → <span class="highlight">ate</span></td>
+              </tr>
+              <tr>
+                <td>run → <span class="highlight">ran</span></td>
+                <td>give → <span class="highlight">gave</span></td>
+                <td>teach → <span class="highlight">taught</span></td>
+                <td>catch → <span class="highlight">caught</span></td>
+              </tr>
+              <tr>
+                <td>fly → <span class="highlight">flew</span></td>
+                <td>find → <span class="highlight">found</span></td>
+                <td>draw → <span class="highlight">drew</span></td>
+                <td>have → <span class="highlight">had</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 第二部分：KCIS 學校講義原題重點整理 ==================== -->
+  <div id="school-view" class="view-section">
+    <div class="quiz-header-bar" style="background:var(--secondary-light); border-color:#99f6e4;">
+      <div>
+        <div class="score-display" style="color:var(--secondary);">🏫 KCIS Hsinchu Campus 學校講義精選練習（Unit 2 & 3）</div>
+        <div style="font-size:0.92rem; color:#475569; margin-top:2px;">收錄學校講義 p.25、p.29、p.37、p.38、p.42、p.48、p.58 原題（預設無底線提示，訓練孩子自行找錯能力）</div>
+      </div>
+      <div class="quiz-actions">
+        <button class="ans-toggle-btn" style="background:#f59e0b;" onclick="toggleErrorHints('school-worksheets-container', this)">💡 顯示 / 隱藏錯誤位置提示</button>
+        <button class="ans-toggle-btn" style="background:#2563eb;" onclick="checkWorksheetInputs('school-worksheets-container')">✅ 批改已填答案</button>
+        <button class="ans-toggle-btn" style="background:#dc2626;" onclick="clearWorksheetInputs('school-worksheets-container')">🧹 清除本區輸入</button>
+        <button class="ans-toggle-btn" onclick="toggleAnswersByContainer('school-worksheets-container', this)">👁️ 顯示 / 隱藏全部參考解答</button>
+      </div>
+    </div>
+
+    <div id="school-worksheets-container">
+      <!-- 1. Irregular Plural Nouns 改錯題 p.37 -->
+      <div class="section-card">
+        <h3 class="section-title">1. 不規則複數名詞改錯題（找出句中錯誤的名詞並更正） <span class="page-badge">講義 Unit 2 p.37</span></h3>
+        <div class="ws-grid">
+          <div class="ws-item"><div>1. Those <span class="err-word">child</span> played hide-and-seek together.</div><div class="ws-ans">解答：children</div></div>
+          <div class="ws-item"><div>2. Some <span class="err-word">mouse</span> build nests in walls.</div><div class="ws-ans">解答：mice</div></div>
+          <div class="ws-item"><div>3. There is a <span class="err-word">people</span> standing in front of your car.</div><div class="ws-ans">解答：person（因為前面有 a，要用單數！）</div></div>
+          <div class="ws-item"><div>4. Can you pass me three <span class="err-word">knifes</span>, please?</div><div class="ws-ans">解答：knives</div></div>
+          <div class="ws-item"><div>5. Don't forget to brush your <span class="err-word">tooth</span> before bed.</div><div class="ws-ans">解答：teeth</div></div>
+          <div class="ws-item"><div>6. This is a school for <span class="err-word">woman</span> only, not for men.</div><div class="ws-ans">解答：women</div></div>
+          <div class="ws-item"><div>7. There was a <span class="err-word">thieves</span> in his house yesterday.</div><div class="ws-ans">解答：thief（因為前面有 a，要用單數！）</div></div>
+          <div class="ws-item"><div>8. The <span class="err-word">gooses</span> are making loud noises.</div><div class="ws-ans">解答：geese</div></div>
+          <div class="ws-item"><div>9. There is a <span class="err-word">men</span> over there. He is looking at you.</div><div class="ws-ans">解答：man（因為前面有 a，要用單數！）</div></div>
+          <div class="ws-item"><div>10. We like to collect <span class="err-word">leaf</span> and put them in a folder.</div><div class="ws-ans">解答：leaves</div></div>
+        </div>
+      </div>
+
+      <!-- 2. Common and Proper Nouns 大小寫改錯 p.29 & p.38 -->
+      <div class="section-card">
+        <h3 class="section-title">2. 專有名詞大寫訂正練習（找出句中需要大寫的專有名詞） <span class="page-badge">講義 Unit 2 p.29 & p.38</span></h3>
+        <div class="ws-grid">
+          <div class="ws-item"><div>1. The girl was sleepy on <span class="err-word">monday</span>.</div><div class="ws-ans">解答：Monday</div></div>
+          <div class="ws-item"><div>2. Is <span class="err-word">mr.</span> Davis your English teacher?</div><div class="ws-ans">解答：Mr.</div></div>
+          <div class="ws-item"><div>3. The family moved to <span class="err-word">hsinchu city</span> two years ago.</div><div class="ws-ans">解答：Hsinchu City</div></div>
+          <div class="ws-item"><div>4. Thanksgiving and <span class="err-word">christmas</span> are my favorite holidays.</div><div class="ws-ans">解答：Christmas</div></div>
+          <div class="ws-item"><div>5. The soccer game is on <span class="err-word">saturday</span>.</div><div class="ws-ans">解答：Saturday</div></div>
+          <div class="ws-item"><div>6. My birthday is in <span class="err-word">july</span>.</div><div class="ws-ans">解答：July</div></div>
+          <div class="ws-item"><div>7. Their English teacher is <span class="err-word">ms. jackson</span>.</div><div class="ws-ans">解答：Ms. Jackson</div></div>
+          <div class="ws-item"><div>8. I enjoy the activities on <span class="err-word">children's day</span>.</div><div class="ws-ans">解答：Children's Day</div></div>
+          <div class="ws-item"><div>9. <span class="err-word">anna</span> and <span class="err-word">mike</span> love to play in the park.</div><div class="ws-ans">解答：Anna / Mike</div></div>
+        </div>
+      </div>
+
+
+
+
+      <!-- 3. Irregular Verbs 過去式填空與改錯 p.48 & p.58 -->
+      <div class="section-card">
+        <h3 class="section-title">3. 不規則動詞過去式練習（填空 & 句子改為過去式） <span class="page-badge">講義 Unit 3 p.48 & p.58</span></h3>
+        <div class="ws-grid">
+          <div class="ws-item"><div>1. Last night Sue _______ (see) a kitten.</div><div class="ws-ans">解答：saw</div></div>
+          <div class="ws-item"><div>2. Joanna _______ (go) to the ranch.</div><div class="ws-ans">解答：went</div></div>
+          <div class="ws-item"><div>3. The bush _______ (grow) tall and wide.</div><div class="ws-ans">解答：grew</div></div>
+          <div class="ws-item"><div>4. The black cat _______ (sit) on the roof.</div><div class="ws-ans">解答：sat</div></div>
+          <div class="ws-item"><div>5. We _______ (drink) water after the long run.</div><div class="ws-ans">解答：drank</div></div>
+          <div class="ws-item"><div>6. Robin _______ (swim) across the river bravely.</div><div class="ws-ans">解答：swam</div></div>
+          <div class="ws-item"><div>7. The women _______ (buy) a pretty cake.</div><div class="ws-ans">解答：bought</div></div>
+          <div class="ws-item"><div>8. The children _______ (win) the game excitedly.</div><div class="ws-ans">解答：won</div></div>
+          <div class="ws-item"><div>9. A blue vase _______ (fall) and broke into pieces.</div><div class="ws-ans">解答：fell</div></div>
+          <div class="ws-item"><div>10. All of us _______ (eat) a big turkey on Thanksgiving.</div><div class="ws-ans">解答：ate</div></div>
+          <div class="ws-item"><div>11. [改過去式] The police <span class="err-word">catch</span> the thief.</div><div class="ws-ans">解答：caught</div></div>
+          <div class="ws-item"><div>12. [改過去式] Birds <span class="err-word">fly</span> through the treetops.</div><div class="ws-ans">解答：flew</div></div>
+          <div class="ws-item"><div>13. [改過去式] She <span class="err-word">find</span> me hiding behind the car.</div><div class="ws-ans">解答：found</div></div>
+          <div class="ws-item"><div>14. [改過去式] I <span class="err-word">draw</span> beautiful pictures on the wall.</div><div class="ws-ans">解答：drew</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== Homework獨立分頁 ==================== -->
+  <div id="vocab-ws-view" class="view-section">
+    <div class="quiz-header-bar" style="background:#f0fdfa; border-color:#99f6e4;">
+      <div>
+        <div class="score-display" style="color:#0f766e;">📘 KCIS Homework：Grade 3 Intermediate — Vocabulary Worksheets (W10、W11、W12&13、W14&15)</div>
+        <div style="font-size:0.92rem; color:#475569; margin-top:2px;">收錄康橋國際學校三年級中級班 Week 10、Week 11 與 Week 12&13 單字填空與造句題（附拼字與文法提醒）</div>
+      </div>
+      <div class="quiz-actions">
+        <button class="ans-toggle-btn" style="background:#2563eb;" onclick="checkWorksheetInputs('vocab-ws-container')">✅ 批改已填答案</button>
+        <button class="ans-toggle-btn" style="background:#dc2626;" onclick="clearWorksheetInputs('vocab-ws-container')">🧹 清除本區輸入</button>
+        <button class="ans-toggle-btn" onclick="toggleAnswersByContainer('vocab-ws-container', this)">👁️ 顯示 / 隱藏全部參考解答</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ 列印練習卷</button>
+      </div>
+    </div>
+
+      <div id="vocab-ws-container">
+      <div class="ws-subtabs">
+        <button type="button" class="ws-subtab-btn active" onclick="switchPaperTab('vocab-ws-container', 'ws-w10', this)">Week 10</button>
+        <button type="button" class="ws-subtab-btn" onclick="switchPaperTab('vocab-ws-container', 'ws-w11', this)">Week 11</button>
+        <button type="button" class="ws-subtab-btn" onclick="switchPaperTab('vocab-ws-container', 'ws-w12', this)">Week 12 &amp; 13</button>
+        <button type="button" class="ws-subtab-btn" onclick="switchPaperTab('vocab-ws-container', 'ws-w14', this)">Week 14 &amp; 15</button>
+      </div>
+
+      <!-- Week 10 -->
+      <div id="ws-w10" class="ws-paper active">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department</div>
+            <div class="ws-paper-title">Vocabulary Worksheet - Week 10</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>English Class: <span>&nbsp;</span></div>
+            <div>Student Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+        <div class="ws-sec-heading">I. Fill in the Blanks (3 points each)</div>
+        <div class="ws-sec-sub">Read each sentence and choose the word that best completes the sentence.</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>crowd</td><td>dug</td><td>sections</td><td>underground</td><td>especially</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. I like all fruits, and I _______ like sweet strawberries and juicy oranges.</div><div class="ws-ans">解答：especially（注意拼法 e-s-p-e-c-i-a-l-l-y，雙 s 雙 l！）</div></div>
+          <div class="ws-item"><div>2. Some animals build _______ homes to stay safe from other animals.</div><div class="ws-ans">解答：underground</div></div>
+          <div class="ws-item"><div>3. The dog _______ a hole in the yard and hid its bone inside.</div><div class="ws-ans">解答：dug</div></div>
+          <div class="ws-item"><div>4. Cut the orange into small _______, so everyone can have a piece.</div><div class="ws-ans">解答：sections（注意前面有 small 且每個人分一塊，要用複數 sections！）</div></div>
+          <div class="ws-item"><div>5. A large _______ of people waited outside the restaurant because it has tasty food.</div><div class="ws-ans">解答：crowd</div></div>
+        </div>
+        <table class="ws-word-bank" style="margin-top:20px;">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>tunnel</td><td>muscles</td><td>nature</td><td>rich</td><td>burrow</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>6. We went to the forest to enjoy _______ and see many trees and birds.</div><div class="ws-ans">解答：nature</div></div>
+          <div class="ws-item"><div>7. The rabbit can _______ under the ground and make a safe home.</div><div class="ws-ans">解答：burrow</div></div>
+          <div class="ws-item"><div>8. After many weeks of exercise, Mark has stronger _______.</div><div class="ws-ans">解答：muscles（注意拼法 m-u-s-c-l-e-s，且 stronger 搭配複數 muscles！）</div></div>
+          <div class="ws-item"><div>9. The train went through a long _______ under the mountain.</div><div class="ws-ans">解答：tunnel</div></div>
+          <div class="ws-item"><div>10. The farmer planted vegetables in _______ soil to help them grow big and healthy.</div><div class="ws-ans">解答：rich</div></div>
+        </div>
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Writing (4 points each)</div>
+        <div class="ws-sec-sub">Use the given vocabulary word in a sentence. Pay attention to the part-of-speech.</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. nature (noun) [Use an irregular plural noun in the sentence.]</div><div class="ws-ans">參考句：Many people enjoy the beauty of nature on weekends.（注意 people 為不規則複數名詞！）</div></div>
+          <div class="ws-item"><div>2. dig / dug (verb)</div><div class="ws-ans">參考句：The dog dug a big hole in the backyard.</div></div>
+        </div>
+      </div>
+
+      <!-- Week 11 -->
+      <div id="ws-w11" class="ws-paper">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department</div>
+            <div class="ws-paper-title">Vocabulary Worksheet - Week 11</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>English Class: <span>&nbsp;</span></div>
+            <div>Student Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+        <div class="ws-sec-heading">I. Fill in the Blanks (3 points each)</div>
+        <div class="ws-sec-sub">Read each sentence and choose the word that best completes the sentence.</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>shovel</td><td>tiny</td><td>waste</td><td>nutrients</td><td>hid</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. The rabbit _______ under the bush when it heard a loud noise.</div><div class="ws-ans">解答：hid</div></div>
+          <div class="ws-item"><div>2. The ant is very _______, and it is smaller than a grain of rice.</div><div class="ws-ans">解答：tiny</div></div>
+          <div class="ws-item"><div>3. Earthworms help turn organic _______ into healthy soil for plants.</div><div class="ws-ans">解答：waste</div></div>
+          <div class="ws-item"><div>4. Milk has many _______ that help children grow strong and healthy.</div><div class="ws-ans">解答：nutrients</div></div>
+          <div class="ws-item"><div>5. Dad uses a _______ to move dirt and make a hole in the yard.</div><div class="ws-ans">解答：shovel（注意拼法 s-h-o-v-e-l！）</div></div>
+        </div>
+        <table class="ws-word-bank" style="margin-top:20px;">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>mammals</td><td>dead</td><td>cover</td><td>important</td><td>predator</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>6. Water is _______ for people because we need it every day.</div><div class="ws-ans">解答：important</div></div>
+          <div class="ws-item"><div>7. The small animal hides when a _______ comes near.</div><div class="ws-ans">解答：predator</div></div>
+          <div class="ws-item"><div>8. The fish is _______ because it does not swim or move anymore.</div><div class="ws-ans">解答：dead</div></div>
+          <div class="ws-item"><div>9. Dolphins are _______ because they have a little bit of hair and feed their babies milk.</div><div class="ws-ans">解答：mammals</div></div>
+          <div class="ws-item"><div>10. Mom asked me to _______ my nose and mouth when I had a runny nose and a cough.</div><div class="ws-ans">解答：cover</div></div>
+        </div>
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Writing (4 points each)</div>
+        <div class="ws-sec-sub">Use the given vocabulary word in a sentence. Pay attention to the part-of-speech.</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. hide / hid (verb) [Use an irregular plural noun in the sentence.]</div><div class="ws-ans">參考句：Children hid in the room.（注意 children 拼法 c-h-i-l-d-r-e-n，且需搭配不規則複數名詞！）</div></div>
+          <div class="ws-item"><div>2. important (adjective)</div><div class="ws-ans">參考句：It is important to eat healthy food every day.（注意 every day 為分開兩字，everyday 為形容詞「日常的」！）</div></div>
+        </div>
+      </div>
+
+      <!-- Week 12 & 13 -->
+      <div id="ws-w12" class="ws-paper">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department</div>
+            <div class="ws-paper-title">Vocabulary Worksheet - Week 12 &amp; 13</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>English Class: <span>&nbsp;</span></div>
+            <div>Student Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+        <div class="ws-sec-heading">I. Fill in the Blanks (3 points each)</div>
+        <div class="ws-sec-sub">Read each sentence and choose the word that best completes the sentence.</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>nearly</td><td>laid</td><td>throughout</td><td>sense</td><td>spent</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. The hen _______ three eggs, and they were warm in her nest.</div><div class="ws-ans">解答：laid（lay 的過去式為 laid）</div></div>
+          <div class="ws-item"><div>2. Dogs have a good _______ of smell and can find food easily.</div><div class="ws-ans">解答：sense</div></div>
+          <div class="ws-item"><div>3. Amy _______ three hours studying at the library to prepare for the test.</div><div class="ws-ans">解答：spent</div></div>
+          <div class="ws-item"><div>4. The baby slept _______ the night and woke up in the morning.</div><div class="ws-ans">解答：throughout（注意拼法 t-h-r-o-u-g-h-o-u-t！）</div></div>
+          <div class="ws-item"><div>5. The movie is _______ over, but there are still ten minutes left.</div><div class="ws-ans">解答：nearly</div></div>
+        </div>
+        <table class="ws-word-bank" style="margin-top:20px;">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>hatch</td><td>blind</td><td>meal</td><td>instead of</td><td>surface</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>6. The fish came up to the _______ of the water to get air.</div><div class="ws-ans">解答：surface</div></div>
+          <div class="ws-item"><div>7. Mom cooked a big _______ for the whole family last night.</div><div class="ws-ans">解答：meal</div></div>
+          <div class="ws-item"><div>8. Tom ate fruit _______ candy because he preferred healthy snack.</div><div class="ws-ans">解答：instead of</div></div>
+          <div class="ws-item"><div>9. The eggs will _______ soon, and baby birds will come out.</div><div class="ws-ans">解答：hatch</div></div>
+          <div class="ws-item"><div>10. The _______ man cannot see, so he uses a cane when he walks.</div><div class="ws-ans">解答：blind</div></div>
+        </div>
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Writing (4 points each)</div>
+        <div class="ws-sec-sub">Use the given vocabulary word in a sentence. Pay attention to the part-of-speech.</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. spend / spent (verb) [Use a proper noun in the sentence.]</div><div class="ws-ans">參考句：Leo spent an hour doing homework.（注意句子中需包含專有名詞，例如人名/地名/星期且字首大寫！）</div></div>
+          <div class="ws-item"><div>2. instead of (preposition)</div><div class="ws-ans">參考句：Instead of eating candy, I like eating cookies.</div></div>
+        </div>
+      </div>
+
+      <!-- Week 14 & 15 -->
+      <div id="ws-w14" class="ws-paper">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department (Hsinchu Campus)</div>
+            <div class="ws-paper-title">Vocabulary Worksheet - Week 14&amp;15</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>English Class: <span>&nbsp;</span></div>
+            <div>Student Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+        <div class="ws-sec-heading">I. Fill in the Blanks (3 points each)</div>
+        <div class="ws-sec-sub">Read each sentence and choose the word that best completes the sentence.</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>inch</td><td>treeless</td><td>partly</td><td>about</td><td>hunts</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. We played at the park for _______ two hours before going home.</div><div class="ws-ans">解答：about</div></div>
+          <div class="ws-item"><div>2. The eagle _______ a rabbit as its food.</div><div class="ws-ans">解答：hunts</div></div>
+          <div class="ws-item"><div>3. The island was small and _______. It only had sand and rocks.</div><div class="ws-ans">解答：treeless</div></div>
+          <div class="ws-item"><div>4. The dog's fur is _______ white and partly brown.</div><div class="ws-ans">解答：partly（部分白色、部分棕色）</div></div>
+          <div class="ws-item"><div>5. Please cut a small piece of tape, about an _______ long.</div><div class="ws-ans">解答：inch</div></div>
+        </div>
+        <table class="ws-word-bank" style="margin-top:20px;">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>area</td><td>chemical</td><td>endangered</td><td>as if</td><td>active</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>6. The swimming pool needs a special _______ to keep the water clean. It has a special smell.</div><div class="ws-ans">解答：chemical</div></div>
+          <div class="ws-item"><div>7. She smiled happily _______ she had won the first prize.</div><div class="ws-ans">解答：as if</div></div>
+          <div class="ws-item"><div>8. Please play in the playground _______, and do not run near the street.</div><div class="ws-ans">解答：area</div></div>
+          <div class="ws-item"><div>9. Tom is an _______ student who always raises his hand to answer questions.</div><div class="ws-ans">解答：active</div></div>
+          <div class="ws-item"><div>10. The green sea turtle is an _______ species because of ocean pollution.</div><div class="ws-ans">解答：endangered</div></div>
+        </div>
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Writing (4 points each)</div>
+        <div class="ws-sec-sub">Use the given vocabulary word in a sentence. Pay attention to the part-of-speech.</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. endangered (adjective) [Write a complete sentence with present tense.]</div><div class="ws-ans">參考句：The green sea turtle is an endangered animal.（注意需用現在式動詞，且拼法 e-n-d-a-n-g-e-r-e-d！）</div></div>
+          <div class="ws-item"><div>2. partly (adverb)</div><div class="ws-ans">參考句：The sky is partly cloudy today.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 雙週考卷獨立分頁 ==================== -->
+  <div id="biweekly-view" class="view-section">
+    <div class="quiz-header-bar" style="background:#eff6ff; border-color:#bfdbfe;">
+      <div>
+        <div class="score-display" style="color:#1d4ed8;">📝 KCIS 雙週考卷原題：Grade 3 Intermediate — CET Biweekly Test Week 10 & 11</div>
+        <div style="font-size:0.92rem; color:#475569; margin-top:2px;">康橋國際學校（新竹校區）三年級中級班 CET 雙週考卷（滿分 100 分：Vocabulary 50% + Grammar 50%）</div>
+      </div>
+      <div class="quiz-actions">
+        <button class="ans-toggle-btn" style="background:#f59e0b;" onclick="toggleErrorHints('biweekly-worksheets-container', this)">💡 顯示 / 隱藏錯誤位置提示</button>
+        <button class="ans-toggle-btn" style="background:#2563eb;" onclick="checkWorksheetInputs('biweekly-worksheets-container')">✅ 批改已填答案</button>
+        <button class="ans-toggle-btn" style="background:#dc2626;" onclick="clearWorksheetInputs('biweekly-worksheets-container')">🧹 清除本區輸入</button>
+        <button class="ans-toggle-btn" style="background:#1d4ed8;" onclick="toggleAnswersByContainer('biweekly-worksheets-container', this)">👁️ 顯示 / 隱藏全部參考解答</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ 列印考卷</button>
+      </div>
+    </div>
+
+      <div id="biweekly-worksheets-container">
+      <div class="ws-subtabs">
+        <button type="button" class="ws-subtab-btn bi-btn active" onclick="switchPaperTab('biweekly-worksheets-container', 'test-w10-11', this)">Week 10 &amp; 11 雙週考卷</button>
+        <button type="button" class="ws-subtab-btn bi-btn" onclick="switchPaperTab('biweekly-worksheets-container', 'test-w12-14', this)">Week 12–14 三週考卷</button>
+      </div>
+
+      <!-- Week 10 & 11 Biweekly Test -->
+      <div id="test-w10-11" class="ws-paper active">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department (Hsinchu Campus)</div>
+            <div class="ws-paper-title">CET Biweekly Test Week 10 &amp; 11</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>Class: <span>&nbsp;</span></div>
+            <div>English Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+
+        <div class="ws-sec-heading">★ Vocabulary ★ (50%) — I. Vocabulary - Dictation (25%, 5 pts each)</div>
+        <div class="ws-paper-list" style="margin-bottom:16px;">
+          <div class="ws-item"><div>1. _______</div><div class="ws-ans">解答：crowd</div></div>
+          <div class="ws-item"><div>2. _______</div><div class="ws-ans">解答：dead</div></div>
+          <div class="ws-item"><div>3. _______</div><div class="ws-ans">解答：important</div></div>
+          <div class="ws-item"><div>4. _______</div><div class="ws-ans">解答：dig / dug</div></div>
+          <div class="ws-item"><div>5. _______</div><div class="ws-ans">解答：hide / hid</div></div>
+        </div>
+
+        <div class="ws-sec-heading">II. Choose the word that best completes each sentence. (25%, 5 pts each)</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>predator</td><td>underground</td><td>cover</td><td>tunnel</td><td>especially</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. I enjoy many sports, but I _______ like basketball.</div><div class="ws-ans">解答：especially（特別地）</div></div>
+          <div class="ws-item"><div>2. We walked through the dark _______ to reach the other side.</div><div class="ws-ans">解答：tunnel（隧道）</div></div>
+          <div class="ws-item"><div>3. The groundhog sleeps in an _______ home during the winter.</div><div class="ws-ans">解答：underground（地下的）</div></div>
+          <div class="ws-item"><div>4. The deer ran away when it saw a _______ nearby.</div><div class="ws-ans">解答：predator（掠食者）</div></div>
+          <div class="ws-item"><div>5. Mom used a towel to _______ the baby while she slept.</div><div class="ws-ans">解答：cover（覆蓋）</div></div>
+        </div>
+
+        <div class="ws-sec-heading" style="margin-top:22px;">★ Grammar ★ (50%) — I. Circle the correct plural noun in the ( ) (30%, 5 pts each)</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. The little boy lost two ( tooth / teeth ) when he was six years old.</div><div class="ws-ans">解答：teeth</div></div>
+          <div class="ws-item"><div>2. The farmer has two ( oxen / ox ) on his farm.</div><div class="ws-ans">解答：oxen（ox 的不規則複數為 oxen！）</div></div>
+          <div class="ws-item"><div>3. There are many ( woman / women ) at the park today.</div><div class="ws-ans">解答：women</div></div>
+          <div class="ws-item"><div>4. We saw two ( sheep / sheeps ) eating grass in the field.</div><div class="ws-ans">解答：sheep</div></div>
+          <div class="ws-item"><div>5. The tree has many green ( leaf / leaves ) in spring.</div><div class="ws-ans">解答：leaves</div></div>
+          <div class="ws-item"><div>6. My dad saw four ( deer / deers ) in the forest during his trip.</div><div class="ws-ans">解答：deer</div></div>
+        </div>
+
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Complete each sentence with the plural form of the word in the ( ) (20%, 4 pts each)</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. There are many _______ (person) at the bus stop.</div><div class="ws-ans">解答：people</div></div>
+          <div class="ws-item"><div>2. The cat chases two _______ (mouse) in the kitchen.</div><div class="ws-ans">解答：mice</div></div>
+          <div class="ws-item"><div>3. The three _______ (child) read quietly in the library.</div><div class="ws-ans">解答：children</div></div>
+          <div class="ws-item"><div>4. Be careful with those sharp _______ (knife) over there.</div><div class="ws-ans">解答：knives</div></div>
+          <div class="ws-item"><div>5. My _______ (foot) are cold because I forgot my socks.</div><div class="ws-ans">解答：feet</div></div>
+        </div>
+      </div>
+
+      <!-- Week 12-14 Triweekly Test (from image_a7c5b5.jpg) -->
+      <div id="test-w12-14" class="ws-paper">
+        <div class="ws-paper-header">
+          <div>
+            <div class="ws-paper-school">康橋國際學校 Grade 3 Intermediate — International Department (Hsinchu Campus)</div>
+            <div class="ws-paper-title">CET Triweekly Test Week 12–14</div>
+          </div>
+          <div class="ws-paper-meta">
+            <div>Class: <span>&nbsp;</span></div>
+            <div>English Name: <span>&nbsp;</span></div>
+            <div>Score: <span>&nbsp;</span></div>
+          </div>
+        </div>
+
+        <div class="ws-sec-heading">★ Vocabulary ★ (50%) — I. Vocabulary - Dictation (25%, 5 pts each)</div>
+        <div class="ws-paper-list" style="margin-bottom:16px;">
+          <div class="ws-item"><div>1. _______</div><div class="ws-ans">解答：blind</div></div>
+          <div class="ws-item"><div>2. _______</div><div class="ws-ans">解答：meal</div></div>
+          <div class="ws-item"><div>3. _______</div><div class="ws-ans">解答：area</div></div>
+          <div class="ws-item"><div>4. _______</div><div class="ws-ans">解答：endangered</div></div>
+          <div class="ws-item"><div>5. _______</div><div class="ws-ans">解答：spend / spent</div></div>
+        </div>
+
+        <div class="ws-sec-heading">II. Choose the word that best completes each sentence. (25%, 5 pts each)</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>active</td><td>hunt</td><td>hatch</td><td>nearly</td><td>surface</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. Owls like to _______ for mice at night because their big eyes can see well in the dark.</div><div class="ws-ans">解答：hunt（捕獵）</div></div>
+          <div class="ws-item"><div>2. The oil floats on the _______ of the water because it is lighter than water.</div><div class="ws-ans">解答：surface（表面）</div></div>
+          <div class="ws-item"><div>3. The baby sea turtles _______ from their eggs in the warm sand and crawl toward the ocean.</div><div class="ws-ans">解答：hatch（孵化）</div></div>
+          <div class="ws-item"><div>4. _______ one thousand people were waiting in line to get into the concert.</div><div class="ws-ans">解答：Nearly（注意句首字首大寫 Nearly！）</div></div>
+          <div class="ws-item"><div>5. My puppy is very _______ in the morning and loves running around the yard.</div><div class="ws-ans">解答：active（活躍的）</div></div>
+        </div>
+
+        <div class="ws-sec-heading" style="margin-top:22px;">★ Grammar ★ (50%) — I. Choose the correct noun from the word bank to complete each sentence. Capitalize the noun when needed. (25%, 5 pts each)</div>
+        <table class="ws-word-bank">
+          <thead><tr><th colspan="5">Word Bank</th></tr></thead>
+          <tbody><tr><td>moon festival</td><td>hsinchu</td><td>friday</td><td>april</td><td>mr. brown</td></tr></tbody>
+        </table>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. _______ is a city in Taiwan. People call it the "Windy City" because the wind is very strong!</div><div class="ws-ans">解答：Hsinchu（專有名詞，字首大寫！）</div></div>
+          <div class="ws-item"><div>2. I feel very excited on _______ evening because it marks the end of the school week and the start of the weekend.</div><div class="ws-ans">解答：Friday（星期為專有名詞，字首大寫！）</div></div>
+          <div class="ws-item"><div>3. Under the bright full moon in autumn, families gather outdoors to eat mooncakes and celebrate the _______.</div><div class="ws-ans">解答：Moon Festival（節日為專有名詞，字首皆大寫！）</div></div>
+          <div class="ws-item"><div>4. _______ is a helpful teacher who teaches us English every morning.</div><div class="ws-ans">解答：Mr. Brown（稱謂與姓氏皆大寫！）</div></div>
+          <div class="ws-item"><div>5. April Fools' Day always falls on the first day of _______, which is the fourth month of the year.</div><div class="ws-ans">解答：April（月份為專有名詞，字首大寫！）</div></div>
+        </div>
+
+        <div class="ws-sec-heading" style="margin-top:22px;">II. Use the correct present tense verb in the ( ) to complete each sentence. (25%, 5 pts each)</div>
+        <div class="ws-paper-list">
+          <div class="ws-item"><div>1. My cousin _______ (go) to the yard and picks some flowers.</div><div class="ws-ans">解答：goes（注意 My cousin 為第三人稱單數，且後方動詞為 picks，go 需加 es 變 goes！）</div></div>
+          <div class="ws-item"><div>2. My grandparents usually _______ (drive) to a grocery store to buy milk.</div><div class="ws-ans">解答：drive（主詞 My grandparents 為複數，用原形動詞 drive）</div></div>
+          <div class="ws-item"><div>3. Angel _______ (visit) the vet once a month because she worries about her sick puppy.</div><div class="ws-ans">解答：visits（主詞 Angel 為單數，動詞加 s）</div></div>
+          <div class="ws-item"><div>4. They _______ (learn) about sea animals in science class.</div><div class="ws-ans">解答：learn（主詞 They 為複數，用原形動詞 learn）</div></div>
+          <div class="ws-item"><div>5. The boys _______ (fly) kites and run around happily.</div><div class="ws-ans">解答：fly（主詞 The boys 為複數，用原形動詞 fly）</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 閱讀繪本分頁：The Underground Crowd ==================== -->
+  <div id="book-view" class="view-section">
+    <div class="quiz-header-bar" style="background:#f0f9ff; border-color:#bae6fd;">
+      <div>
+        <div class="score-display" style="color:#0369a1;">🌍 閱讀繪本：The Underground Crowd（作者：Gwen McCutcheon）</div>
+        <div style="font-size:1.06rem; color:#475569; margin-top:4px;">
+          主題：Nature's Wonders（自然奇觀）｜字數：537 words｜出版社：Rubicon / Savvas
+        </div>
+      </div>
+      <div class="quiz-actions">
+        <button class="ans-toggle-btn" style="background:#0369a1;" onclick="toggleAnswersByContainer('book-qa-container', this)">👁️ 顯示 / 隱藏閱讀理解解答</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ 列印閱讀筆記</button>
+      </div>
+    </div>
+
+    <!-- 核心單字與 Glossary -->
+    <div class="section-card" style="border-color:#7dd3fc;">
+      <h3 class="section-title" style="color:#0369a1;">📖 核心單字與 Glossary 詞彙整理</h3>
+      <div class="rule-box" style="background:#f0f9ff; border-left-color:#0369a1;">
+        <strong>書中重點詞彙：</strong>
+        <span class="tag-pill">sections（可區分的部位/段落）</span>
+        <span class="tag-pill">signs（線索、痕跡）</span>
+        <span class="tag-pill">survive（生存、活下來）</span>
+        <span class="tag-pill">armor（保護身體的甲殼/護甲）</span>
+        <span class="tag-pill">blind（看不見的）</span>
+        <span class="tag-pill">mammals（哺乳動物）</span>
+        <span class="tag-pill">nutrients（養分）</span>
+        <span class="tag-pill">predators（掠食者、天敵）</span>
+        <span class="tag-pill">senses（感官：味覺、觸覺、嗅覺、視覺、聽覺）</span>
+        <span class="tag-pill">nymph（昆蟲的若蟲）</span>
+      </div>
+    </div>
+
+    <!-- 五大地下動物重點筆記 -->
+    <div class="section-card" style="border-color:#7dd3fc;">
+      <h3 class="section-title" style="color:#0369a1;">🐾 五種地下動物重點整理（p.4–13）</h3>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h4>1. Earthworms（蚯蚓，p.4–5）</h4>
+          <ul class="clean-list">
+            <li><strong>身體構造：</strong>長幾英寸，由許多肌肉節（sections of muscle）組成；屬於無脊椎動物（invertebrates，沒有脊椎），壽命約 6 年。</li>
+            <li><strong>習性與益處：</strong>又稱 night crawlers（夜間爬行者），晚上常到地面；身上有小毛（tiny hairs）幫助穿行於緊密土壤，吃枯死植物並留下養分（nutrients）幫助植物生長。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>2. Moles（鼴鼠，p.6–7）</h4>
+          <ul class="clean-list">
+            <li><strong>身體構造：</strong>圓柱狀身體約 6 英寸長，是小型哺乳動物（mammals），壽命約 3 年；前爪像鏟子（shovel-like paws）且有長爪子可挖地道。</li>
+            <li><strong>習性：</strong>視力很差（nearly blind），主要靠觸覺（touch）與嗅覺（smell）找最愛吃的蠕蟲，並挖特別的房間儲存食物（曾發現一個洞穴裡有約 470 條蟲）。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>3. Cicadas（蟬，p.8–9）</h4>
+          <ul class="clean-list">
+            <li><strong>成長過程：</strong>雌蟬在樹枝產卵，孵化出的幼蟲稱為 nymph（若蟲），落地後鑽入地下吸食植物根部汁液（sap）長大，有的種類在地下待約 17 年。</li>
+            <li><strong>成蟲與叫聲：</strong>羽化並爬到地面後，成蟲壽命約 5 週；雄蟬會用身體發出嗡嗡聲與喀嚓聲吸引雌蟬。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>4. Armadillos（犰狳，p.10–11）</h4>
+          <ul class="clean-list">
+            <li><strong>身體構造：</strong>分布在美洲與美國南部，約有 20 種；身上有甲片（plates / body armor）防禦天敵；美國唯一的九帶犰狳約 2.5 英尺長。</li>
+            <li><strong>習性：</strong>西班牙文原意為「小小的裝甲生物」，白天炎熱時躲在地下，夜晚較涼爽時出來用嗅覺覓食昆蟲。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>5. Burrowing Owls（穴居貓頭鷹，p.12–13）</h4>
+          <ul class="clean-list">
+            <li><strong>棲息與外型：</strong>分布於南北美洲無樹開闊地，高約 10 英寸；常住進松鼠等其他動物挖好的洞穴；腿長如高蹺，方便看遠方，黃色眼睛視力很好。</li>
+            <li><strong>作息與保育：</strong>與多數貓頭鷹不同，牠們白天活動、晚上睡覺，吃洞穴附近的小動物與昆蟲；部分地區因農藥化學物質而面臨瀕危。</li>
+          </ul>
+        </div>
+
+        <div class="sub-card" style="background:#f0f9ff;">
+          <h4>6. Benefits of Burrowing（挖洞的好處，p.14–15）</h4>
+          <ul class="clean-list">
+            <li><strong>幫助生存（survive）：</strong>挖洞能幫動物找食物、躲避危險保安全、保持涼爽，甚至讓幼蟲/若蟲順利長成成蟲。</li>
+            <li><strong>大自然觀察：</strong>散步時仔細觀察，也許就能發現地下動物留下的線索（signs）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 逐頁呈現繪本內容（Page-by-Page Cards） -->
+    <div class="section-card" style="border-color:#7dd3fc;">
+      <h3 class="section-title" style="color:#0369a1;">📄 繪本逐頁內容整理（Page 2 – Page 16） <span class="page-badge" style="background:#e0f2fe; color:#0369a1;">免外部檔案・直接逐頁閱讀</span></h3>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h4>Page 2 — Contents（目錄）</h4>
+          <ul class="clean-list">
+            <li>3 Underground World</li>
+            <li>4 Earthworms</li>
+            <li>6 Moles</li>
+            <li>8 Cicadas</li>
+            <li>10 Armadillos</li>
+            <li>12 Burrowing Owls</li>
+            <li>14 Benefits of Burrowing</li>
+            <li>16 Glossary/Index</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 3 — Underground World</h4>
+          <p>There is more in nature than what you can see around you. If you dig down, you'll discover an underground world.</p>
+          <p style="margin-top:8px;">Burrowing means digging a hole or tunnel in the ground. Burrowing animals live underground. Some animals live there part of the time. Some live there almost all of the time.</p>
+          <p style="margin-top:8px;">Let's dig deeper. Meet some of the underground crowd! Here are a few animals that burrow: Armadillo, Earthworm, Chipmunk, Burrowing owl, Mole, Cicada.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 4 — Earthworms</h4>
+          <p>Earthworms are found all over the world, especially in places that have rich soil.</p>
+          <p style="margin-top:8px;">Their body is a few inches long. It is made of many sections of muscle.</p>
+          <p style="margin-top:8px;">Earthworms are invertebrates. This means they do not have a spine. Earthworms live for about six years.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 5 — Earthworms（Did You Know?）</h4>
+          <p><strong>Did You Know?</strong> Earthworms are also called night crawlers. They are called this because they are usually seen aboveground at night.</p>
+          <p style="margin-top:8px;">Earthworms are covered with tiny hairs. The hairs help them to move through dense soil.</p>
+          <p style="margin-top:8px;">Burrowing helps earthworms to hide from predators. Earthworms eat dead plants as they burrow. Earthworms are very important for good plant health. Their waste gives plants nutrients that help them grow.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 6 — Moles</h4>
+          <p>Moles have cylinder-shaped bodies. They are around six inches long. Moles are small mammals. They are found in many places around the world. They usually live for three years, mostly underground.</p>
+          <p style="margin-top:8px;">Moles have big shovel-like paws with long claws for digging tunnels. Moles travel from place to place in tunnels.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 7 — Moles（Did You Know?）</h4>
+          <p>Moles cannot see very well. They are nearly blind. Instead of eyes, moles use their senses of touch and smell. With only a few sniffs, they can find their favorite meal — worms!</p>
+          <p style="margin-top:8px;">Moles dig special rooms to store their food.</p>
+          <p style="margin-top:8px;"><strong>Did You Know?</strong> One mole burrow was found with about 470 worms inside.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 8 — Cicadas</h4>
+          <p>Cicadas are flying insects that are found throughout North America. They grow up underground.</p>
+          <p style="margin-top:8px;">First the female cicada lays eggs in a branch. A new cicada is called a nymph. When a nymph hatches, it drops to the ground and begins to burrow.</p>
+          <p style="margin-top:8px;">Adult cicadas live only about five weeks once they come to the surface.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 9 — Cicadas（Did You Know?）</h4>
+          <p>A cicada has no wings when it hatches. The nymph eats sap from plant roots underground. The sap helps the nymph grow. The nymph comes aboveground when its body and wings are fully grown.</p>
+          <p style="margin-top:8px;">Cicadas spend different amounts of time underground. One kind of cicada spends about 17 years underground!</p>
+          <p style="margin-top:8px;"><strong>Did You Know?</strong> Male cicadas are one of the world's loudest insects. They make buzzing and clicking noises with their bodies to attract females.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 10 — Armadillos</h4>
+          <p>Armadillos live in Central and South America, and in the southern part of the United States.</p>
+          <p style="margin-top:8px;">There are about 20 kinds of armadillos. They come in many different shapes and sizes.</p>
+          <p style="margin-top:8px;">Armadillos are covered with plates. This body armor protects them from predators.</p>
+          <p style="margin-top:8px;">Nine-banded armadillos are the only armadillos found in the United States. They are about two and a half feet long.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 11 — Armadillos（Did You Know?）</h4>
+          <p><strong>Did You Know?</strong> Armadillo means "little armored one" in Spanish.</p>
+          <p style="margin-top:8px;">Armadillos dig huge burrows. During the day when it is hot, they stay underground. They come out of their burrow at night when it's cooler.</p>
+          <p style="margin-top:8px;">Armadillos use their sense of smell to hunt. They find food, such as insects, in the dark.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 12 — Burrowing Owls</h4>
+          <p>Burrowing owls are found in treeless areas throughout North and South America. They are about ten inches tall. They live underground.</p>
+          <p style="margin-top:8px;">They usually move into burrows made by other underground animals, such as squirrels.</p>
+          <p style="margin-top:8px;"><strong>Did You Know?</strong> Burrowing owls are endangered in some areas. This is partly because of some chemicals that farmers use.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 13 — Burrowing Owls（Day &amp; Night / Eyes &amp; Legs）</h4>
+          <p>Most owls hunt at night and sleep during the day. Burrowing owls are active in the day and sleep at night. They eat small animals and insects found by their burrow.</p>
+          <p style="margin-top:8px;">Burrowing owls have long legs. They look as if they are on stilts. Their legs help them see long distances.</p>
+          <p style="margin-top:8px;">Burrowing owls have bright yellow eyes. They have strong eyesight.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 14–15 — Benefits of Burrowing</h4>
+          <p><strong>Benefits of Burrowing:</strong> Burrowing helps many animals survive in the areas where they live. When they burrow, they find food, stay safe, keep cool, and even grow to their adult form.</p>
+          <p style="margin-top:8px;">The next time you take a walk in nature, look around. Make sure to look closely and see if you can spot any signs of the underground crowd.</p>
+        </div>
+
+        <div class="sub-card">
+          <h4>Page 16 — Glossary</h4>
+          <ul class="clean-list">
+            <li><strong>armor:</strong> a covering that protects the body</li>
+            <li><strong>blind:</strong> unable to see</li>
+            <li><strong>mammals:</strong> warm-blooded animals that feed their babies with milk</li>
+            <li><strong>nutrients:</strong> substances needed for plants and animals to live and grow</li>
+            <li><strong>predators:</strong> animals that eat other animals</li>
+            <li><strong>sections:</strong> parts that can sometimes be divided</li>
+            <li><strong>senses:</strong> the ways humans and animals learn about the world (taste, touch, smell, sight, hearing)</li>
+            <li><strong>signs:</strong> hints or marks</li>
+            <li><strong>survive:</strong> stay alive</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 閱讀理解小測驗 -->
+    <div class="section-card" style="border-color:#7dd3fc;">
+      <h3 class="section-title" style="color:#0369a1;">📝 繪本閱讀理解問答（附參考解答）</h3>
+      <div id="book-qa-container" class="ws-grid">
+        <div class="ws-item">
+          <div>1. Why are earthworms also called "night crawlers"?</div>
+          <div class="ws-ans">解答：Because they are usually seen aboveground at night.</div>
+        </div>
+        <div class="ws-item">
+          <div>2. How do moles find food when they are nearly blind?</div>
+          <div class="ws-ans">解答：They use their senses of touch and smell.</div>
+        </div>
+        <div class="ws-item">
+          <div>3. What does a cicada nymph eat underground, and how long can one kind stay underground?</div>
+          <div class="ws-ans">解答：It eats sap from plant roots, and one kind can spend about 17 years underground.</div>
+        </div>
+        <div class="ws-item">
+          <div>4. How are burrowing owls different from most other owls?</div>
+          <div class="ws-ans">解答：They are active during the day and sleep at night.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 互動式教材整合分頁（無預覽框） ==================== -->
+  <div id="claude-artifact-view" class="view-section">
+    <div class="quiz-header-bar" style="background:#fffbeb; border-color:#fde68a;">
+      <div>
+        <div class="score-display" style="color:#b45309;">🧩 互動式教材總覽（共 3 份 Claude Artifact）</div>
+        <div style="font-size:1.08rem; color:#475569; margin-top:4px;">
+          點擊下方任一教材卡片或按鈕，即可直接在瀏覽器新分頁開啟互動教材。
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:#fcd34d;">
+      <h3 class="section-title" style="color:#b45309;">🚀 互動式教材連結專區</h3>
+      <div class="grid-2">
+        <div class="sub-card" style="border-color:#fde68a; background:#fffdf7;">
+          <h4 style="color:#b45309;">1. 英文聽寫練習 Week 10 + Week 11</h4>
+          <p style="color:#475569; margin-bottom:10px; word-break:break-all;">
+            網址：<code>https://claude.ai/artifact/FuCq1KdGrjyeMJwLFxxbbT</code>
+          </p>
+          <a href="https://claude.ai/artifact/FuCq1KdGrjyeMJwLFxxbbT" target="_blank" rel="noopener noreferrer" class="action-btn" style="background:#d97706; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            🚀 開啟英文聽寫練習（Week 10 + Week 11）
+          </a>
+        </div>
+
+        <div class="sub-card" style="border-color:#fde68a; background:#fffdf7;">
+          <h4 id="artifact-3-title" style="color:#b45309;">2. Irregular Plural Nouns（Grade 2 · Unit 2 · Workbook p.24–26）</h4>
+          <p style="color:#475569; margin-bottom:10px; word-break:break-all;">
+            網址：<code>https://claude.ai/artifact/Keqjkc6fZS7rbhYR5dshsk</code>
+          </p>
+          <a href="https://claude.ai/artifact/Keqjkc6fZS7rbhYR5dshsk" target="_blank" rel="noopener noreferrer" class="action-btn" style="background:#b45309; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            🚀 開啟 Irregular Plural Nouns 練習
+          </a>
+        </div>
+
+        <div class="sub-card" style="border-color:#fde68a; background:#fffdf7;">
+          <h4 style="color:#92400e;">3. Unit 2: Common & Proper Nouns · Unit 3: Present Tense Verbs</h4>
+          <p style="color:#475569; margin-bottom:10px; word-break:break-all;">
+            網址：<code>https://claude.ai/artifact/8BdYiuf3nCxGELNcPduJmH</code>
+          </p>
+          <a href="https://claude.ai/artifact/8BdYiuf3nCxGELNcPduJmH" target="_blank" rel="noopener noreferrer" class="action-btn" style="background:#92400e; color:white; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            🚀 開啟 Common/Proper Nouns & Present Tense 練習
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 第三部分：互動文法綜合測驗 ==================== -->
+  <div id="quiz-view" class="view-section">
+    <div class="quiz-header-bar">
+      <div>
+        <div class="score-display" id="score-text">🎯 期末模擬綜合測驗（共 25 題，每題 4 分）</div>
+        <div style="font-size:0.92rem; color:#475569; margin-top:2px;">結合線上複習與 KCIS 學校講義考點（含單複數陷阱、專有名詞、現在式與不規則過去式），送出立即自動批改！</div>
+      </div>
+      <div class="quiz-actions">
+        <button class="action-btn btn-submit" onclick="gradeQuiz()">✅ 送出批改</button>
+        <button class="action-btn btn-reset" onclick="resetQuiz()">🔄 重新作答</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ 列印試卷</button>
+      </div>
+    </div>
+
+    <!-- Part A: 選擇題 (12題) -->
+    <div class="section-card">
+      <h3 class="quiz-part-title">Part A. 文法選擇題（第 1 – 12 題，每題 4 分）</h3>
+      <div class="question-grid" id="mc-container"></div>
+    </div>
+
+    <!-- Part B: 填空題 (8題) -->
+    <div class="section-card">
+      <h3 class="quiz-part-title">Part B. 依提示字變化填空（第 13 – 20 題，每題 4 分，請注意單複數、大小寫與時態）</h3>
+      <div class="question-grid" id="fill-container"></div>
+    </div>
+
+    <!-- Part C: 雙週考單字選填 (5題) -->
+    <div class="section-card">
+      <h3 class="quiz-part-title">Part C. Week 10 & 11 雙週考單字選填（第 21 – 25 題，每題 4 分）</h3>
+      <div class="rule-box" style="margin-bottom:12px;">
+        <strong>單字提示庫：</strong> <code>predator</code>（掠食者） / <code>underground</code>（地下的） / <code>cover</code>（覆蓋） / <code>tunnel</code>（隧道） / <code>especially</code>（特別地）
+      </div>
+      <div class="question-grid" id="vocab-container"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 主分頁切換
+  function switchMainView(viewId, btnElement) {
+    document.querySelectorAll('.main-tab-btn').forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+  }
+
+  // 文法筆記子分頁切換
+  function showGrammar(targetId, btnElement) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    const blocks = document.querySelectorAll('.grammar-block');
+    blocks.forEach(block => {
+      if (targetId === 'all' || block.id === targetId) {
+        block.classList.add('active');
+      } else {
+        block.classList.remove('active');
+      }
+    });
+  }
+
+  // 錯誤位置提示切換（支援指定容器）
+  function toggleErrorHints(containerId, btn) {
+    const container = document.getElementById(containerId);
+    container.classList.toggle('show-hints');
+    btn.textContent = container.classList.contains('show-hints')
+      ? '🙈 隱藏錯誤位置提示'
+      : '💡 顯示 / 隱藏錯誤位置提示';
+  }
+
+  // 參考解答顯示切換（支援指定容器）
+  function toggleAnswersByContainer(containerId, btn) {
+    const container = document.getElementById(containerId);
+    container.classList.toggle('show-answers');
+    btn.textContent = container.classList.contains('show-answers')
+      ? '🙈 隱藏全部參考解答'
+      : '👁️ 顯示 / 隱藏全部參考解答';
+  }
+
+  // 測驗題庫資料（25題 x 4分 = 100分，完整融入學校講義重點）
+  const mcQuestions = [
+    {
+      id: "mc1",
+      tag: "W10-11 雙週考卷",
+      q: "1. The little boy lost two _______ when he was six years old.",
+      options: ["tooth", "teeth", "tooths"],
+      answer: "teeth",
+      explain: "tooth（牙齒）的複數為不規則變化 teeth（雙週考卷 W10&11）。"
+    },
+    {
+      id: "mc2",
+      tag: "W10-11 單複數陷阱",
+      q: "2. There is a _______ standing in front of your car.",
+      options: ["people", "person", "persons"],
+      answer: "person",
+      explain: "前面有冠詞 a（一個人），所以要用單數 person（講義 p.37 經典陷阱題）。"
+    },
+    {
+      id: "mc3",
+      tag: "W10-11 雙週考卷",
+      q: "3. The farmer has two _______ on his farm.",
+      options: ["ox", "oxs", "oxen"],
+      answer: "oxen",
+      explain: "ox（公牛）的複數為不規則變化 oxen（雙週考卷 W10&11）。"
+    },
+    {
+      id: "mc4",
+      tag: "W12-13 專有名詞",
+      q: "4. Which word is a Proper Noun（專有名詞）?",
+      options: ["country", "Spain", "holiday"],
+      answer: "Spain",
+      explain: "Spain（西班牙）是特定國家名稱，屬於專有名詞，字首大寫（講義 p.27）。"
+    },
+    {
+      id: "mc5",
+      tag: "W12-13 專有名詞",
+      q: "5. I enjoy the activities on _______.",
+      options: ["children's day", "Children's day", "Children's Day"],
+      answer: "Children's Day",
+      explain: "節日名稱屬於專有名詞，Children's 與 Day 的字首都要大寫（講義 p.38）。"
+    },
+    {
+      id: "mc6",
+      tag: "W12-13 專有名詞",
+      q: "6. The family moved to _______ two years ago.",
+      options: ["hsinchu city", "Hsinchu City", "Hsinchu city"],
+      answer: "Hsinchu City",
+      explain: "城市專有名詞 Hsinchu City 兩個單字的字首皆須大寫（講義 p.29）。"
+    },
+    {
+      id: "mc7",
+      tag: "W14 現在式動詞",
+      q: "7. The farmers _______ the cows every morning.",
+      options: ["feed", "feeds", "feeding"],
+      answer: "feed",
+      explain: "主詞 The farmers 是複數，現在式動詞用原形 feed，不加 s（講義 p.41）。"
+    },
+    {
+      id: "mc8",
+      tag: "W14 現在式動詞",
+      q: "8. My sister _______ a heavy school bag to school.",
+      options: ["carry", "carrys", "carries"],
+      answer: "carries",
+      explain: "主詞 My sister 為第三人稱單數，carry 為「子音+y」，去 y 加 -ies（講義 p.56）。"
+    },
+    {
+      id: "mc9",
+      tag: "W15-16 過去與未來式",
+      q: "9. The performance _______ soon! Let's take a seat.",
+      options: ["started", "starts", "will start"],
+      answer: "will start",
+      explain: "句中有 soon（很快、即將），表示未來式，使用 will + 原形動詞（講義 p.45）。"
+    },
+    {
+      id: "mc10",
+      tag: "W15-16 不規則過去式",
+      q: "10. Last night Sue _______ a cute kitten.",
+      options: ["see", "saw", "will see"],
+      answer: "saw",
+      explain: "Last night（昨晚）為過去時間，see 的不規則過去式為 saw（講義 p.48）。"
+    },
+    {
+      id: "mc11",
+      tag: "W15-16 不規則過去式",
+      q: "11. The women _______ a pretty cake yesterday.",
+      options: ["buy", "bought", "buyed"],
+      answer: "bought",
+      explain: "buy 的不規則過去式為 bought（講義 p.48）。"
+    },
+    {
+      id: "mc12",
+      tag: "W15-16 不規則過去式",
+      q: "12. A blue vase _______ and broke into pieces.",
+      options: ["fall", "falled", "fell"],
+      answer: "fell",
+      explain: "後面動詞為 broke（過去式），fall 的不規則過去式為 fell（講義 p.48）。"
+    }
+  ];
+
+  const fillQuestions = [
+    {
+      id: "fill1",
+      tag: "W10-11 雙週考卷",
+      prefix: "13. Be careful with those sharp ",
+      suffix: " (knife) over there.",
+      answer: "knives",
+      caseSensitive: false,
+      explain: "knife 字尾為 fe，去 fe 改為 -ves（knives）（雙週考卷 W10&11）。"
+    },
+    {
+      id: "fill2",
+      tag: "W10-11 雙週考卷",
+      prefix: "14. My ",
+      suffix: " (foot) are cold because I forgot my socks.",
+      answer: "feet",
+      caseSensitive: false,
+      explain: "foot（腳）的複數為不規則變化 feet（雙週考卷 W10&11）。"
+    },
+    {
+      id: "fill3",
+      tag: "W12-13 專有名詞大寫",
+      prefix: "15. Leo is talking with ",
+      suffix: " (ms. johnson). (請注意大小寫)",
+      answer: "Ms. Johnson",
+      caseSensitive: true,
+      explain: "稱謂與姓氏皆為專有名詞，字首都要大寫（Ms. Johnson）（講義 p.28）。"
+    },
+    {
+      id: "fill4",
+      tag: "W12-13 專有名詞大寫",
+      prefix: "16. They went to ",
+      suffix: " (taipei 101) last Thursday. (請注意大小寫)",
+      answer: "Taipei 101",
+      caseSensitive: true,
+      explain: "特定地標屬於專有名詞，字首大寫（Taipei 101）（講義 p.28）。"
+    },
+    {
+      id: "fill5",
+      tag: "W14 現在式動詞",
+      prefix: "17. The swan sometimes ",
+      suffix: " (swim) in the pond.",
+      answer: "swims",
+      caseSensitive: false,
+      explain: "主詞 The swan 為單數，sometimes 表示現在習慣，swim 加 -s（swims）（講義 p.42）。"
+    },
+    {
+      id: "fill6",
+      tag: "W15-16 過去式動詞",
+      prefix: "18. My dad ",
+      suffix: " (jog) around the park this morning.",
+      answer: "jogged",
+      caseSensitive: false,
+      explain: "jog 為「短母音+子音」，過去式重複字尾 g 再加 -ed（jogged）（講義 p.44）。"
+    },
+    {
+      id: "fill7",
+      tag: "W15-16 不規則過去式",
+      prefix: "19. The police ",
+      suffix: " (catch) the thief last night.",
+      answer: "caught",
+      caseSensitive: false,
+      explain: "catch 的不規則過去式為 caught（講義 p.58）。"
+    },
+    {
+      id: "fill8",
+      tag: "W15-16 未來式動詞",
+      prefix: "20. I ",
+      suffix: " (hand) in my homework tomorrow.",
+      answer: "will hand",
+      caseSensitive: false,
+      explain: "tomorrow（明天）為未來時間，使用 will + 原形動詞（will hand）（講義 p.57）。"
+    }
+  ];
+
+  const vocabQuestions = [
+    {
+      id: "vocab1",
+      tag: "W10-11 雙週考單字",
+      prefix: "21. I enjoy many sports, but I ",
+      suffix: " like basketball.",
+      answer: "especially",
+      caseSensitive: false,
+      explain: "especially 意為「特別地、尤其」（雙週考卷 W10&11）。"
+    },
+    {
+      id: "vocab2",
+      tag: "W10-11 雙週考單字",
+      prefix: "22. We walked through the dark ",
+      suffix: " to reach the other side.",
+      answer: "tunnel",
+      caseSensitive: false,
+      explain: "tunnel 意為「隧道」（雙週考卷 W10&11）。"
+    },
+    {
+      id: "vocab3",
+      tag: "W10-11 雙週考單字",
+      prefix: "23. The groundhog sleeps in an ",
+      suffix: " home during the winter.",
+      answer: "underground",
+      caseSensitive: false,
+      explain: "underground 意為「地下的」（雙週考卷 W10&11）。"
+    },
+    {
+      id: "vocab4",
+      tag: "W10-11 雙週考單字",
+      prefix: "24. The deer ran away when it saw a ",
+      suffix: " nearby.",
+      answer: "predator",
+      caseSensitive: false,
+      explain: "predator 意為「掠食者、天敵」（雙週考卷 W10&11）。"
+    },
+    {
+      id: "vocab5",
+      tag: "W10-11 雙週考單字",
+      prefix: "25. Mom used a towel to ",
+      suffix: " the baby while she slept.",
+      answer: "cover",
+      caseSensitive: false,
+      explain: "cover 意為「覆蓋、蓋住」（雙週考卷 W10&11）。"
+    }
+  ];
+
+  // 渲染測驗題目
+  function renderQuiz() {
+    const mcContainer = document.getElementById('mc-container');
+    mcContainer.innerHTML = mcQuestions.map(item => `
+      <div class="q-card" id="card-${item.id}">
+        <div class="q-text"><span class="q-tag">${item.tag}</span>${item.q}</div>
+        <div class="options-row">
+          ${item.options.map(opt => `
+            <label class="opt-label">
+              <input type="radio" name="${item.id}" value="${opt}">
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+        <div class="feedback-msg" id="fb-${item.id}"></div>
+      </div>
+    `).join('');
+
+    const fillContainer = document.getElementById('fill-container');
+    fillContainer.innerHTML = fillQuestions.map(item => `
+      <div class="q-card" id="card-${item.id}">
+        <div class="q-text">
+          <span class="q-tag">${item.tag}</span>
+          ${item.prefix}
+          <input type="text" class="fill-input" id="input-${item.id}" placeholder="輸入答案" autocomplete="off">
+          ${item.suffix}
+        </div>
+        <div class="feedback-msg" id="fb-${item.id}"></div>
+      </div>
+    `).join('');
+
+    const vocabContainer = document.getElementById('vocab-container');
+    vocabContainer.innerHTML = vocabQuestions.map(item => `
+      <div class="q-card" id="card-${item.id}">
+        <div class="q-text">
+          <span class="q-tag">${item.tag}</span>
+          ${item.prefix}
+          <input type="text" class="fill-input" id="input-${item.id}" placeholder="輸入單字" autocomplete="off">
+          ${item.suffix}
+        </div>
+        <div class="feedback-msg" id="fb-${item.id}"></div>
+      </div>
+    `).join('');
+  }
+
+  // 自動批改功能
+  function gradeQuiz() {
+    let score = 0;
+
+    // 批改選擇題
+    mcQuestions.forEach(item => {
+      const selected = document.querySelector(`input[name="${item.id}"]:checked`);
+      const card = document.getElementById(`card-${item.id}`);
+      const fb = document.getElementById(`fb-${item.id}`);
+      card.classList.remove('correct', 'incorrect');
+      fb.classList.remove('ok', 'err');
+
+      if (selected && selected.value === item.answer) {
+        score += 4;
+        card.classList.add('correct');
+        fb.textContent = `⭕ 答對了！${item.explain}`;
+        fb.classList.add('show', 'ok');
+      } else {
+        card.classList.add('incorrect');
+        fb.textContent = `❌ 正確答案：${item.answer}（${item.explain}）`;
+        fb.classList.add('show', 'err');
+      }
+    });
+
+    // 批改填空題與單字選填題
+    [...fillQuestions, ...vocabQuestions].forEach(item => {
+      const inputEl = document.getElementById(`input-${item.id}`);
+      const userVal = inputEl.value.trim().replace(/\s+/g, ' ');
+      const card = document.getElementById(`card-${item.id}`);
+      const fb = document.getElementById(`fb-${item.id}`);
+      card.classList.remove('correct', 'incorrect');
+      fb.classList.remove('ok', 'err');
+
+      const isMatch = item.caseSensitive
+        ? userVal === item.answer
+        : userVal.toLowerCase() === item.answer.toLowerCase();
+
+      if (isMatch) {
+        score += 4;
+        card.classList.add('correct');
+        fb.textContent = `⭕ 答對了！${item.explain}`;
+        fb.classList.add('show', 'ok');
+      } else {
+        card.classList.add('incorrect');
+        fb.textContent = `❌ 正確答案：${item.answer}（${item.explain}）`;
+        fb.classList.add('show', 'err');
+      }
+    });
+
+    const scoreText = document.getElementById('score-text');
+    let comment = score === 100 ? "太棒了！滿分通關 🎉" : score >= 80 ? "表現很優秀喔！👏" : "再複習一下錯題會更厲害 💪";
+    scoreText.textContent = `🏆 測驗得分：${score} / 100 分 — ${comment}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 重置測驗
+  function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.fill-input').forEach(inp => inp.value = '');
+    document.querySelectorAll('.q-card').forEach(c => c.classList.remove('correct', 'incorrect'));
+    document.querySelectorAll('.feedback-msg').forEach(f => {
+      f.classList.remove('show', 'ok', 'err');
+      f.textContent = '';
+    });
+    document.getElementById('score-text').textContent = '🎯 期末模擬綜合測驗（共 25 題，每題 4 分）';
+  }
+
+  // 重新載入 Claude Artifact iframe
+  function reloadArtifactFrame(iframeId = 'claude-iframe') {
+    const iframe = document.getElementById(iframeId);
+    if (iframe) {
+      iframe.src = iframe.src;
+    }
+  }
+
+  // 為所有練習題卡片加上可輸入答案的欄位與單題/整區批改功能
+  function parseExpectedAnswers(ansText) {
+    // 取出「解答：」或「參考句：」後面的主要答案（去掉括號內中文補充）
+    let cleaned = ansText.replace(/^(解答|參考句)：/, '').trim();
+    // 若有「（...）」中文說明，先取括號前主要答案，但也保留完整字串比對
+    let mainPart = cleaned.split('（')[0].split('(')[0].trim();
+    // 支援以 "/" 分隔的多組可接受答案（例如 "Anna / Mike"）
+    let parts = mainPart.split('/').map(s => s.trim().replace(/\.$/, ''));
+    let allCandidates = new Set(parts);
+    allCandidates.add(mainPart.replace(/\.$/, ''));
+    return Array.from(allCandidates).filter(Boolean);
+  }
+
+  function speakWord(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('您的瀏覽器不支援語音發音功能');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const parts = text.split('/').map(s => s.trim()).filter(Boolean);
+    const toSpeak = parts.join(', ');
+    const utter = new SpeechSynthesisUtterance(toSpeak);
+    utter.lang = 'en-US';
+    utter.rate = 0.88;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function evaluateWsItem(itemEl) {
+    const inputEl = itemEl.querySelector('.ws-input');
+    const ansEl = itemEl.querySelector('.ws-ans');
+    const statusEl = itemEl.querySelector('.ws-status');
+    if (!inputEl || !ansEl || !statusEl) return;
+
+    const userVal = inputEl.value.trim().replace(/\s+/g, ' ').replace(/\.$/, '');
+    itemEl.classList.remove('ws-correct', 'ws-wrong');
+    statusEl.classList.remove('ok', 'err');
+
+    if (!userVal) {
+      statusEl.textContent = '請先輸入答案';
+      statusEl.classList.add('err');
+      return;
+    }
+
+    const candidates = parseExpectedAnswers(ansEl.textContent);
+    // 針對專有名詞大寫題做嚴格大小寫比對
+    const isCapitalQuiz = ansEl.textContent.includes('Monday') || ansEl.textContent.includes('Mr.') ||
+      ansEl.textContent.includes('Hsinchu City') || ansEl.textContent.includes('Christmas') ||
+      ansEl.textContent.includes('Saturday') || ansEl.textContent.includes('July') ||
+      ansEl.textContent.includes('Ms. Jackson') || ansEl.textContent.includes("Children's Day") ||
+      ansEl.textContent.includes('Anna / Mike') || ansEl.textContent.includes('Nearly') || ansEl.textContent.includes('Hsinchu') || ansEl.textContent.includes('Friday') || ansEl.textContent.includes('Moon Festival') || ansEl.textContent.includes('Mr. Brown') || ansEl.textContent.includes('April');
+
+    const matched = candidates.some(cand =>
+      isCapitalQuiz ? userVal === cand : userVal.toLowerCase() === cand.toLowerCase()
+    );
+
+    if (matched) {
+      itemEl.classList.remove('ws-show-ans');
+      itemEl.classList.add('ws-correct');
+      statusEl.textContent = '⭕ 正確！';
+      statusEl.classList.add('ok');
+    } else {
+      itemEl.classList.add('ws-wrong', 'ws-show-ans');
+      statusEl.textContent = `❌ 回答錯誤，正確解答如下：`;
+      statusEl.classList.add('err');
+    }
+  }
+
+  function resetSingleWsItem(itemEl) {
+    const inputEl = itemEl.querySelector('.ws-input');
+    const statusEl = itemEl.querySelector('.ws-status');
+    if (inputEl) {
+      inputEl.value = '';
+      localStorage.removeItem(inputEl.id);
+      inputEl.focus();
+    }
+    itemEl.classList.remove('ws-correct', 'ws-wrong', 'ws-show-ans');
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.classList.remove('ok', 'err');
+    }
+  }
+
+  function clearWorksheetInputs(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.querySelectorAll('.ws-item').forEach(item => {
+      resetSingleWsItem(item);
+    });
+  }
+
+  function checkWorksheetInputs(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.querySelectorAll('.ws-item').forEach(item => {
+      const inputEl = item.querySelector('.ws-input');
+      if (inputEl && inputEl.value.trim() !== '') {
+        evaluateWsItem(item);
+      }
+    });
+  }
+
+  
+  function switchPaperTab(containerId, targetId, btnEl) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.querySelectorAll('.ws-subtab-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    container.querySelectorAll('.ws-paper').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(targetId);
+    if (target) target.classList.add('active');
+  }
+
+  function initWorksheetInputs() {
+    document.querySelectorAll('.ws-item').forEach((item, idx) => {
+      if (item.querySelector('.ws-input')) return;
+      const ansEl = item.querySelector('.ws-ans');
+      if (!ansEl) return;
+
+      // 如果是「作業紙模式 (.ws-paper)」內的題目，使用行內底線／造句橫線
+      if (item.closest('.ws-paper')) {
+        const promptDiv = item.querySelector('div:first-child');
+        if (!promptDiv) return;
+        const inputId = 'ws-inp-' + idx;
+        const saved = localStorage.getItem(inputId) || '';
+        const isWriting = ansEl.textContent.includes('參考句：');
+
+        if (isWriting) {
+          const linesWrap = document.createElement('div');
+          linesWrap.className = 'ws-writing-lines';
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'ws-writing-input ws-input';
+          inp.id = inputId;
+          inp.placeholder = '在此造句...';
+          inp.autocomplete = 'off';
+          inp.value = saved;
+          inp.addEventListener('input', () => localStorage.setItem(inputId, inp.value));
+
+          const extra = document.createElement('div');
+          extra.className = 'ws-extra-line';
+
+          linesWrap.appendChild(inp);
+          linesWrap.appendChild(extra);
+          item.insertBefore(linesWrap, ansEl);
+        } else if (promptDiv.innerHTML.includes('_______')) {
+          promptDiv.innerHTML = promptDiv.innerHTML.replace(
+            '_______',
+            `<input type="text" class="ws-inline-input ws-input" id="${inputId}" autocomplete="off">`
+          );
+          const inp = document.getElementById(inputId);
+          if (inp) {
+            inp.value = saved;
+            inp.addEventListener('input', () => localStorage.setItem(inputId, inp.value));
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') evaluateWsItem(item);
+            });
+          }
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'ws-inline-input ws-input';
+          inp.id = inputId;
+          inp.placeholder = '答案';
+          inp.autocomplete = 'off';
+          inp.value = saved;
+          inp.addEventListener('input', () => localStorage.setItem(inputId, inp.value));
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') evaluateWsItem(item);
+          });
+          promptDiv.appendChild(inp);
+        }
+
+        const actions = document.createElement('span');
+        actions.className = 'ws-mini-actions';
+
+        // 針對聽寫題（題目文字只有編號與空格，如 "1. _______"）加上可點擊發音的喇叭按鈕
+        const rawPrompt = promptDiv.textContent.replace(/\s+/g, ' ').trim();
+        const isDictation = /^\d+\.\s*$/.test(rawPrompt);
+        if (isDictation) {
+          const speakCandidates = parseExpectedAnswers(ansEl.textContent);
+          const speakTarget = speakCandidates.length > 0 ? speakCandidates[speakCandidates.length - 1] : '';
+          const speakBtn = document.createElement('button');
+          speakBtn.type = 'button';
+          speakBtn.className = 'ws-speak-btn';
+          speakBtn.title = '點擊聽單字發音';
+          speakBtn.textContent = '🔊 發音';
+          speakBtn.addEventListener('click', () => speakWord(speakTarget));
+          actions.appendChild(speakBtn);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ws-check-btn';
+        btn.textContent = '檢查';
+        btn.addEventListener('click', () => evaluateWsItem(item));
+
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'ws-clear-btn';
+        clearBtn.textContent = '清除';
+        clearBtn.addEventListener('click', () => resetSingleWsItem(item));
+
+        const status = document.createElement('span');
+        status.className = 'ws-status';
+
+        actions.appendChild(btn);
+        actions.appendChild(clearBtn);
+        actions.appendChild(status);
+        promptDiv.appendChild(actions);
+        return;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'ws-input-row';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'ws-input';
+      input.id = 'ws-inp-' + idx;
+      input.placeholder = '在這裡寫答案...';
+      input.autocomplete = 'off';
+
+      const saved = localStorage.getItem(input.id);
+      if (saved) input.value = saved;
+
+      input.addEventListener('input', () => {
+        localStorage.setItem(input.id, input.value);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          evaluateWsItem(item);
+        }
+      });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ws-check-btn';
+      btn.textContent = '檢查這題';
+      btn.addEventListener('click', () => evaluateWsItem(item));
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'ws-clear-btn';
+      clearBtn.textContent = '清除';
+      clearBtn.addEventListener('click', () => resetSingleWsItem(item));
+
+      const status = document.createElement('span');
+      status.className = 'ws-status';
+
+      row.appendChild(input);
+      row.appendChild(btn);
+      row.appendChild(clearBtn);
+      row.appendChild(status);
+      item.insertBefore(row, ansEl);
+    });
+  }
+
+  // 初始化與儲存勾選進度
+  document.addEventListener('DOMContentLoaded', () => {
+    renderQuiz();
+    initWorksheetInputs();
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(chk => {
+      const saved = localStorage.getItem(chk.id);
+      if (saved === 'true') {
+        chk.checked = true;
+      }
+      chk.addEventListener('change', () => {
+        localStorage.setItem(chk.id, chk.checked);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
