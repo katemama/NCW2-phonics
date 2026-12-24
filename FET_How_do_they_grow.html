@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Reading Comprehension: How Do They Grow? (Grade 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ecfdf5 100%);
+      min-height: 100vh;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn.active {
+      background-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    .option-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      transition: all 0.12s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #d97706;
+      background-color: #fffbeb;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .option-btn.correct {
+      background-color: #10b981 !important;
+      border-color: #047857 !important;
+      color: #ffffff !important;
+      animation: popBounce 0.35s ease;
+    }
+    .option-btn.wrong {
+      background-color: #ef4444 !important;
+      border-color: #b91c1c !important;
+      color: #ffffff !important;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+  
+    html {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 19px;
+      }
+    }
+    body {
+      line-height: 1.65;
+    }
+    .option-btn {
+      font-size: 1.15rem !important;
+      padding: 1rem 1.25rem !important;
+    }
+    textarea {
+      font-size: 1.1rem !important;
+    }
+    
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+          G3
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            How Do They Grow? 互動閱讀測驗
+          </h1>
+          <p class="text-base text-slate-500 font-medium">
+            by Leila Han ・ 點選分頁切換課文朗讀、選擇題測驗與簡答練習
+          </p>
+        </div>
+      </div>
+
+      <!-- Score Badge -->
+      <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-full">
+        <span class="text-base font-bold text-amber-800 uppercase tracking-wide">Part A 得分</span>
+        <span id="liveScore" class="text-base font-black text-amber-700">0 分</span>
+        <span id="liveFraction" class="text-base font-semibold text-amber-600">(0/3)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pb-3 flex gap-2 overflow-x-auto">
+      <button type="button" onclick="switchTab('reading')" id="tab-reading" class="tab-btn active px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        📖 1. Reading 課文朗讀
+      </button>
+      <button type="button" onclick="switchTab('partA')" id="tab-partA" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🎯 2. Part A 選擇題
+      </button>
+      <button type="button" onclick="switchTab('partB')" id="tab-partB" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        ✍️ 3. Part B 簡答題
+      </button>
+      <button type="button" onclick="switchTab('answerKey')" id="tab-answerKey" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🔑 4. Answer Key 總解答
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: READING PASSAGE                                    -->
+    <!-- ========================================================= -->
+    <section id="panel-reading" class="space-y-6">
+      <article class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">
+              Grade 3 Science Reading
+            </span>
+            <h2 class="text-4xl font-black text-slate-900">How Do They Grow?</h2>
+            <p class="text-base text-slate-500 italic">by Leila Han</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakText('full-passage')" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white text-base font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+              🔊 朗讀全文
+            </button>
+            <button type="button" onclick="stopSpeaking()" class="inline-flex items-center gap-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-base font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ⏹ 停止
+            </button>
+          </div>
+        </div>
+
+        <div id="full-passage-content" class="space-y-6">
+          <!-- Intro -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xl leading-relaxed text-slate-800 space-y-2">
+            <p>
+              Learn about how some animals grow and change. This frog was not always big and brown. This butterfly did not always have bright wings.
+            </p>
+            <p>
+              Living things grow and change. Sometimes the change is <strong class="text-amber-700 bg-amber-100 px-1 rounded">dramatic</strong>, and the living thing experiences a <strong class="text-amber-700 bg-amber-100 px-1 rounded">transformation</strong>. Let’s look at the transformations that occur in the lives of butterflies and frogs.
+            </p>
+          </div>
+
+          <!-- Butterfly & Frog -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xl leading-relaxed text-slate-800">
+            <div class="border border-amber-200 bg-amber-50/40 rounded-2xl p-5">
+              <div class="flex items-center justify-between border-b border-amber-200 pb-2 mb-3">
+                <h3 class="text-lg font-black text-amber-800">🦋 Butterfly</h3>
+                <button type="button" onclick="speakText('butterfly-sec')" class="text-base font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg cursor-pointer">🔊 聽這段</button>
+              </div>
+              <div id="butterfly-sec-content" class="space-y-3.5">
+                <p>First, a butterfly must find a place to lay eggs. A leaf is a good place.</p>
+                <p>Soon an egg will hatch, and a tiny caterpillar will crawl out. The caterpillar starts to eat right away. It <strong class="text-amber-700 bg-amber-100 px-1 rounded">munches</strong> on plants.</p>
+                <p>Next, the caterpillar hangs from a branch and builds a chrysalis around itself. It hangs there and does not move. But changes happen inside.</p>
+                <p>Then the butterfly breaks out of the chrysalis. It spreads its wings and is ready to fly.</p>
+              </div>
+            </div>
+
+            <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-5">
+              <div class="flex items-center justify-between border-b border-emerald-200 pb-2 mb-3">
+                <h3 class="text-lg font-black text-emerald-800">🐸 Frog</h3>
+                <button type="button" onclick="speakText('frog-sec')" class="text-base font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg cursor-pointer">🔊 聽這段</button>
+              </div>
+              <div id="frog-sec-content" class="space-y-3.5">
+                <p>A frog lays eggs in the water. Soon, an egg hatches. A tiny tadpole <strong class="text-amber-700 bg-amber-100 px-1 rounded">wiggles</strong> out.</p>
+                <p>A tadpole lives in the water. It is very <strong class="text-amber-700 bg-amber-100 px-1 rounded">vulnerable</strong>. It must depend on its camouflage to <strong class="text-amber-700 bg-amber-100 px-1 rounded">survive</strong>.</p>
+                <p>It starts to grow legs. The tadpole’s legs grow and grow. Finally, when the tadpole is developed enough, it can leave the water.</p>
+                <p>Now the tadpole is a frog. The frog can hop on land. It can swim in the water, too.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Words -->
+        <div class="mt-6 bg-amber-50/80 border border-amber-200 rounded-2xl p-4 text-base text-slate-700">
+          <p class="text-base font-extrabold text-amber-800 uppercase tracking-wider mb-2">📚 Key Words</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+            <p><strong>dramatic:</strong> very noticeable or surprising</p>
+            <p><strong>munches:</strong> chews</p>
+            <p><strong>wiggles:</strong> moves from side to side</p>
+            <p><strong>vulnerable:</strong> has no protection</p>
+            <p><strong>survive:</strong> to continue to live</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="switchTab('partA')" class="bg-amber-600 hover:bg-amber-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+            開始做題：Part A 選擇題 ➔
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PART A MULTIPLE CHOICE                             -->
+    <!-- ========================================================= -->
+    <section id="panel-partA" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-4xl font-black text-slate-900">Part A: Multiple Choice</h2>
+            <p class="text-base text-slate-500 mt-0.5">點擊正確選項，立即判分並計算百分制成績！</p>
+          </div>
+          <button type="button" onclick="resetPartA()" class="text-base font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-4 py-2 rounded-xl transition cursor-pointer">
+            🔄 重新作答
+          </button>
+        </div>
+
+        <div id="quizContainer" class="space-y-6"></div>
+
+        <!-- Result Banner -->
+        <div id="partAResult" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 text-center">
+          <div class="text-4xl mb-2">🎉</div>
+          <h3 class="text-xl font-black text-slate-900">Part A 作答完成！</h3>
+          <p id="finalPartAScoreText" class="text-4xl font-black text-amber-600 my-2">100 分</p>
+          <p id="finalPartADetail" class="text-base font-bold text-slate-600 mb-4"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="resetPartA()" class="bg-white border-2 border-amber-600 text-amber-700 font-bold px-5 py-2.5 rounded-xl hover:bg-amber-50 transition cursor-pointer">
+              再練一次
+            </button>
+            <button type="button" onclick="switchTab('partB')" class="bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-amber-700 transition cursor-pointer">
+              前往 Part B 簡答題 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PART B SHORT ANSWER                                -->
+    <!-- ========================================================= -->
+    <section id="panel-partB" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Part B: Short Answer</h2>
+          <p class="text-base text-slate-500 mt-0.5">在下方輸入完整英文句子，完成後可點擊「顯示參考答案」自我檢核。</p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-2">
+              1. Retrieval (提取)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              1. According to the passage, where does a butterfly lay its eggs, and where does a frog lay its eggs?
+            </p>
+            <textarea rows="2" placeholder="Write your answer in a complete sentence..." class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b1')" class="text-base font-bold text-amber-700 hover:text-amber-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b1" class="hidden mt-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-base text-slate-800">
+                <strong class="text-amber-800">Sample Answer:</strong> A butterfly lays its eggs on a leaf, and a frog lays its eggs in the water.
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-2">
+              2. Analysis (分析)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              2. How are the life cycles of a butterfly and a frog similar, and how are they different? Write one way they are similar and one way they are different.
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b2')" class="text-base font-bold text-amber-700 hover:text-amber-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b2" class="hidden mt-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-base text-slate-800">
+                <strong class="text-amber-800">Sample Answer:</strong> They are similar because both butterflies and frogs hatch from eggs and go through a dramatic transformation. They are different because a caterpillar builds a chrysalis on a branch and becomes a butterfly that flies, while a tadpole lives in the water, grows legs, and becomes a frog that can hop on land and swim.
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-2">
+              3. Extension (延伸)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              3. Think of another animal or plant that changes as it grows (for example, a baby bird, a puppy, or a seed). How does it look at the beginning, and how does it change as it grows?
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b3')" class="text-base font-bold text-amber-700 hover:text-amber-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b3" class="hidden mt-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-base text-slate-800">
+                <strong class="text-amber-800">Sample Answer (answers will vary):</strong> A baby bird hatches from an egg with no feathers and stays in its nest. As it grows, its parents feed it food, and it develops strong feathers and wings so it can fly on its own.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ANSWER KEY                                         -->
+    <!-- ========================================================= -->
+    <section id="panel-answerKey" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Answer Key 總解答</h2>
+          <span class="text-base font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+            Teacher / Parent Guide
+          </span>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part A: Multiple Choice</h3>
+        <ol class="space-y-3 text-lg text-slate-800 bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+          <li><span class="font-black text-amber-700">1. (B)</span> Butterflies and frogs go through big transformations as they grow.</li>
+          <li><span class="font-black text-amber-700">2. (A)</span> A tiny caterpillar crawls out and starts to munch on plants.</li>
+          <li><span class="font-black text-amber-700">3. (C)</span> Because it is very vulnerable and needs to survive.</li>
+        </ol>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part B: Short Answer</h3>
+        <div class="space-y-4 text-lg text-slate-800">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-amber-700 mb-1">1. Retrieval (提取)</p>
+            <p>A butterfly lays its eggs on a leaf, and a frog lays its eggs in the water.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-amber-700 mb-1">2. Analysis (分析)</p>
+            <p><strong class="text-slate-600">Sample Answer:</strong> They are similar because both butterflies and frogs hatch from eggs and go through a dramatic transformation. They are different because a caterpillar builds a chrysalis on a branch and becomes a butterfly that flies, while a tadpole lives in the water, grows legs, and becomes a frog that can hop on land and swim.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-amber-700 mb-1">3. Extension (延伸)</p>
+            <p><strong class="text-slate-600">Answers will vary. Sample Answer:</strong> A baby bird hatches from an egg with no feathers and stays in its nest. As it grows, its parents feed it food, and it develops strong feathers and wings so it can fly on its own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const AudioFX = {
+      ctx: null,
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+      success() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } catch (e) {}
+      },
+      error() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } catch (e) {}
+      }
+    };
+
+    const Confetti = {
+      canvas: document.getElementById('confettiCanvas'),
+      ctx: document.getElementById('confettiCanvas').getContext('2d'),
+      particles: [], animId: null,
+      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      fire() {
+        this.resize();
+        const colors = ['#d97706', '#f59e0b', '#10b981', '#0ea5e9', '#ec4899'];
+        for (let i = 0; i < 45; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2, y: window.innerHeight / 2,
+            vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 16,
+            size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 10, alpha: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.018; p.rot += p.rotV;
+          this.ctx.save(); this.ctx.globalAlpha = Math.max(p.alpha, 0);
+          this.ctx.translate(p.x, p.y); this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color; this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+        this.animId = this.particles.length > 0 ? requestAnimationFrame(() => this.loop()) : null;
+      }
+    };
+    window.addEventListener('resize', () => Confetti.resize());
+
+    function switchTab(tabName) {
+      ['reading', 'partA', 'partB', 'answerKey'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function speakText(secId) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const el = document.getElementById(`${secId}-content`);
+      if (!el) return;
+      const utter = new SpeechSynthesisUtterance(el.innerText);
+      utter.lang = 'en-US'; utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+    function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    function toggleHint(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    const partAQuestions = [
+      {
+        q: '1. What is the main idea of the passage “How Do They Grow?”',
+        options: [
+          { key: 'A', text: 'Butterflies and frogs both live only in the water.' },
+          { key: 'B', text: 'Butterflies and frogs go through big transformations as they grow.' },
+          { key: 'C', text: 'Caterpillars and tadpoles eat the exact same plants.' },
+          { key: 'D', text: 'Frogs build a chrysalis on a tree branch before hopping on land.' }
+        ],
+        answer: 'B',
+        explanation: '這篇文章主要介紹蝴蝶和青蛙在成長過程中都會經歷巨大的轉變（transformation）。',
+        source: '前言第 2 段：「Sometimes the change is dramatic, and the living thing experiences a transformation. Let’s look at the transformations that occur in the lives of butterflies and frogs.」'
+      },
+      {
+        q: '2. According to the passage, what happens right after a butterfly egg hatches?',
+        options: [
+          { key: 'A', text: 'A tiny caterpillar crawls out and starts to munch on plants.' },
+          { key: 'B', text: 'A butterfly spreads its bright wings and flies away.' },
+          { key: 'C', text: 'A caterpillar hangs from a branch and stops moving.' },
+          { key: 'D', text: 'A tiny tadpole wiggles out into the water.' }
+        ],
+        answer: 'A',
+        explanation: '蝴蝶蛋孵化後，會爬出一隻小毛毛蟲並立刻開始啃食植物。',
+        source: '《Butterfly》第 2 段：「Soon an egg will hatch, and a tiny caterpillar will crawl out. The caterpillar starts to eat right away. It munches on plants.」'
+      },
+      {
+        q: '3. Why must a young tadpole depend on its camouflage in the water?',
+        options: [
+          { key: 'A', text: 'Because it wants to hide inside a chrysalis.' },
+          { key: 'B', text: 'Because it is ready to hop on land right away.' },
+          { key: 'C', text: 'Because it is very vulnerable and needs to survive.' },
+          { key: 'D', text: 'Because it is looking for a leaf to lay eggs on.' }
+        ],
+        answer: 'C',
+        explanation: '小蝌蚪非常脆弱（vulnerable），沒有保護能力，因此必須依靠偽裝（camouflage）來生存。',
+        source: '《Frog》第 2 段：「A tadpole lives in the water. It is very vulnerable. It must depend on its camouflage to survive.」'
+      }
+    ];
+
+    let answeredCount = 0, correctCount = 0;
+    function updateScoreUI() {
+      const total = partAQuestions.length, pct = Math.round((correctCount / total) * 100);
+      document.getElementById('liveScore').textContent = `${pct} 分`;
+      document.getElementById('liveFraction').textContent = `(${correctCount}/${total})`;
+    }
+    function renderPartA() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      document.getElementById('partAResult').classList.add('hidden');
+      answeredCount = 0; correctCount = 0; updateScoreUI();
+      partAQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200';
+        card.innerHTML = `<p class="font-bold text-slate-900 text-xl mb-3">${item.q}</p><div class="grid grid-cols-1 gap-2.5" id="q-${idx}-opts"></div><p id="q-${idx}-feedback" class="hidden mt-3 text-base font-bold"></p>`;
+        const optsWrap = card.querySelector(`#q-${idx}-opts`);
+        item.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn w-full text-left bg-white rounded-xl px-4 py-3 text-base sm:text-xl font-semibold text-slate-700 cursor-pointer';
+          btn.dataset.key = opt.key;
+          btn.innerHTML = `<span class="inline-block w-7 font-black text-amber-700">(${opt.key})</span> ${opt.text}`;
+          btn.onclick = () => checkAnswer(idx, opt.key, btn);
+          optsWrap.appendChild(btn);
+        });
+        container.appendChild(card);
+      });
+    }
+    function checkAnswer(qIdx, chosenKey, clickedBtn) {
+      const item = partAQuestions[qIdx];
+      const buttons = document.getElementById(`q-${qIdx}-opts`).querySelectorAll('button');
+      const feedback = document.getElementById(`q-${qIdx}-feedback`);
+      buttons.forEach(b => { b.disabled = true; if (b.dataset.key === item.answer) b.classList.add('correct'); });
+      answeredCount++; feedback.classList.remove('hidden');
+      if (chosenKey === item.answer) {
+        correctCount++; AudioFX.success(); Confetti.fire();
+        feedback.textContent = '✅ 答對了！太棒了！'; feedback.className = 'mt-3 text-base font-bold text-emerald-700';
+      } else {
+        clickedBtn.classList.add('wrong'); AudioFX.error();
+        feedback.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-rose-200 text-slate-800 space-y-2 mt-2">
+            <div class="font-black text-rose-700">❌ 答錯囉！正確答案是 (${item.answer})。</div>
+            <div class="text-base"><strong class="text-rose-800">💡 錯誤原因與解析：</strong>${item.explanation}</div>
+            <div class="text-base bg-white/90 border border-rose-200 rounded-lg px-3 py-2"><strong class="text-slate-700">📖 文章出處：</strong>${item.source}</div>
+          </div>
+        `;
+        feedback.className = 'mt-3 block';
+      }
+      updateScoreUI();
+      if (answeredCount === partAQuestions.length) {
+        const pct = Math.round((correctCount / partAQuestions.length) * 100);
+        document.getElementById('finalPartAScoreText').textContent = `${pct} 分`;
+        document.getElementById('finalPartADetail').textContent = `答對 ${correctCount} / ${partAQuestions.length} 題（正確率 ${pct}%）`;
+        document.getElementById('partAResult').classList.remove('hidden');
+      }
+    }
+    function resetPartA() { renderPartA(); }
+    renderPartA();
+  </script>
+</body>
+</html>

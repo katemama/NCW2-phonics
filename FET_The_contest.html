@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Reading Comprehension: The Contest (Grade 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fdf2f8 100%);
+      min-height: 100vh;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn.active {
+      background-color: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    .option-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      transition: all 0.12s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #7c3aed;
+      background-color: #f5f3ff;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .option-btn.correct {
+      background-color: #10b981 !important;
+      border-color: #047857 !important;
+      color: #ffffff !important;
+      animation: popBounce 0.35s ease;
+    }
+    .option-btn.wrong {
+      background-color: #ef4444 !important;
+      border-color: #b91c1c !important;
+      color: #ffffff !important;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+  
+    html {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 19px;
+      }
+    }
+    body {
+      line-height: 1.65;
+    }
+    .option-btn {
+      font-size: 1.15rem !important;
+      padding: 1rem 1.25rem !important;
+    }
+    textarea {
+      font-size: 1.1rem !important;
+    }
+    
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-violet-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+          G3
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            The Contest 互動閱讀測驗
+          </h1>
+          <p class="text-base text-slate-500 font-medium">
+            by Matt Aun (Fable) ・ 點選分頁切換課文朗讀、選擇題測驗與簡答練習
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 bg-violet-50 border border-violet-200 px-3.5 py-1.5 rounded-full">
+        <span class="text-base font-bold text-violet-800 uppercase tracking-wide">Part A 得分</span>
+        <span id="liveScore" class="text-base font-black text-violet-700">0 分</span>
+        <span id="liveFraction" class="text-base font-semibold text-violet-600">(0/3)</span>
+      </div>
+    </div>
+
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pb-3 flex gap-2 overflow-x-auto">
+      <button type="button" onclick="switchTab('reading')" id="tab-reading" class="tab-btn active px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        📖 1. Reading 課文朗讀
+      </button>
+      <button type="button" onclick="switchTab('partA')" id="tab-partA" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🎯 2. Part A 選擇題
+      </button>
+      <button type="button" onclick="switchTab('partB')" id="tab-partB" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        ✍️ 3. Part B 簡答題
+      </button>
+      <button type="button" onclick="switchTab('answerKey')" id="tab-answerKey" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🔑 4. Answer Key 總解答
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- TAB 1: READING -->
+    <section id="panel-reading" class="space-y-6">
+      <article class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full mb-1">
+              Grade 3 Fable
+            </span>
+            <h2 class="text-4xl font-black text-slate-900">The Contest</h2>
+            <p class="text-base text-slate-500 italic">by Matt Aun</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakText('story-content')" class="inline-flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white text-base font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+              🔊 朗讀全文
+            </button>
+            <button type="button" onclick="stopSpeaking()" class="inline-flex items-center gap-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-base font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ⏹ 停止
+            </button>
+          </div>
+        </div>
+
+        <div id="story-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg leading-relaxed text-slate-800">
+          <div class="space-y-3.5">
+            <p>The North Wind was <strong class="text-violet-700 bg-violet-100 px-1 rounded">restless</strong>. She wanted something to do. “Look at the Sun,” she thought. “All he does is shine. I can blow and move clouds to hide the Sun’s light. I am stronger.”</p>
+            <p>“Sun, who is stronger, you or I?” yelled the North Wind. She was always a little too loud. The Sun did not want to <strong class="text-violet-700 bg-violet-100 px-1 rounded">argue</strong>.</p>
+            <p>“We will have a contest,” the North Wind howled.</p>
+            <p>“What kind?” asked the Sun.</p>
+            <p>The North Wind saw a woman walking on Earth. She wore a hat. “Make that woman take off her hat,” ordered the North Wind.</p>
+            <p>“You go first,” said the Sun. The North Wind laughed. She thought the contest would be easy. She took a deep breath and blew. She pushed clouds to cover the Sun. She blew so hard the trees were bending. The spiders held tight to their webs. But the woman walked on. She held on to her hat.</p>
+            <p>The North Wind took another breath and then she blew very hard. She blew leaves from the trees. She pushed flying birds from the sky. They hid in their nests. The North Wind threw spiders to the ground. She sent their webs flying away.</p>
+            <p>In the strong wind, it was hard for the woman to stay on her feet. But she never let go of her hat. She held it on her head with both hands.</p>
+          </div>
+          <div class="space-y-3.5">
+            <p>The North Wind gave up. She could not blow any stronger. The great North Wind had been so proud. She had been so sure of her <strong class="text-violet-700 bg-violet-100 px-1 rounded">strength</strong>. Now she thought, “What good am I? The woman was stronger in the end.”</p>
+            <p>The Sun said, “Can I try now?”</p>
+            <p>“You can try,” said the Wind. “But that woman won’t take off her hat.” The North Wind tried not to worry. How could the Sun win the contest? All he could do was shine.</p>
+            <p>The Sun turned his face to Earth. He grew brighter. The clouds disappeared. The Sun became even brighter. The birds peeked out of their nests. They started to sing. The spiders crawled back up the trees. They started to make new webs. The woman stopped walking. She looked up.</p>
+            <p>The Sun looked down at the woman and shone even brighter. “It’s getting very hot,” said the woman. She took off her hat and sat down under a tree.</p>
+            <p>The Wind said, “You win. You are stronger.”</p>
+            <p>“You are strong in some ways,” said the Sun. “I am strong in others. Why does it matter? Each of us does our job.”</p>
+            <p>The North Wind looked at the woman. The North Wind blew a tiny puff of air. The woman smiled. She thought, “It’s nice to have a cool <strong class="text-violet-700 bg-violet-100 px-1 rounded">breeze</strong> on such a hot day.” The North Wind smiled and thought, “Each of us does do our job.”</p>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-violet-50/80 border border-violet-200 rounded-2xl p-4 text-base text-slate-700">
+          <p class="text-base font-extrabold text-violet-800 uppercase tracking-wider mb-2">📚 Key Words</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+            <p><strong>restless:</strong> not able to keep still</p>
+            <p><strong>argue:</strong> fight using words</p>
+            <p><strong>strength:</strong> power that makes someone strong</p>
+            <p><strong>breeze:</strong> light wind</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="switchTab('partA')" class="bg-violet-600 hover:bg-violet-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+            開始做題：Part A 選擇題 ➔
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: PART A -->
+    <section id="panel-partA" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-4xl font-black text-slate-900">Part A: Multiple Choice</h2>
+            <p class="text-base text-slate-500 mt-0.5">點擊正確選項，立即判分並計算百分制成績！</p>
+          </div>
+          <button type="button" onclick="resetPartA()" class="text-base font-bold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 px-4 py-2 rounded-xl transition cursor-pointer">
+            🔄 重新作答
+          </button>
+        </div>
+
+        <div id="quizContainer" class="space-y-6"></div>
+
+        <div id="partAResult" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border-2 border-violet-200 text-center">
+          <div class="text-4xl mb-2">🎉</div>
+          <h3 class="text-xl font-black text-slate-900">Part A 作答完成！</h3>
+          <p id="finalPartAScoreText" class="text-4xl font-black text-violet-600 my-2">100 分</p>
+          <p id="finalPartADetail" class="text-base font-bold text-slate-600 mb-4"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="resetPartA()" class="bg-white border-2 border-violet-600 text-violet-700 font-bold px-5 py-2.5 rounded-xl hover:bg-violet-50 transition cursor-pointer">
+              再練一次
+            </button>
+            <button type="button" onclick="switchTab('partB')" class="bg-violet-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-violet-700 transition cursor-pointer">
+              前往 Part B 簡答題 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PART B -->
+    <section id="panel-partB" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Part B: Short Answer</h2>
+          <p class="text-base text-slate-500 mt-0.5">在下方輸入完整英文句子，完成後可點擊「顯示參考答案」自我檢核。</p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full mb-2">
+              1. Retrieval (提取)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              1. According to the story, what did the birds and the spiders do when the Sun grew brighter?
+            </p>
+            <textarea rows="2" placeholder="Write your answer in a complete sentence..." class="w-full rounded-xl border-2 border-slate-200 focus:border-violet-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b1')" class="text-base font-bold text-violet-700 hover:text-violet-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b1" class="hidden mt-2 p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-base text-slate-800">
+                <strong class="text-violet-800">Sample Answer:</strong> The birds peeked out of their nests and started to sing, and the spiders crawled back up the trees to make new webs.
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full mb-2">
+              2. Analysis (分析)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              2. How did the North Wind’s attitude change from the beginning of the story to the end? Explain using details from the story.
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-violet-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b2')" class="text-base font-bold text-violet-700 hover:text-violet-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b2" class="hidden mt-2 p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-base text-slate-800">
+                <strong class="text-violet-800">Sample Answer:</strong> At the beginning of the story, the North Wind was proud, loud, and wanted to prove she was stronger than the Sun. By the end, she became gentle and kind. She blew a cool breeze to help the woman on a hot day and realized that both she and the Sun have their own important jobs to do.
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full mb-2">
+              3. Extension (延伸)
+            </span>
+            <p class="font-bold text-slate-900 mb-3">
+              3. In the story, the Sun says, <em>“You are strong in some ways. I am strong in others.”</em> Think about yourself and a friend or family member. What is one strength you have, and what is one different strength they have?
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-violet-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b3')" class="text-base font-bold text-violet-700 hover:text-violet-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b3" class="hidden mt-2 p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-base text-slate-800">
+                <strong class="text-violet-800">Sample Answer (answers will vary):</strong> My strength is drawing colorful pictures, and my best friend’s strength is writing fun stories. When we work together on a project, we can use our different strengths to create a great storybook for our class.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANSWER KEY -->
+    <section id="panel-answerKey" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Answer Key 總解答</h2>
+          <span class="text-base font-extrabold uppercase tracking-wider text-violet-700 bg-violet-50 border border-violet-200 px-3 py-1 rounded-full">
+            Teacher / Parent Guide
+          </span>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part A: Multiple Choice</h3>
+        <ol class="space-y-3 text-lg text-slate-800 bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+          <li><span class="font-black text-violet-700">1. (B)</span> Everyone has different strengths and an important job to do.</li>
+          <li><span class="font-black text-violet-700">2. (C)</span> The woman held on to her hat even tighter with both hands.</li>
+          <li><span class="font-black text-violet-700">3. (B)</span> He shone brighter and brighter until the woman felt hot and took off her hat.</li>
+        </ol>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part B: Short Answer</h3>
+        <div class="space-y-4 text-lg text-slate-800">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-violet-700 mb-1">1. Retrieval (提取)</p>
+            <p>The birds peeked out of their nests and started to sing, and the spiders crawled back up the trees to make new webs.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-violet-700 mb-1">2. Analysis (分析)</p>
+            <p><strong class="text-slate-600">Sample Answer:</strong> At the beginning of the story, the North Wind was proud, loud, and wanted to prove she was stronger than the Sun. By the end, she became gentle and kind. She blew a cool breeze to help the woman on a hot day and realized that both she and the Sun have their own important jobs to do.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-violet-700 mb-1">3. Extension (延伸)</p>
+            <p><strong class="text-slate-600">Answers will vary. Sample Answer:</strong> My strength is drawing colorful pictures, and my best friend’s strength is writing fun stories. When we work together on a project, we can use our different strengths to create a great storybook for our class.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const AudioFX = {
+      ctx: null,
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+      success() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } catch (e) {}
+      },
+      error() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } catch (e) {}
+      }
+    };
+
+    const Confetti = {
+      canvas: document.getElementById('confettiCanvas'),
+      ctx: document.getElementById('confettiCanvas').getContext('2d'),
+      particles: [], animId: null,
+      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      fire() {
+        this.resize();
+        const colors = ['#7c3aed', '#a855f7', '#ec4899', '#f59e0b', '#10b981'];
+        for (let i = 0; i < 45; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2, y: window.innerHeight / 2,
+            vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 16,
+            size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 10, alpha: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.018; p.rot += p.rotV;
+          this.ctx.save(); this.ctx.globalAlpha = Math.max(p.alpha, 0);
+          this.ctx.translate(p.x, p.y); this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color; this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+        this.animId = this.particles.length > 0 ? requestAnimationFrame(() => this.loop()) : null;
+      }
+    };
+    window.addEventListener('resize', () => Confetti.resize());
+
+    function switchTab(tabName) {
+      ['reading', 'partA', 'partB', 'answerKey'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function speakText(id) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const utter = new SpeechSynthesisUtterance(el.innerText);
+      utter.lang = 'en-US'; utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+    function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    function toggleHint(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    const partAQuestions = [
+      {
+        q: '1. What is the main lesson (moral) of the fable “The Contest”?',
+        options: [
+          { key: 'A', text: 'Blowing hard is always the best way to solve a problem.' },
+          { key: 'B', text: 'Everyone has different strengths and an important job to do.' },
+          { key: 'C', text: 'The Sun is better than the North Wind in every single way.' },
+          { key: 'D', text: 'People should never wear hats when they go for a walk.' }
+        ],
+        answer: 'B',
+        explanation: '這則寓言的寓意是每個人都有不同的長處，也各自有重要的工作要做。',
+        source: '文章倒數第 2–3 段：「“You are strong in some ways,” said the Sun. “I am strong in others. Why does it matter? Each of us does our job.”」'
+      },
+      {
+        q: '2. What happened when the North Wind blew as hard as she could?',
+        options: [
+          { key: 'A', text: 'The woman took off her hat and sat down under a tree.' },
+          { key: 'B', text: 'The birds started to sing and the spiders built new webs.' },
+          { key: 'C', text: 'The woman held on to her hat even tighter with both hands.' },
+          { key: 'D', text: 'The clouds disappeared and the sky became very bright.' }
+        ],
+        answer: 'C',
+        explanation: '當北風用盡全力吹時，女人反而更緊地用雙手按住帽子不放。',
+        source: '文章左欄第 8 段：「In the strong wind, it was hard for the woman to stay on her feet. But she never let go of her hat. She held it on her head with both hands.」'
+      },
+      {
+        q: '3. How did the Sun win the contest?',
+        options: [
+          { key: 'A', text: 'He argued loudly with the North Wind until she gave up.' },
+          { key: 'B', text: 'He shone brighter and brighter until the woman felt hot and took off her hat.' },
+          { key: 'C', text: 'He blew a cool breeze to make the woman smile.' },
+          { key: 'D', text: 'He hid behind the clouds so the woman could not see.' }
+        ],
+        answer: 'B',
+        explanation: '太陽越照越亮、越來越熱，女人覺得太熱了才自己脫下帽子坐在樹下。',
+        source: '文章右欄第 5 段：「The Sun looked down at the woman and shone even brighter. “It’s getting very hot,” said the woman. She took off her hat and sat down under a tree.」'
+      }
+    ];
+
+    let answeredCount = 0, correctCount = 0;
+    function updateScoreUI() {
+      const total = partAQuestions.length, pct = Math.round((correctCount / total) * 100);
+      document.getElementById('liveScore').textContent = `${pct} 分`;
+      document.getElementById('liveFraction').textContent = `(${correctCount}/${total})`;
+    }
+    function renderPartA() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      document.getElementById('partAResult').classList.add('hidden');
+      answeredCount = 0; correctCount = 0; updateScoreUI();
+      partAQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200';
+        card.innerHTML = `<p class="font-bold text-slate-900 text-xl mb-3">${item.q}</p><div class="grid grid-cols-1 gap-2.5" id="q-${idx}-opts"></div><p id="q-${idx}-feedback" class="hidden mt-3 text-base font-bold"></p>`;
+        const optsWrap = card.querySelector(`#q-${idx}-opts`);
+        item.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn w-full text-left bg-white rounded-xl px-4 py-3 text-base sm:text-xl font-semibold text-slate-700 cursor-pointer';
+          btn.dataset.key = opt.key;
+          btn.innerHTML = `<span class="inline-block w-7 font-black text-violet-700">(${opt.key})</span> ${opt.text}`;
+          btn.onclick = () => checkAnswer(idx, opt.key, btn);
+          optsWrap.appendChild(btn);
+        });
+        container.appendChild(card);
+      });
+    }
+    function checkAnswer(qIdx, chosenKey, clickedBtn) {
+      const item = partAQuestions[qIdx];
+      const buttons = document.getElementById(`q-${qIdx}-opts`).querySelectorAll('button');
+      const feedback = document.getElementById(`q-${qIdx}-feedback`);
+      buttons.forEach(b => { b.disabled = true; if (b.dataset.key === item.answer) b.classList.add('correct'); });
+      answeredCount++; feedback.classList.remove('hidden');
+      if (chosenKey === item.answer) {
+        correctCount++; AudioFX.success(); Confetti.fire();
+        feedback.textContent = '✅ 答對了！太棒了！'; feedback.className = 'mt-3 text-base font-bold text-emerald-700';
+      } else {
+        clickedBtn.classList.add('wrong'); AudioFX.error();
+        feedback.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-rose-200 text-slate-800 space-y-2 mt-2">
+            <div class="font-black text-rose-700">❌ 答錯囉！正確答案是 (${item.answer})。</div>
+            <div class="text-base"><strong class="text-rose-800">💡 錯誤原因與解析：</strong>${item.explanation}</div>
+            <div class="text-base bg-white/90 border border-rose-200 rounded-lg px-3 py-2"><strong class="text-slate-700">📖 文章出處：</strong>${item.source}</div>
+          </div>
+        `;
+        feedback.className = 'mt-3 block';
+      }
+      updateScoreUI();
+      if (answeredCount === partAQuestions.length) {
+        const pct = Math.round((correctCount / partAQuestions.length) * 100);
+        document.getElementById('finalPartAScoreText').textContent = `${pct} 分`;
+        document.getElementById('finalPartADetail').textContent = `答對 ${correctCount} / ${partAQuestions.length} 題（正確率 ${pct}%）`;
+        document.getElementById('partAResult').classList.remove('hidden');
+      }
+    }
+    function resetPartA() { renderPartA(); }
+    renderPartA();
+  </script>
+</body>
+</html>

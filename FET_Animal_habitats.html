@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Reading Comprehension: Animal Habitats (Grade 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --danger-dark: #b91c1c;
+    }
+
+    body {
+      font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #fefce8 100%);
+      min-height: 100vh;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .option-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      transition: all 0.12s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #059669;
+      background-color: #ecfdf5;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .option-btn.correct {
+      background-color: #10b981 !important;
+      border-color: #047857 !important;
+      color: #ffffff !important;
+      animation: popBounce 0.35s ease;
+    }
+    .option-btn.wrong {
+      background-color: #ef4444 !important;
+      border-color: #b91c1c !important;
+      color: #ffffff !important;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+  
+    html {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 19px;
+      }
+    }
+    body {
+      line-height: 1.65;
+    }
+    .option-btn {
+      font-size: 1.15rem !important;
+      padding: 1rem 1.25rem !important;
+    }
+    textarea {
+      font-size: 1.1rem !important;
+    }
+    
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+          G3
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            Animal Habitats 互動閱讀測驗
+          </h1>
+          <p class="text-base text-slate-500 font-medium">
+            點選分頁切換課文朗讀、選擇題測驗與簡答練習
+          </p>
+        </div>
+      </div>
+
+      <!-- Score Badge -->
+      <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full">
+        <span class="text-base font-bold text-emerald-800 uppercase tracking-wide">Part A 得分</span>
+        <span id="liveScore" class="text-base font-black text-emerald-700">0 分</span>
+        <span id="liveFraction" class="text-base font-semibold text-emerald-600">(0/3)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pb-3 flex gap-2 overflow-x-auto">
+      <button type="button" onclick="switchTab('reading')" id="tab-reading" class="tab-btn active px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        📖 1. Reading 課文朗讀
+      </button>
+      <button type="button" onclick="switchTab('partA')" id="tab-partA" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🎯 2. Part A 選擇題
+      </button>
+      <button type="button" onclick="switchTab('partB')" id="tab-partB" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        ✍️ 3. Part B 簡答題
+      </button>
+      <button type="button" onclick="switchTab('answerKey')" id="tab-answerKey" class="tab-btn px-4 py-2 rounded-xl text-base font-bold bg-slate-100 text-slate-600 whitespace-nowrap cursor-pointer">
+        🔑 4. Answer Key 總解答
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: READING PASSAGE                                    -->
+    <!-- ========================================================= -->
+    <section id="panel-reading" class="space-y-6">
+      <!-- Poem 1 -->
+      <article class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1">
+              Poem 1
+            </span>
+            <h2 class="text-4xl font-black text-slate-900">Animal Habitats</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakText('poem1')" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-base font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+              🔊 朗讀全詩
+            </button>
+            <button type="button" onclick="stopSpeaking()" class="inline-flex items-center gap-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-base font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ⏹ 停止
+            </button>
+          </div>
+        </div>
+
+        <div id="poem1-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xl leading-relaxed text-slate-800">
+          <div class="space-y-4">
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              Animal habitats can be found all around us;<br />
+              In caves and water, with flat plains and trees.<br />
+              Animals live where their needs can be met.<br />
+              They can roam wherever they please.
+            </p>
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              The rainforest is a hot and rainy place.<br />
+              It is home to half of the world’s creatures.<br />
+              Sloths and snakes call this place home.<br />
+              The rainforest has unusual features.
+            </p>
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              The desert is a place where it’s hot and dry.<br />
+              No animal, it seems, could ever survive here for long.<br />
+              This habitat is full of creatures, big and small—<br />
+              But snakes, camels, and foxes all seem to belong!
+            </p>
+          </div>
+          <div class="space-y-4">
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              The Arctic is the coldest place on Earth.<br />
+              The winds here blow strong over sheets of ice.<br />
+              Yet still some animals call this their home.<br />
+              Penguins and whales seem to think it’s quite nice.
+            </p>
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              The big blue ocean is also <strong class="text-emerald-700 bg-emerald-100 px-1 rounded">teeming</strong> with life.<br />
+              After all, most of the planet is covered with water.<br />
+              Here scientists count at least one million species.<br />
+              Like fish, sharks, coral, and the sea otter.
+            </p>
+            <p class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+              These are places where animals have amazing habits.<br />
+              There are several others you may know.<br />
+              Your home just might be a habitat for pets.<br />
+              You give them what they need to grow!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Poem 2 -->
+      <article class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-base font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1">
+              Poem 2
+            </span>
+            <h2 class="text-4xl font-black text-slate-900">Alligators and Crocodiles</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakText('poem2')" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white text-base font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+              🔊 朗讀全詩
+            </button>
+            <button type="button" onclick="stopSpeaking()" class="inline-flex items-center gap-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-base font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              ⏹ 停止
+            </button>
+          </div>
+        </div>
+
+        <div id="poem2-content" class="space-y-3.5 text-xl leading-relaxed text-slate-800">
+          <p class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+            Alligators and crocodiles, they have similar features.<br />
+            They are also not alike, they are different creatures.
+          </p>
+          <p class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+            Alligators have a U-shaped head, the crocodiles’ are shaped like a V.<br />
+            Alligators prefer freshwater, crocodiles swim in the sea.
+          </p>
+          <p class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+            Alligators have darker skin, the crocodile’s skin is lighter.<br />
+            Alligators are pretty nice, while the crocodile is a fighter.
+          </p>
+          <p class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+            Both animals have a mouth full of chompers, but crocodiles have one funny tooth;<br />
+            That sticks out when its mouth is closed, and that is the absolute truth.
+          </p>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="switchTab('partA')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+            開始做題：Part A 選擇題 ➔
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PART A MULTIPLE CHOICE                             -->
+    <!-- ========================================================= -->
+    <section id="panel-partA" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-4xl font-black text-slate-900">Part A: Multiple Choice</h2>
+            <p class="text-base text-slate-500 mt-0.5">點擊正確選項，立即判分並計算百分制成績！</p>
+          </div>
+          <button type="button" onclick="resetPartA()" class="text-base font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-4 py-2 rounded-xl transition cursor-pointer">
+            🔄 重新作答
+          </button>
+        </div>
+
+        <div id="quizContainer" class="space-y-6"></div>
+
+        <!-- Result Banner -->
+        <div id="partAResult" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 text-center">
+          <div class="text-4xl mb-2">🎉</div>
+          <h3 class="text-xl font-black text-slate-900">Part A 作答完成！</h3>
+          <p id="finalPartAScoreText" class="text-4xl font-black text-emerald-600 my-2">100 分</p>
+          <p id="finalPartADetail" class="text-base font-bold text-slate-600 mb-4"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="resetPartA()" class="bg-white border-2 border-emerald-600 text-emerald-700 font-bold px-5 py-2.5 rounded-xl hover:bg-emerald-50 transition cursor-pointer">
+              再練一次
+            </button>
+            <button type="button" onclick="switchTab('partB')" class="bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-emerald-700 transition cursor-pointer">
+              前往 Part B 簡答題 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PART B SHORT ANSWER                                -->
+    <!-- ========================================================= -->
+    <section id="panel-partB" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Part B: Short Answer</h2>
+          <p class="text-base text-slate-500 mt-0.5">在下方輸入完整英文句子，完成後可點擊「顯示參考答案」自我檢核。</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- B1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-base font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                1. Retrieval (提取)
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 mb-3">
+              1. According to <em>“Animal Habitats,”</em> which three animals are mentioned as living in the desert?
+            </p>
+            <textarea rows="2" placeholder="Write your answer in a complete sentence..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b1')" class="text-base font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b1" class="hidden mt-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-base text-slate-800">
+                <strong class="text-emerald-800">Sample Answer:</strong> Snakes, camels, and foxes live in the desert.
+              </div>
+            </div>
+          </div>
+
+          <!-- B2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-base font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                2. Analysis (分析)
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 mb-3">
+              2. Why does the poet say that your own home might be a habitat for pets?
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b2')" class="text-base font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b2" class="hidden mt-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-base text-slate-800">
+                <strong class="text-emerald-800">Sample Answer:</strong> A habitat is a place where an animal’s needs can be met. Your home can be a habitat for pets because you give them the food, water, shelter, and care they need to grow.
+              </div>
+            </div>
+          </div>
+
+          <!-- B3 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-base font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                3. Extension (延伸)
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 mb-3">
+              3. Choose <strong>one</strong> habitat from the poem (rainforest, desert, Arctic, or ocean). If you were an animal living in that habitat, what special feature or habit would you want to have to survive there? Explain why.
+            </p>
+            <textarea rows="3" placeholder="Write your answer in complete sentences..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-3 text-slate-800 bg-white"></textarea>
+            <div class="mt-3">
+              <button type="button" onclick="toggleHint('hint-b3')" class="text-base font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                👀 顯示 / 隱藏參考答案
+              </button>
+              <div id="hint-b3" class="hidden mt-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-base text-slate-800">
+                <strong class="text-emerald-800">Sample Answer (answers will vary):</strong> If I lived in the Arctic, I would want thick fur and a warm layer of fat. This special feature would help me stay warm in the strong winds and freezing ice.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ANSWER KEY                                         -->
+    <!-- ========================================================= -->
+    <section id="panel-answerKey" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-4xl font-black text-slate-900">Answer Key 總解答</h2>
+          <span class="text-base font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+            Teacher / Parent Guide
+          </span>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part A: Multiple Choice</h3>
+        <ol class="space-y-3 text-lg text-slate-800 bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+          <li><span class="font-black text-emerald-700">1. (B)</span> Because each habitat gives them what they need to live.</li>
+          <li><span class="font-black text-emerald-700">2. (C)</span> The ocean is full of many different living things.</li>
+          <li><span class="font-black text-emerald-700">3. (D)</span> A crocodile has a V-shaped head, lighter skin, and one tooth that sticks out.</li>
+        </ol>
+
+        <h3 class="text-lg font-extrabold text-slate-900 mb-3">Part B: Short Answer</h3>
+        <div class="space-y-4 text-lg text-slate-800">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-emerald-700 mb-1">1. Retrieval (提取)</p>
+            <p>Snakes, camels, and foxes live in the desert.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-emerald-700 mb-1">2. Analysis (分析)</p>
+            <p><strong class="text-slate-600">Sample Answer:</strong> A habitat is a place where an animal’s needs can be met. Your home can be a habitat for pets because you give them the food, water, shelter, and care they need to grow.</p>
+          </div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white">
+            <p class="text-base font-extrabold uppercase tracking-wider text-emerald-700 mb-1">3. Extension (延伸)</p>
+            <p><strong class="text-slate-600">Answers will vary. Sample Answer:</strong> If I lived in the Arctic, I would want thick fur and a warm layer of fat. This special feature would help me stay warm in the strong winds and freezing ice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Web Audio API Sound Effects
+    const AudioFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      },
+      success() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } catch (e) {}
+      },
+      error() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } catch (e) {}
+      }
+    };
+
+    // Confetti Canvas
+    const Confetti = {
+      canvas: document.getElementById('confettiCanvas'),
+      ctx: document.getElementById('confettiCanvas').getContext('2d'),
+      particles: [],
+      animId: null,
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+      fire() {
+        this.resize();
+        const colors = ['#10b981', '#0ea5e9', '#f59e0b', '#ec4899', '#6366f1'];
+        for (let i = 0; i < 45; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2,
+            y: window.innerHeight / 2,
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.7) * 16,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            rotV: (Math.random() - 0.5) * 10,
+            alpha: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.alpha -= 0.018;
+          p.rot += p.rotV;
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(p.alpha, 0);
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+        if (this.particles.length > 0) {
+          this.animId = requestAnimationFrame(() => this.loop());
+        } else {
+          this.animId = null;
+        }
+      }
+    };
+    window.addEventListener('resize', () => Confetti.resize());
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      const tabs = ['reading', 'partA', 'partB', 'answerKey'];
+      tabs.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Speech Synthesis (TTS)
+    function speakText(poemId) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const el = document.getElementById(`${poemId}-content`);
+      if (!el) return;
+      const utter = new SpeechSynthesisUtterance(el.innerText);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // Hint Toggle for Part B
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    // Part A Quiz Data
+    const partAQuestions = [
+      {
+        q: '1. According to the poem “Animal Habitats,” why do animals live in different habitats around the world?',
+        options: [
+          { key: 'A', text: 'Because they like to travel with scientists.' },
+          { key: 'B', text: 'Because each habitat gives them what they need to live.' },
+          { key: 'C', text: 'Because all animals prefer hot and dry weather.' },
+          { key: 'D', text: 'Because they want to live inside people’s houses.' }
+        ],
+        answer: 'B',
+        explanation: '詩中提到動物住在能夠滿足牠們需求的地方，而不是因為喜歡跟科學家旅行或住在人類家裡。',
+        source: '《Animal Habitats》第 1 段：「Animals live where their needs can be met.」'
+      },
+      {
+        q: '2. In “Animal Habitats,” the poem says, “The big blue ocean is also teeming with life.” What does this sentence mean?',
+        options: [
+          { key: 'A', text: 'The ocean is too cold for animals to survive.' },
+          { key: 'B', text: 'The ocean only has fish and sharks.' },
+          { key: 'C', text: 'The ocean is full of many different living things.' },
+          { key: 'D', text: 'The ocean is smaller than the rainforest.' }
+        ],
+        answer: 'C',
+        explanation: '「teeming with life」意思是「充滿了生命／有非常多生物」。詩句接著提到科學家在海洋中計算到至少一百萬種物種。',
+        source: '《Animal Habitats》第 5 段：「The big blue ocean is also teeming with life... Here scientists count at least one million species. Like fish, sharks, coral, and the sea otter.」'
+      },
+      {
+        q: '3. Based on “Alligators and Crocodiles,” how can you tell a crocodile from an alligator?',
+        options: [
+          { key: 'A', text: 'A crocodile has a U-shaped head and darker skin.' },
+          { key: 'B', text: 'A crocodile prefers freshwater and is very nice.' },
+          { key: 'C', text: 'A crocodile has no teeth when its mouth is closed.' },
+          { key: 'D', text: 'A crocodile has a V-shaped head, lighter skin, and one tooth that sticks out.' }
+        ],
+        answer: 'D',
+        explanation: '詩中對比短吻鱷（alligator）與鱷魚（crocodile）：鱷魚是 V 型頭、皮膚較淺，且閉嘴時有一顆牙齒會露在外面。',
+        source: '《Alligators and Crocodiles》第 2–4 段：「Alligators have a U-shaped head, the crocodiles’ are shaped like a V.」、「the crocodile’s skin is lighter.」、「crocodiles have one funny tooth; That sticks out when its mouth is closed」'
+      }
+    ];
+
+    let answeredCount = 0;
+    let correctCount = 0;
+
+    function updateScoreUI() {
+      const total = partAQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      document.getElementById('liveScore').textContent = `${pct} 分`;
+      document.getElementById('liveFraction').textContent = `(${correctCount}/${total})`;
+    }
+
+    function renderPartA() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      document.getElementById('partAResult').classList.add('hidden');
+      answeredCount = 0;
+      correctCount = 0;
+      updateScoreUI();
+
+      partAQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200';
+        card.innerHTML = `
+          <p class="font-bold text-slate-900 text-xl mb-3">${item.q}</p>
+          <div class="grid grid-cols-1 gap-2.5" id="q-${idx}-opts"></div>
+          <p id="q-${idx}-feedback" class="hidden mt-3 text-base font-bold"></p>
+        `;
+        const optsWrap = card.querySelector(`#q-${idx}-opts`);
+        item.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn w-full text-left bg-white rounded-xl px-4 py-3 text-base sm:text-xl font-semibold text-slate-700 cursor-pointer';
+          btn.dataset.key = opt.key;
+          btn.innerHTML = `<span class="inline-block w-7 font-black text-emerald-700">(${opt.key})</span> ${opt.text}`;
+          btn.onclick = () => checkAnswer(idx, opt.key, btn);
+          optsWrap.appendChild(btn);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIdx, chosenKey, clickedBtn) {
+      const item = partAQuestions[qIdx];
+      const optsWrap = document.getElementById(`q-${qIdx}-opts`);
+      const feedback = document.getElementById(`q-${qIdx}-feedback`);
+      const buttons = optsWrap.querySelectorAll('button');
+
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.key === item.answer) {
+          b.classList.add('correct');
+        }
+      });
+
+      answeredCount++;
+      feedback.classList.remove('hidden');
+
+      if (chosenKey === item.answer) {
+        correctCount++;
+        AudioFX.success();
+        Confetti.fire();
+        feedback.textContent = '✅ 答對了！太棒了！';
+        feedback.className = 'mt-3 text-base font-bold text-emerald-700';
+      } else {
+        clickedBtn.classList.add('wrong');
+        AudioFX.error();
+        feedback.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-rose-200 text-slate-800 space-y-2 mt-2">
+            <div class="font-black text-rose-700">❌ 答錯囉！正確答案是 (${item.answer})。</div>
+            <div class="text-base"><strong class="text-rose-800">💡 錯誤原因與解析：</strong>${item.explanation}</div>
+            <div class="text-base bg-white/90 border border-rose-200 rounded-lg px-3 py-2"><strong class="text-slate-700">📖 文章出處：</strong>${item.source}</div>
+          </div>
+        `;
+        feedback.className = 'mt-3 block';
+      }
+
+      updateScoreUI();
+
+      if (answeredCount === partAQuestions.length) {
+        const pct = Math.round((correctCount / partAQuestions.length) * 100);
+        document.getElementById('finalPartAScoreText').textContent = `${pct} 分`;
+        document.getElementById('finalPartADetail').textContent = `答對 ${correctCount} / ${partAQuestions.length} 題（正確率 ${pct}%）`;
+        document.getElementById('partAResult').classList.remove('hidden');
+      }
+    }
+
+    function resetPartA() {
+      renderPartA();
+    }
+
+    // Init
+    renderPartA();
+  </script>
+</body>
+</html>
