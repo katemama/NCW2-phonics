@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FET Week 10–17 互動單字填空測驗（80 字）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 19px;
+      }
+    }
+    body {
+      font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ecfeff 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn {
+      position: relative;
+      border: 2px solid #cbd5e1;
+      background-color: #f1f5f9;
+      color: #475569;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn:hover {
+      border-color: #0284c7;
+      color: #0369a1;
+      background-color: #e0f2fe;
+    }
+    .tab-btn.active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      box-shadow: 0 0 0 4px #bae6fd, 0 8px 18px rgba(2, 132, 199, 0.38);
+      transform: translateY(-2px) scale(1.05);
+      font-weight: 900 !important;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: -6px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #0f172a;
+    }
+    .wb-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      transition: all 0.12s ease;
+    }
+    .wb-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+    }
+    .wb-chip.selected {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0369a1 !important;
+      transform: translateY(-2px);
+    }
+    .wb-chip.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+      background-color: #f1f5f9;
+      cursor: not-allowed;
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 7.5rem;
+      padding: 0.1rem 0.65rem;
+      margin: 0 0.25rem;
+      border-bottom: 3px dashed #0284c7;
+      background-color: #e0f2fe;
+      border-radius: 0.5rem 0.5rem 0 0;
+      font-weight: 800;
+      color: #0369a1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: baseline;
+    }
+    .blank-slot:hover {
+      background-color: #bae6fd;
+    }
+    .blank-slot.active-slot {
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35);
+      border-bottom-style: solid;
+    }
+    .blank-slot.is-correct {
+      background-color: #d1fae5 !important;
+      border-bottom: 3px solid #059669 !important;
+      color: #065f46 !important;
+    }
+    .blank-slot.is-wrong {
+      background-color: #fee2e2 !important;
+      border-bottom: 3px solid #dc2626 !important;
+      color: #991b1b !important;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl text-white flex items-center justify-center font-black text-base shadow-sm" style="background-color:#0284c7;">
+          FET
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            FET Week 10–17 互動單字填空測驗（80 字）
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 font-medium">
+            Grade 3 • 8 大題（含 Word Bank 選填、語音朗讀、即時批改與錯題解析）
+          </p>
+        </div>
+      </div>
+
+      <!-- Score Badge -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 border px-4 py-1.5 rounded-full" style="background-color:#e0f2fe; border-color:#7dd3fc;">
+          <span class="text-sm font-bold uppercase tracking-wide" style="color:#0369a1;">本大題得分</span>
+          <span id="liveScore" class="text-base font-black" style="color:#0284c7;">0 分</span>
+          <span id="liveFraction" class="text-sm font-semibold" style="color:#0369a1;">(0/10)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part Tabs -->
+    <div id="tabsBar" class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pb-4 pt-1 flex gap-2.5 overflow-x-auto"></div>
+  </header>
+
+  <main class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- Quiz View -->
+    <section id="quizSection" class="space-y-5">
+      <article class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200">
+        <!-- Part Header & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 id="partTitle" class="text-2xl sm:text-3xl font-black text-slate-900"></h2>
+            <p class="text-base text-slate-600 mt-1">
+              操作方式：<strong>① 點選 Word Bank 單字</strong> → <strong>② 點選題目空格</strong>（或直接點空格填入；再點一次已填空格可清除）。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="checkCurrentPart()" class="text-white font-extrabold text-base px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer hover:opacity-90" style="background-color:#0284c7;">
+              ✅ 批改本大題
+            </button>
+            <button type="button" onclick="resetCurrentPart()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base px-4 py-2.5 rounded-xl transition cursor-pointer">
+              🔄 重做本大題
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Word Bank inside Card -->
+        <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+              📦 Word Bank（點一下可選字／發音）
+            </span>
+            <span id="selectedHint" class="text-sm font-bold" style="color:#0284c7;">
+              尚未選取單字
+            </span>
+          </div>
+          <div id="wordBankGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Questions List -->
+        <ol id="questionsList" class="space-y-4 text-lg sm:text-xl leading-relaxed text-slate-800"></ol>
+
+        <!-- Result Banner -->
+        <div id="partResultBanner" class="hidden mt-7 p-6 rounded-2xl border-2 text-center" style="background-color:#e0f2fe; border-color:#7dd3fc;">
+          <div id="resultEmoji" class="text-4xl mb-1">🎉</div>
+          <h3 id="resultHeading" class="text-2xl font-black text-slate-900"></h3>
+          <p id="resultScoreText" class="text-4xl font-black my-2" style="color:#0284c7;"></p>
+          <p id="resultDetailText" class="text-base font-bold text-slate-600 mb-4"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="resetCurrentPart()" class="bg-white border-2 font-bold text-base px-5 py-2.5 rounded-xl cursor-pointer hover:bg-slate-50" style="border-color:#0284c7; color:#0369a1;">
+              🔄 再練一次
+            </button>
+            <button type="button" id="nextPartBtn" onclick="goToNextPart()" class="text-white font-bold text-base px-5 py-2.5 rounded-xl cursor-pointer hover:opacity-90" style="background-color:#0284c7;">
+              前往下一大題 ➔
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- All Answers Key Section -->
+    <section id="answerKeySection" class="hidden">
+      <article class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">🔑 Answer Key 總解答</h2>
+          <span class="text-sm font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border" style="background-color:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">
+            Teacher / Parent Guide
+          </span>
+        </div>
+        <div id="answerKeyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    const PARTS_DATA = [{"partNumber": 1, "title": "Part 1: Vocabulary Fill-in-the-Blank", "wordBank": ["breeze", "camel", "disappear", "egg", "habit", "loud", "migrate", "penguin", "predator", "tadpole"], "questions": [{"before": "A", "after": "can walk for days across the hot desert without drinking much water.", "answer": "camel", "zh": "駱駝", "hint": "句中提到能在炎熱沙漠連續走很多天不喝水，指的是「駱駝（camel）」。"}, {"before": "Brushing your teeth after every meal is a very healthy", "after": ".", "answer": "habit", "zh": "習慣", "hint": "飯後刷牙是一種很健康的「習慣（habit）」。"}, {"before": "Every autumn, many birds", "after": "south to find warmer weather.", "answer": "migrate", "zh": "遷徙", "hint": "每年秋天許多鳥類會往南「遷徙（migrate）」尋找溫暖天氣。"}, {"before": "A cool", "after": "blew softly through the open window on the sunny afternoon.", "answer": "breeze", "zh": "微風", "hint": "涼爽的「微風（breeze）」輕輕吹過窗戶。"}, {"before": "A", "after": "lives in the pond and uses its long tail to swim before it grows legs.", "answer": "tadpole", "zh": "蝌蚪", "hint": "住在池塘裡、長腳前用長尾巴游泳的是「蝌蚪（tadpole）」。"}, {"before": "The", "after": "cannot fly, but it is a great swimmer in the icy cold water.", "answer": "penguin", "zh": "企鵝", "hint": "不會飛但很會在冰冷水中游泳的是「企鵝（penguin）」。"}, {"before": "A tiger is a strong", "after": "that hunts other animals for food.", "answer": "predator", "zh": "掠食者", "hint": "老虎會獵捕其他動物當食物，是強壯的「掠食者（predator）」。"}, {"before": "The thunderstorm made a very", "after": "boom that woke up the puppy.", "answer": "loud", "zh": "大聲的", "hint": "雷雨發出很「大聲的（loud）」轟隆聲吵醒小狗。"}, {"before": "The mother bird sat carefully on her nest to keep each", "after": "warm.", "answer": "egg", "zh": "蛋", "hint": "鳥媽媽坐在鳥巢上孵「蛋（egg）」，讓牠們保持溫暖。"}, {"before": "As the sun rose higher, the morning fog began to", "after": "from the valley.", "answer": "disappear", "zh": "消失", "hint": "太陽升起後，晨霧開始從山谷「消失（disappear）」。"}]}, {"partNumber": 2, "title": "Part 2: Vocabulary Fill-in-the-Blank", "wordBank": ["appreciate", "argue", "breath", "habitat", "lizard", "prey", "roam", "spider", "survive", "wiggle"], "questions": [{"before": "A rainforest is the natural", "after": "for sloths, monkeys, and colorful birds.", "answer": "habitat", "zh": "棲息地", "hint": "雨林是樹懶、猴子與鳥類的自然「棲息地（habitat）」。"}, {"before": "I really", "after": "your help with carrying these heavy books to the classroom.", "answer": "appreciate", "zh": "感激、欣賞", "hint": "我非常「感激（appreciate）」你幫忙把重書搬到教室。"}, {"before": "Take a deep", "after": "and count to ten when you feel nervous.", "answer": "breath", "zh": "呼吸", "hint": "緊張時深「呼吸（breath）」並數到十（take a deep breath）。"}, {"before": "The green", "after": "sat still on a warm rock in the sunshine.", "answer": "lizard", "zh": "蜥蜴", "hint": "綠色的「蜥蜴（lizard）」一動也不動地坐在溫暖石頭上曬太陽。"}, {"before": "Wild elephants", "after": "freely across the wide grasslands looking for food.", "answer": "roam", "zh": "漫遊、閒逛", "hint": "野生大象在遼闊草原上自由「漫遊（roam）」尋找食物。"}, {"before": "The small mouse ran quickly into its hole so it would not become", "after": "for the owl.", "answer": "prey", "zh": "獵物", "hint": "小老鼠跑回洞裡，以免成為貓頭鷹的「獵物（prey）」。"}, {"before": "Good friends try to talk calmly and not", "after": "about small things.", "answer": "argue", "zh": "爭論", "hint": "好朋友試著冷靜溝通，不為小事「爭論（argue）」。"}, {"before": "Animals in the cold Arctic need thick fur to", "after": "the freezing winter.", "answer": "survive", "zh": "生存", "hint": "北極動物需要厚毛才能在嚴寒冬天「生存（survive）」。"}, {"before": "We saw a small", "after": "with eight thin legs climbing up the wall.", "answer": "spider", "zh": "蜘蛛", "hint": "有八隻細腳、爬上牆壁的是「蜘蛛（spider）」。"}, {"before": "Earthworms", "after": "their soft bodies to move through the damp soil.", "answer": "wiggle", "zh": "扭動、蠕動", "hint": "蚯蚓「扭動（wiggle）」柔軟身體在潮濕泥土中移動。"}]}, {"partNumber": 3, "title": "Part 3: Vocabulary Fill-in-the-Blank", "wordBank": ["amazing", "blend in", "blow", "camouflage", "crawl", "freshwater", "leaf", "light", "munch", "web"], "questions": [{"before": "The spider spun a shiny, sticky", "after": "between two tree branches.", "answer": "web", "zh": "網（蜘蛛網）", "hint": "蜘蛛在樹枝間織出黏黏的「蜘蛛網（web）」。"}, {"before": "Alligators prefer to live in", "after": "rivers and lakes instead of the salty ocean.", "answer": "freshwater", "zh": "淡水", "hint": "短吻鱷喜歡住在「淡水（freshwater）」河流與湖泊，而非鹹海。"}, {"before": "A green insect can easily", "after": "with the plants so birds cannot spot it.", "answer": "blend in", "zh": "融入", "hint": "綠色昆蟲能輕易「融入（blend in）」植物之中不被發現。"}, {"before": "We saw an", "after": "rainbow stretching across the whole sky after the rain.", "answer": "amazing", "zh": "令人驚嘆的", "hint": "雨後天空出現一道「令人驚嘆的（amazing）」彩虹。"}, {"before": "The hungry rabbit loves to", "after": "on crunchy carrots and lettuce.", "answer": "munch", "zh": "津津有味地嚼", "hint": "肚子餓的兔子喜歡「嚼（munch）」脆脆的紅蘿蔔和生菜。"}, {"before": "White fur acts as natural", "after": "for polar bears in the snow.", "answer": "camouflage", "zh": "保護色、偽裝", "hint": "白毛在雪地裡成為北極熊的天然「偽裝（camouflage）」。"}, {"before": "Please", "after": "out the candles on your birthday cake and make a wish!", "answer": "blow", "zh": "吹", "hint": "請「吹（blow）」熄生日蛋糕上的蠟燭並許願。"}, {"before": "A bright yellow", "after": "floated down from the maple tree onto the grass.", "answer": "leaf", "zh": "葉子", "hint": "一片亮黃色的「葉子（leaf）」從楓樹飄落草地。"}, {"before": "My baby sister learned how to", "after": "across the living room rug today.", "answer": "crawl", "zh": "爬行", "hint": "小妹妹今天學會在地毯上「爬行（crawl）」。"}, {"before": "She wore a", "after": "blue jacket that matched the clear morning sky.", "answer": "light", "zh": "淺色的、明亮的", "hint": "她穿著「淺（light）」藍色外套，搭配晴朗早晨的天空。"}]}, {"partNumber": 4, "title": "Part 4: Vocabulary Fill-in-the-Blank", "wordBank": ["cloud", "dark", "desert", "hatch", "insect", "leaves", "need", "pounce", "tiny", "wing"], "questions": [{"before": "The hot and dry", "after": "gets very little rain throughout the year.", "answer": "desert", "zh": "沙漠", "hint": "炎熱又乾燥、整年幾乎不下雨的是「沙漠（desert）」。"}, {"before": "A ladybug is a small", "after": "with six legs and red wings.", "answer": "insect", "zh": "昆蟲", "hint": "瓢蟲是有六隻腳和紅翅膀的小「昆蟲（insect）」。"}, {"before": "Food, water, and shelter are every animal's basic", "after": "to stay alive.", "answer": "need", "zh": "需要、需求", "hint": "食物、水和庇護所是動物生存的基本「需求（need）」。"}, {"before": "The playful kitten waited behind the sofa, ready to", "after": "on the toy mouse.", "answer": "pounce", "zh": "撲過去", "hint": "愛玩的小貓躲在沙發後，準備「撲向（pounce）」玩具老鼠。"}, {"before": "Soon, the baby sea turtles will crack their shells and", "after": "in the sand.", "answer": "hatch", "zh": "孵化", "hint": "小海龜即將破殼在沙中「孵化（hatch）」。"}, {"before": "Look up! That fluffy white", "after": "in the sky looks just like a sheep.", "answer": "cloud", "zh": "雲", "hint": "天空中毛茸茸、長得像綿羊的白「雲（cloud）」。"}, {"before": "In autumn, the green", "after": "on the trees turn orange, red, and brown.", "answer": "leaves", "zh": "樹葉（複數）", "hint": "秋天時樹上綠色的「樹葉（leaves）」會變橘、變紅、變咖啡色。"}, {"before": "The little bird could not fly high because it hurt its left", "after": ".", "answer": "wing", "zh": "翅膀", "hint": "小鳥飛不高是因為左邊「翅膀（wing）」受傷了。"}, {"before": "An ant is so", "after": "that you have to look closely to see it on the sidewalk.", "answer": "tiny", "zh": "極小的", "hint": "螞蟻非常「小（tiny）」，要仔細看才看得到。"}, {"before": "Please turn on the lamp because the room is getting too", "after": "to read.", "answer": "dark", "zh": "黑暗的", "hint": "房間太「暗（dark）」了看不清楚，請開燈。"}]}, {"partNumber": 5, "title": "Part 5: Vocabulary Fill-in-the-Blank", "wordBank": ["attitude", "butterfly", "chrysalis", "contest", "ground", "ocean", "pattern", "scientist", "species", "transform"], "questions": [{"before": "A colorful", "after": "landed gently on the bright flower in our garden.", "answer": "butterfly", "zh": "蝴蝶", "hint": "一隻五彩繽紛的「蝴蝶（butterfly）」輕輕停在花園花朵上。"}, {"before": "The big blue", "after": "is home to sharks, whales, coral, and sea otters.", "answer": "ocean", "zh": "海洋", "hint": "藍色的大「海洋（ocean）」是鯊魚、鯨魚、珊瑚與海獺的家。"}, {"before": "A", "after": "studies animals and plants to learn how nature works.", "answer": "scientist", "zh": "科學家", "hint": "研究動植物與大自然如何運作的是「科學家（scientist）」。"}, {"before": "There are more than one million", "after": "of living things in the sea.", "answer": "species", "zh": "物種", "hint": "海中有超過一百萬種「物種（species）」。"}, {"before": "Inside the hard", "after": ", the caterpillar slowly changes into an adult insect.", "answer": "chrysalis", "zh": "蛹", "hint": "毛毛蟲在硬硬的「蛹（chrysalis）」裡慢慢變成成蟲。"}, {"before": "Emma entered a drawing", "after": "at school and won first prize.", "answer": "contest", "zh": "競賽、比賽", "hint": "Emma 參加學校畫畫「比賽（contest）」贏得第一名。"}, {"before": "Having a positive", "after": "helps you keep trying even when a task is hard.", "answer": "attitude", "zh": "態度", "hint": "保持正向「態度（attitude）」能幫助你在困難時繼續嘗試。"}, {"before": "The giraffe has a beautiful", "after": "of brown spots all over its body.", "answer": "pattern", "zh": "圖案、花紋", "hint": "長頸鹿全身有美麗的棕色斑點「圖案（pattern）」。"}, {"before": "After the rain, the", "after": "in the park was wet and muddy.", "answer": "ground", "zh": "地面", "hint": "雨後公園的「地面（ground）」變得又濕又泥濘。"}, {"before": "Over a few weeks, a caterpillar will", "after": "into a winged insect.", "answer": "transform", "zh": "變形、轉化", "hint": "幾週後毛毛蟲會「轉化（transform）」成有翅膀的昆蟲。"}]}, {"partNumber": 6, "title": "Part 6: Vocabulary Fill-in-the-Blank", "wordBank": ["affect", "caterpillar", "environment", "feature", "plain", "proud", "stick", "stripe", "transformation", "vulnerable"], "questions": [{"before": "We should recycle and pick up trash to keep our", "after": "clean.", "answer": "environment", "zh": "環境", "hint": "我們應該回收並撿垃圾，保持「環境（environment）」整潔。"}, {"before": "A long trunk is the most special", "after": "of an elephant.", "answer": "feature", "zh": "特徵", "hint": "長鼻子是大象最特別的「特徵（feature）」。"}, {"before": "The fuzzy green", "after": "ate many leaves before building its hard shell.", "answer": "caterpillar", "zh": "毛毛蟲", "hint": "毛茸茸的綠色「毛毛蟲（caterpillar）」吃很多葉子後才結蛹。"}, {"before": "A newborn kitten is small and", "after": ", so its mother protects it carefully.", "answer": "vulnerable", "zh": "脆弱的", "hint": "剛出生的小貓又小又「脆弱（vulnerable）」，所以貓媽媽會細心保護牠。"}, {"before": "The walking insect looks just like a brown", "after": "from a tree.", "answer": "stick", "zh": "樹枝、棍子", "hint": "竹節蟲長得就像樹上的棕色「樹枝（stick）」。"}, {"before": "Every zebra has a black-and-white", "after": "pattern on its coat.", "answer": "stripe", "zh": "條紋", "hint": "每隻斑馬身上都有黑白「條紋（stripe）」圖案。"}, {"before": "Herds of zebras ran fast across the flat, grassy", "after": ".", "answer": "plain", "zh": "平原", "hint": "斑馬群在平坦長滿草的「平原（plain）」上奔跑。"}, {"before": "My parents were very", "after": "of me when I finished reading the whole book.", "answer": "proud", "zh": "驕傲的", "hint": "我讀完整本書時，爸媽感到非常「驕傲（proud）」（be proud of）。"}, {"before": "Going to bed late can", "after": "how awake you feel at school the next morning.", "answer": "affect", "zh": "影響", "hint": "晚睡會「影響（affect）」隔天早上上課的精神。"}, {"before": "The", "after": "from a swimming tadpole into a jumping frog is amazing to watch.", "answer": "transformation", "zh": "轉變、變形", "hint": "從游泳的蝌蚪變成跳躍青蛙的「轉變（transformation）」非常令人驚奇。"}]}, {"partNumber": 7, "title": "Part 7: Vocabulary Fill-in-the-Blank", "wordBank": ["branch", "cave", "dramatic", "hide", "moth", "occur", "sequence", "several", "stronger", "teem"], "questions": [{"before": "Bats sleep upside down inside a dark, quiet", "after": "during the day.", "answer": "cave", "zh": "洞穴", "hint": "蝙蝠白天倒掛在黑暗安靜的「洞穴（cave）」裡睡覺。"}, {"before": "A", "after": "looks a lot like a butterfly, but it usually flies at night.", "answer": "moth", "zh": "飛蛾", "hint": "長得很像蝴蝶、但通常在夜間飛行的是「飛蛾（moth）」。"}, {"before": "The squirrel sat on a high tree", "after": "and ate an acorn.", "answer": "branch", "zh": "樹枝", "hint": "松鼠坐在高高的「樹枝（branch）」上吃橡實。"}, {"before": "Small animals often", "after": "behind rocks or bushes to stay safe.", "answer": "hide", "zh": "躲藏", "hint": "小動物常「躲（hide）」在石頭或灌木叢後保安全。"}, {"before": "Please put the story pictures in the right", "after": "from first to last.", "answer": "sequence", "zh": "順序", "hint": "請把故事圖片依照從頭到尾的正確「順序（sequence）」排列。"}, {"before": "Heavy rain and thunder often", "after": "during a hot summer afternoon.", "answer": "occur", "zh": "發生", "hint": "炎熱夏日午後常會「發生（occur）」大雨和打雷。"}, {"before": "Changing from a crawling worm into a flying insect is a", "after": "change.", "answer": "dramatic", "zh": "巨大的、戲劇性的", "hint": "從爬行的蟲變成會飛的昆蟲是很「巨大的（dramatic）」改變。"}, {"before": "I checked out", "after": "interesting animal books from the school library.", "answer": "several", "zh": "幾個、數個", "hint": "我從學校圖書館借了「好幾本（several）」有趣的動物書。"}, {"before": "The wind blew", "after": "and made the tall trees sway back and forth.", "answer": "stronger", "zh": "更強壯的／更強的", "hint": "風吹得「更強（stronger）」，讓高大樹木前後搖晃。"}, {"before": "Warm coral reefs", "after": "with colorful fish and sea creatures.", "answer": "teem", "zh": "充滿、湧現", "hint": "溫暖的珊瑚礁「充滿（teem）」五彩繽紛的魚和海洋生物。"}]}, {"partNumber": 8, "title": "Part 8: Vocabulary Fill-in-the-Blank", "wordBank": ["brighter", "change", "develop", "Earth", "enable", "frog", "illustrate", "restless", "spot", "strength"], "questions": [{"before": "The green", "after": "leaped off the lily pad and splashed into the pond.", "answer": "frog", "zh": "青蛙", "hint": "綠色的「青蛙（frog）」從荷葉跳進池塘。"}, {"before": "The Arctic is one of the coldest places on", "after": ".", "answer": "Earth", "zh": "地球", "hint": "北極是「地球（Earth）」上最冷的地方之一。"}, {"before": "Webbed feet", "after": "ducks to swim quickly through the water.", "answer": "enable", "zh": "使能夠", "hint": "有蹼的腳「使（enable）」鴨子能夠在水中快速游泳。"}, {"before": "The puppy has a cute brown", "after": "right over its left eye.", "answer": "spot", "zh": "斑點", "hint": "小狗左眼上方有一個可愛的棕色「斑點（spot）」。"}, {"before": "Baby animals need healthy food to grow and", "after": "into strong adults.", "answer": "develop", "zh": "發展、生長", "hint": "小動物需要健康食物來成長並「發育（develop）」成強壯成體。"}, {"before": "The artist will", "after": "the storybook with colorful drawings of animals.", "answer": "illustrate", "zh": "插圖、說明", "hint": "藝術家將用彩色動物畫作來為故事書「繪製插圖（illustrate）」。"}, {"before": "You should", "after": "your wet shoes after walking in the rain.", "answer": "change", "zh": "更換、改變", "hint": "在雨中走路後應該「更換（change）」濕鞋子。"}, {"before": "Lifting that heavy box takes a lot of", "after": "in your arms.", "answer": "strength", "zh": "力量", "hint": "抬起那重箱子需要手臂很大的「力量（strength）」。"}, {"before": "The sun shone", "after": "once the gray storm clouds moved away.", "answer": "brighter", "zh": "更明亮的", "hint": "烏雲散去後太陽照得「更明亮（brighter）」。"}, {"before": "The dog felt", "after": "inside the house and wanted to run outside in the yard.", "answer": "restless", "zh": "不安定的", "hint": "小狗在屋內感到「坐立不安（restless）」，想跑到院子裡。"}]}];
+
+    let currentTab = 0;
+    let selectedWord = null;
+    let userAnswers = PARTS_DATA.map(p => Array(p.questions.length).fill(null));
+    let checkedState = PARTS_DATA.map(() => false);
+
+    const AudioFX = {
+      ctx: null,
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+      success() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } catch (e) {}
+      },
+      error() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+    };
+
+    const Confetti = {
+      canvas: document.getElementById('confettiCanvas'),
+      ctx: document.getElementById('confettiCanvas').getContext('2d'),
+      particles: [], animId: null,
+      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      fire(count = 60) {
+        this.resize();
+        const colors = ['#0284c7', '#10b981', '#f59e0b', '#ec4899', '#0ea5e9'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2, y: window.innerHeight / 2,
+            vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 0.7) * 17,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 10, alpha: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.016; p.rot += p.rotV;
+          this.ctx.save(); this.ctx.globalAlpha = Math.max(p.alpha, 0);
+          this.ctx.translate(p.x, p.y); this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color; this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+        this.animId = this.particles.length > 0 ? requestAnimationFrame(() => this.loop()) : null;
+      }
+    };
+    window.addEventListener('resize', () => Confetti.resize());
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.split('/')[0].trim();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function normalizeWord(w) {
+      return (w || '').split('/')[0].trim().toLowerCase();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabsBar');
+      bar.innerHTML = '';
+      PARTS_DATA.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = currentTab === idx;
+        btn.className = `tab-btn px-4 py-2 rounded-xl text-base font-bold whitespace-nowrap cursor-pointer ${isActive ? 'active' : ''}`;
+        btn.textContent = isActive ? `▶ Part ${p.partNumber}` : `Part ${p.partNumber}`;
+        btn.onclick = () => { currentTab = idx; selectedWord = null; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        bar.appendChild(btn);
+      });
+      const keyBtn = document.createElement('button');
+      keyBtn.type = 'button';
+      const isKeyActive = currentTab === 'KEY';
+      keyBtn.className = `tab-btn px-4 py-2 rounded-xl text-base font-bold whitespace-nowrap cursor-pointer ${isKeyActive ? 'active' : ''}`;
+      keyBtn.textContent = isKeyActive ? '▶ 🔑 Answer Key 總解答' : '🔑 Answer Key 總解答';
+      keyBtn.onclick = () => { currentTab = 'KEY'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      bar.appendChild(keyBtn);
+    }
+
+    function renderScoreHeader() {
+      if (currentTab === 'KEY') {
+        document.getElementById('liveScore').textContent = '總覽';
+        document.getElementById('liveFraction').textContent = `(${PARTS_DATA.length} 區)`;
+        return;
+      }
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      let correct = 0;
+      if (checkedState[currentTab]) {
+        part.questions.forEach((q, idx) => {
+          if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+        });
+      }
+      const total = part.questions.length;
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById('liveScore').textContent = `${pct} 分`;
+      document.getElementById('liveFraction').textContent = `(${correct}/${total})`;
+    }
+
+    function renderQuiz() {
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      const isChecked = checkedState[currentTab];
+
+      document.getElementById('partTitle').textContent = part.title;
+      document.getElementById('selectedHint').textContent = selectedWord ? `已選取：「${selectedWord}」` : '尚未選取單字';
+
+      const wbGrid = document.getElementById('wordBankGrid');
+      wbGrid.innerHTML = '';
+      part.wordBank.forEach(word => {
+        const used = answers.includes(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `wb-chip rounded-xl py-2 px-3 text-base font-bold bg-white text-slate-800 cursor-pointer ${selectedWord === word ? 'selected' : ''} ${used ? 'used' : ''}`;
+        btn.textContent = word;
+        btn.disabled = isChecked || used;
+        btn.onclick = () => {
+          speakText(word);
+          selectedWord = (selectedWord === word) ? null : word;
+          renderQuiz();
+        };
+        wbGrid.appendChild(btn);
+      });
+
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = '';
+      part.questions.forEach((q, idx) => {
+        const li = document.createElement('li');
+        li.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200';
+        const val = answers[idx];
+        const isCorrect = isChecked && normalizeWord(val) === normalizeWord(q.answer);
+        const isWrong = isChecked && !isCorrect;
+        const slotClass = isCorrect ? 'is-correct' : (isWrong ? 'is-wrong shake' : (selectedWord && !val ? 'active-slot' : ''));
+        const afterText = (q.after.startsWith('.') || q.after.startsWith(',') || q.after.startsWith(';') || q.after.startsWith('!')) ? q.after : ` ${q.after}`;
+        const fullSentence = `${q.before} ${q.answer}${afterText}`.replace(/'/g, "\\'");
+
+        let feedbackHtml = '';
+        if (isCorrect) {
+          feedbackHtml = `<div class="mt-2.5 text-base font-bold text-emerald-700">✅ 正確！ <strong>${q.answer}</strong>（${q.zh}）</div>`;
+        } else if (isWrong) {
+          feedbackHtml = `
+            <div class="mt-3 p-3.5 rounded-xl bg-rose-50 border-2 border-rose-200 text-base text-slate-800 space-y-1">
+              <div class="font-black text-rose-700">❌ 正確答案是：<strong>${q.answer}</strong>（${q.zh}）${val ? `（你填入的是：${val}）` : '（未作答）'}</div>
+              <div><strong class="text-rose-800">💡 句意解析：</strong>${q.hint}</div>
+            </div>
+          `;
+        }
+
+        li.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-baseline gap-2.5 flex-1">
+              <span class="font-black text-slate-700 w-7 shrink-0 text-right">${idx + 1}.</span>
+              <div class="flex-1">
+                ${q.before} <span class="blank-slot ${slotClass}" onclick="handleSlotClick(${idx})">${val ? val : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>${afterText}
+              </div>
+            </div>
+            <button type="button" onclick="speakText('${fullSentence}')" title="朗讀完整句子" class="shrink-0 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl px-2.5 py-1 text-base cursor-pointer">
+              🔊
+            </button>
+          </div>
+          ${feedbackHtml}
+        `;
+        qList.appendChild(li);
+      });
+
+      const banner = document.getElementById('partResultBanner');
+      if (isChecked) {
+        let correct = 0;
+        part.questions.forEach((q, idx) => {
+          if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+        });
+        const total = part.questions.length;
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById('resultEmoji').textContent = pct === 100 ? '🏆' : (pct >= 80 ? '🎉' : '💪');
+        document.getElementById('resultHeading').textContent = `Part ${part.partNumber} 批改完成！`;
+        document.getElementById('resultScoreText').textContent = `${pct} 分`;
+        document.getElementById('resultDetailText').textContent = `答對 ${correct} / ${total} 題（正確率 ${pct}%）`;
+        const nextBtn = document.getElementById('nextPartBtn');
+        nextBtn.textContent = (currentTab < PARTS_DATA.length - 1) ? `前往 Part ${currentTab + 2} ➔` : '查看總解答 ➔';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function handleSlotClick(idx) {
+      if (checkedState[currentTab]) return;
+      const answers = userAnswers[currentTab];
+      if (selectedWord) {
+        answers[idx] = selectedWord;
+        selectedWord = null;
+      } else if (answers[idx]) {
+        answers[idx] = null;
+      }
+      renderQuiz();
+    }
+
+    function checkCurrentPart() {
+      checkedState[currentTab] = true;
+      selectedWord = null;
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      let correct = 0;
+      part.questions.forEach((q, idx) => {
+        if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+      });
+      if (correct === part.questions.length) {
+        AudioFX.success();
+        Confetti.fire(80);
+      } else if (correct >= Math.ceil(part.questions.length * 0.6)) {
+        AudioFX.success();
+        Confetti.fire(35);
+      } else {
+        AudioFX.error();
+      }
+      renderAll();
+      document.getElementById('partResultBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetCurrentPart() {
+      userAnswers[currentTab] = Array(PARTS_DATA[currentTab].questions.length).fill(null);
+      checkedState[currentTab] = false;
+      selectedWord = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToNextPart() {
+      if (currentTab < PARTS_DATA.length - 1) {
+        currentTab++;
+      } else {
+        currentTab = 'KEY';
+      }
+      selectedWord = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAnswerKey() {
+      const grid = document.getElementById('answerKeyGrid');
+      grid.innerHTML = '';
+      PARTS_DATA.forEach(part => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-4';
+        const items = part.questions.map((q, idx) => `
+          <li class="flex items-baseline gap-2">
+            <span class="font-semibold text-slate-500 w-6 text-right">${idx + 1}.</span>
+            <span class="font-black" style="color:#0369a1;">${q.answer}</span>
+            <span class="text-slate-500 text-sm">(${q.zh})</span>
+          </li>
+        `).join('');
+        card.innerHTML = `
+          <h3 class="text-lg font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">Part ${part.partNumber}</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-base">${items}</ol>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderScoreHeader();
+      if (currentTab === 'KEY') {
+        document.getElementById('quizSection').classList.add('hidden');
+        document.getElementById('answerKeySection').classList.remove('hidden');
+        renderAnswerKey();
+      } else {
+        document.getElementById('quizSection').classList.remove('hidden');
+        document.getElementById('answerKeySection').classList.add('hidden');
+        renderQuiz();
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CET Week 10–17 互動單字填空測驗（50 字）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      font-size: 18px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 19px;
+      }
+    }
+    body {
+      font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f5f3ff 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn {
+      position: relative;
+      border: 2px solid #cbd5e1;
+      background-color: #f1f5f9;
+      color: #475569;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn:hover {
+      border-color: #4f46e5;
+      color: #3730a3;
+      background-color: #e0e7ff;
+    }
+    .tab-btn.active {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      box-shadow: 0 0 0 4px #c7d2fe, 0 8px 18px rgba(79, 70, 229, 0.38);
+      transform: translateY(-2px) scale(1.05);
+      font-weight: 900 !important;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: -6px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #0f172a;
+    }
+    .wb-chip {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      transition: all 0.12s ease;
+    }
+    .wb-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #4f46e5;
+      background-color: #e0e7ff;
+    }
+    .wb-chip.selected {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+      border-color: #3730a3 !important;
+      transform: translateY(-2px);
+    }
+    .wb-chip.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+      background-color: #f1f5f9;
+      cursor: not-allowed;
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 7.5rem;
+      padding: 0.1rem 0.65rem;
+      margin: 0 0.25rem;
+      border-bottom: 3px dashed #4f46e5;
+      background-color: #e0e7ff;
+      border-radius: 0.5rem 0.5rem 0 0;
+      font-weight: 800;
+      color: #3730a3;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: baseline;
+    }
+    .blank-slot:hover {
+      background-color: #c7d2fe;
+    }
+    .blank-slot.active-slot {
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+      border-bottom-style: solid;
+    }
+    .blank-slot.is-correct {
+      background-color: #d1fae5 !important;
+      border-bottom: 3px solid #059669 !important;
+      color: #065f46 !important;
+    }
+    .blank-slot.is-wrong {
+      background-color: #fee2e2 !important;
+      border-bottom: 3px solid #dc2626 !important;
+      color: #991b1b !important;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/92 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl text-white flex items-center justify-center font-black text-base shadow-sm" style="background-color:#4f46e5;">
+          CET
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            CET Week 10–17 互動單字填空測驗（50 字）
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 font-medium">
+            Grade 3 • 5 大題（含 Word Bank 選填、語音朗讀、即時批改與錯題解析）
+          </p>
+        </div>
+      </div>
+
+      <!-- Score Badge -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 border px-4 py-1.5 rounded-full" style="background-color:#e0e7ff; border-color:#a5b4fc;">
+          <span class="text-sm font-bold uppercase tracking-wide" style="color:#3730a3;">本大題得分</span>
+          <span id="liveScore" class="text-base font-black" style="color:#4f46e5;">0 分</span>
+          <span id="liveFraction" class="text-sm font-semibold" style="color:#3730a3;">(0/10)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part Tabs -->
+    <div id="tabsBar" class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pb-4 pt-1 flex gap-2.5 overflow-x-auto"></div>
+  </header>
+
+  <main class="w-full max-w-[96vw] mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- Quiz View -->
+    <section id="quizSection" class="space-y-5">
+      <article class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200">
+        <!-- Part Header & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 id="partTitle" class="text-2xl sm:text-3xl font-black text-slate-900"></h2>
+            <p class="text-base text-slate-600 mt-1">
+              操作方式：<strong>① 點選 Word Bank 單字</strong> → <strong>② 點選題目空格</strong>（或直接點空格填入；再點一次已填空格可清除）。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="checkCurrentPart()" class="text-white font-extrabold text-base px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer hover:opacity-90" style="background-color:#4f46e5;">
+              ✅ 批改本大題
+            </button>
+            <button type="button" onclick="resetCurrentPart()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base px-4 py-2.5 rounded-xl transition cursor-pointer">
+              🔄 重做本大題
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Word Bank inside Card -->
+        <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+              📦 Word Bank（點一下可選字／發音）
+            </span>
+            <span id="selectedHint" class="text-sm font-bold" style="color:#4f46e5;">
+              尚未選取單字
+            </span>
+          </div>
+          <div id="wordBankGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Questions List -->
+        <ol id="questionsList" class="space-y-4 text-lg sm:text-xl leading-relaxed text-slate-800"></ol>
+
+        <!-- Result Banner -->
+        <div id="partResultBanner" class="hidden mt-7 p-6 rounded-2xl border-2 text-center" style="background-color:#e0e7ff; border-color:#a5b4fc;">
+          <div id="resultEmoji" class="text-4xl mb-1">🎉</div>
+          <h3 id="resultHeading" class="text-2xl font-black text-slate-900"></h3>
+          <p id="resultScoreText" class="text-4xl font-black my-2" style="color:#4f46e5;"></p>
+          <p id="resultDetailText" class="text-base font-bold text-slate-600 mb-4"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="resetCurrentPart()" class="bg-white border-2 font-bold text-base px-5 py-2.5 rounded-xl cursor-pointer hover:bg-slate-50" style="border-color:#4f46e5; color:#3730a3;">
+              🔄 再練一次
+            </button>
+            <button type="button" id="nextPartBtn" onclick="goToNextPart()" class="text-white font-bold text-base px-5 py-2.5 rounded-xl cursor-pointer hover:opacity-90" style="background-color:#4f46e5;">
+              前往下一大題 ➔
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- All Answers Key Section -->
+    <section id="answerKeySection" class="hidden">
+      <article class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">🔑 Answer Key 總解答</h2>
+          <span class="text-sm font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border" style="background-color:#e0e7ff; color:#3730a3; border-color:#a5b4fc;">
+            Teacher / Parent Guide
+          </span>
+        </div>
+        <div id="answerKeyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    const PARTS_DATA = [{"partNumber": 1, "title": "Part 1: Vocabulary Fill-in-the-Blank", "wordBank": ["bright", "during", "endangered", "hatch", "instead of", "muscle", "predator", "shovel", "treeless", "underground"], "questions": [{"before": "A rabbit sleeps safely in an", "after": "home beneath the grass.", "answer": "underground", "zh": "地底下的", "hint": "兔子安全地睡在草地下的「地底（underground）」家。"}, {"before": "We should not talk", "after": "the movie because others are watching.", "answer": "during", "zh": "在……期間", "hint": "看電影「期間（during）」不應該說話。"}, {"before": "A lion is a strong", "after": "that hunts other animals for food.", "answer": "predator", "zh": "掠食者", "hint": "獅子獵捕其他動物為食，是強壯的「掠食者（predator）」。"}, {"before": "Dad used a metal", "after": "to move the dirt in our garden.", "answer": "shovel", "zh": "鏟子", "hint": "爸爸用金屬「鏟子（shovel）」移動花園裡的泥土。"}, {"before": "The sun is very", "after": "today, so please wear your sunglasses.", "answer": "bright", "zh": "明亮的", "hint": "今天太陽很「亮（bright）」，請戴上太陽眼鏡。"}, {"before": "Giant pandas were once", "after": "because there were very few of them left.", "answer": "endangered", "zh": "瀕危的", "hint": "大熊貓數量曾非常稀少，一度是「瀕危的（endangered）」。"}, {"before": "Every time you lift a heavy box, you use the strong", "after": "in your arm.", "answer": "muscle", "zh": "肌肉", "hint": "抬重箱子時會用到手臂強壯的「肌肉（muscle）」。"}, {"before": "Let's drink cold water", "after": "sweet soda after playing soccer.", "answer": "instead of", "zh": "而不是、代替", "hint": "踢完足球喝冰水「代替（instead of）」甜汽水。"}, {"before": "Soon, the baby birds will crack their shells and", "after": "from the eggs.", "answer": "hatch", "zh": "孵化", "hint": "小鳥很快就會破殼從蛋裡「孵化（hatch）」。"}, {"before": "The dry desert is a", "after": "land where almost no tall plants can grow.", "answer": "treeless", "zh": "無樹的", "hint": "乾燥沙漠幾乎長不出高大植物，是「無樹的（treeless）」土地。"}]}, {"partNumber": 2, "title": "Part 2: Vocabulary Fill-in-the-Blank", "wordBank": ["as if", "blind", "chemical", "eyesight", "important", "meal", "nature", "survive", "tiny", "tunnel"], "questions": [{"before": "The train went through a long, dark", "after": "under the mountain.", "answer": "tunnel", "zh": "隧道", "hint": "火車穿過山底下又長又暗的「隧道（tunnel）」。"}, {"before": "An ant is so", "after": "that you have to look carefully to see it.", "answer": "tiny", "zh": "極小的", "hint": "螞蟻非常「小（tiny）」，要仔細看才看得到。"}, {"before": "Eagles have amazing", "after": "and can spot a small mouse from high in the sky.", "answer": "eyesight", "zh": "視力", "hint": "老鷹有驚人的「視力（eyesight）」，從高空也能看到小老鼠。"}, {"before": "It is very", "after": "to brush your teeth every morning and night.", "answer": "important", "zh": "重要的", "hint": "每天早晚刷牙非常「重要（important）」。"}, {"before": "Some moles are almost", "after": "because they live in the dark and do not need to see.", "answer": "blind", "zh": "盲的、看不見的", "hint": "有些鼴鼠住在黑暗處不需要看東西，幾乎是「盲的（blind）」。"}, {"before": "All living things need food and water to", "after": "in the wild.", "answer": "survive", "zh": "生存", "hint": "所有生物都需要食物和水才能在野外「生存（survive）」。"}, {"before": "My family likes to go hiking in the forest to enjoy the beauty of", "after": ".", "answer": "nature", "zh": "大自然", "hint": "我家喜歡去森林健行欣賞「大自然（nature）」的美麗。"}, {"before": "Breakfast is my favorite", "after": "of the day because I love pancakes.", "answer": "meal", "zh": "一餐", "hint": "因為我愛鬆餅，早餐是我一天中最喜歡的「一餐（meal）」。"}, {"before": "Farmers should be careful not to spray a harmful", "after": "near the river.", "answer": "chemical", "zh": "化學物質", "hint": "農夫應小心不要在河邊噴灑有害的「化學物質（chemical）」。"}, {"before": "The puppy wagged its tail and jumped up", "after": "it wanted to say hello.", "answer": "as if", "zh": "好像、彷彿", "hint": "小狗搖尾巴跳起來，「好像（as if）」想打招呼一樣。"}]}, {"partNumber": 3, "title": "Part 3: Vocabulary Fill-in-the-Blank", "wordBank": ["closely", "crowd", "dead", "dig / dug", "distance", "hunt", "inch", "nearly", "nutrient", "surface"], "questions": [{"before": "A big", "after": "of people gathered at the park to watch the fireworks.", "answer": "crowd", "zh": "群眾、人群", "hint": "一大群「人群（crowd）」聚集在公園看煙火。"}, {"before": "Owls use their sharp eyes and quiet wings to", "after": "mice at night.", "answer": "hunt", "zh": "狩獵、捕獵", "hint": "貓頭鷹晚上用銳利雙眼和安靜翅膀「捕獵（hunt）」老鼠。"}, {"before": "Please look", "after": "at the picture to find all the hidden animals.", "answer": "closely", "zh": "仔細地", "hint": "請「仔細地（closely）」看圖片找出躲起來的動物。"}, {"before": "Dogs love to", "after": "deep holes in the backyard to hide their bones.", "answer": "dig", "zh": "挖（過去式 dug）", "hint": "狗喜歡在後院「挖（dig）」深洞藏骨頭。"}, {"before": "Green vegetables give our bodies every healthy", "after": "we need to grow.", "answer": "nutrient", "zh": "營養素", "hint": "綠色蔬菜提供身體成長所需的健康「營養素（nutrient）」。"}, {"before": "The fish swam up to the", "after": "of the pond to catch a bug.", "answer": "surface", "zh": "表面", "hint": "魚游到池塘「表面（surface）」抓蟲子。"}, {"before": "In autumn,", "after": "leaves turn brown and fall to the ground.", "answer": "dead", "zh": "枯死的", "hint": "秋天「枯死的（dead）」葉子會變咖啡色掉在地上。"}, {"before": "That small caterpillar is only about one", "after": "long.", "answer": "inch", "zh": "英吋", "hint": "那隻小毛毛蟲大約只有一「英吋（inch）」長。"}, {"before": "We have", "after": "finished our homework; there is only one question left.", "answer": "nearly", "zh": "幾乎", "hint": "我們「幾乎（nearly）」寫完功課了，只剩最後一題。"}, {"before": "The school is a short", "after": "from my house, so I walk there every day.", "answer": "distance", "zh": "距離", "hint": "學校離我家只有很短的「距離（distance）」。"}]}, {"partNumber": 4, "title": "Part 4: Vocabulary Fill-in-the-Blank", "wordBank": ["active", "area", "benefit", "burrow", "cover", "especially", "mammal", "sense", "sign", "throughout"], "questions": [{"before": "A dolphin is a", "after": "because it breathes air and feeds milk to its baby.", "answer": "mammal", "zh": "哺乳動物", "hint": "海豚會呼吸空氣並用奶餵寶寶，是「哺乳動物（mammal）」。"}, {"before": "Please", "after": "your mouth with a tissue when you cough or sneeze.", "answer": "cover", "zh": "遮住、蓋住", "hint": "咳嗽或打噴嚏時請用衛生紙「遮住（cover）」嘴巴。"}, {"before": "Dogs have a strong", "after": "of smell that helps them find hidden treats.", "answer": "sense", "zh": "感覺、感官", "hint": "狗有很強的嗅覺「感官（sense）」（sense of smell）。"}, {"before": "I love all kinds of fruit,", "after": "sweet strawberries and mangoes.", "answer": "especially", "zh": "尤其是", "hint": "我愛各種水果，「尤其是（especially）」甜甜的草莓和芒果。"}, {"before": "Bats are very", "after": "at night, when they fly around looking for insects.", "answer": "active", "zh": "活躍的", "hint": "蝙蝠在晚上非常「活躍（active）」。"}, {"before": "Small animals like gophers", "after": "into the soft soil to build their homes.", "answer": "burrow", "zh": "挖洞、鑽進", "hint": "像囊鼠這類小動物會「挖洞（burrow）」進鬆軟泥土建家。"}, {"before": "The children played happily", "after": "the whole afternoon.", "answer": "throughout", "zh": "整個、貫穿", "hint": "孩子們「整個（throughout）」下午都開心地玩耍。"}, {"before": "We saw a red stop", "after": "at the corner of the street.", "answer": "sign", "zh": "標誌", "hint": "我們在街角看到紅色的停車「標誌（sign）」。"}, {"before": "One great", "after": "of reading every day is learning many new words.", "answer": "benefit", "zh": "好處、益處", "hint": "每天閱讀的一個大「好處（benefit）」是可以學到很多新單字。"}, {"before": "Please keep your desk and the", "after": "around your chair neat and clean.", "answer": "area", "zh": "區域", "hint": "請保持你的書桌和椅子周圍的「區域（area）」整潔。"}]}, {"partNumber": 5, "title": "Part 5: Vocabulary Fill-in-the-Blank", "wordBank": ["about", "adult", "form", "hide / hid", "lay / laid", "partly", "rich", "section", "spend / spent", "waste"], "questions": [{"before": "The farmer grows big, healthy tomatoes in the", "after": "soil.", "answer": "rich", "zh": "肥沃的", "hint": "農夫在「肥沃的（rich）」土壤裡種出大又健康的番茄。"}, {"before": "Mother turtles come onto the sandy beach to", "after": "their eggs.", "answer": "lay", "zh": "產卵、下蛋（過去式 laid）", "hint": "海龜媽媽爬上沙灘「下蛋（lay）」。"}, {"before": "I found this comic book in the children's", "after": "of the library.", "answer": "section", "zh": "區域、部門", "hint": "我在圖書館的兒童「區（section）」找到這本漫畫。"}, {"before": "Small lizards often", "after": "under rocks so bigger animals cannot see them.", "answer": "hide", "zh": "躲藏（過去式 hid）", "hint": "小蜥蜴常「躲（hide）」在石頭下避免被大動物發現。"}, {"before": "We like to", "after": "our weekends riding bikes at the park.", "answer": "spend", "zh": "花費、度過（過去式 spent）", "hint": "我們喜歡在公園騎腳踏車「度過（spend）」週末。"}, {"before": "The sky is", "after": "cloudy today, so the sun peeks out now and then.", "answer": "partly", "zh": "部分地", "hint": "今天天空「部分（partly）」多雲，太陽時不時會露臉。"}, {"before": "Ice is the solid", "after": "of water when it gets very cold.", "answer": "form", "zh": "形態、形式", "hint": "冰是水在很冷時的固體「形態（form）」。"}, {"before": "An", "after": "frog has four legs and no tail, unlike a young tadpole.", "answer": "adult", "zh": "成年的", "hint": "「成年的（adult）」青蛙有四隻腳、沒有尾巴。"}, {"before": "There are", "after": "twenty students in our classroom today.", "answer": "about", "zh": "大約", "hint": "今天教室裡「大約（about）」有二十位學生。"}, {"before": "Earthworms help break down animal", "after": "and turn it into good soil.", "answer": "waste", "zh": "排泄物、廢物", "hint": "蚯蚓幫助分解動物「廢物（waste）」並轉化為好土壤。"}]}];
+
+    let currentTab = 0;
+    let selectedWord = null;
+    let userAnswers = PARTS_DATA.map(p => Array(p.questions.length).fill(null));
+    let checkedState = PARTS_DATA.map(() => false);
+
+    const AudioFX = {
+      ctx: null,
+      init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+      success() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } catch (e) {}
+      },
+      error() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+    };
+
+    const Confetti = {
+      canvas: document.getElementById('confettiCanvas'),
+      ctx: document.getElementById('confettiCanvas').getContext('2d'),
+      particles: [], animId: null,
+      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      fire(count = 60) {
+        this.resize();
+        const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#0ea5e9'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2, y: window.innerHeight / 2,
+            vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 0.7) * 17,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 10, alpha: 1
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.016; p.rot += p.rotV;
+          this.ctx.save(); this.ctx.globalAlpha = Math.max(p.alpha, 0);
+          this.ctx.translate(p.x, p.y); this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color; this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+        this.animId = this.particles.length > 0 ? requestAnimationFrame(() => this.loop()) : null;
+      }
+    };
+    window.addEventListener('resize', () => Confetti.resize());
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.split('/')[0].trim();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function normalizeWord(w) {
+      return (w || '').split('/')[0].trim().toLowerCase();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabsBar');
+      bar.innerHTML = '';
+      PARTS_DATA.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = currentTab === idx;
+        btn.className = `tab-btn px-4 py-2 rounded-xl text-base font-bold whitespace-nowrap cursor-pointer ${isActive ? 'active' : ''}`;
+        btn.textContent = isActive ? `▶ Part ${p.partNumber}` : `Part ${p.partNumber}`;
+        btn.onclick = () => { currentTab = idx; selectedWord = null; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        bar.appendChild(btn);
+      });
+      const keyBtn = document.createElement('button');
+      keyBtn.type = 'button';
+      const isKeyActive = currentTab === 'KEY';
+      keyBtn.className = `tab-btn px-4 py-2 rounded-xl text-base font-bold whitespace-nowrap cursor-pointer ${isKeyActive ? 'active' : ''}`;
+      keyBtn.textContent = isKeyActive ? '▶ 🔑 Answer Key 總解答' : '🔑 Answer Key 總解答';
+      keyBtn.onclick = () => { currentTab = 'KEY'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      bar.appendChild(keyBtn);
+    }
+
+    function renderScoreHeader() {
+      if (currentTab === 'KEY') {
+        document.getElementById('liveScore').textContent = '總覽';
+        document.getElementById('liveFraction').textContent = `(${PARTS_DATA.length} 區)`;
+        return;
+      }
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      let correct = 0;
+      if (checkedState[currentTab]) {
+        part.questions.forEach((q, idx) => {
+          if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+        });
+      }
+      const total = part.questions.length;
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById('liveScore').textContent = `${pct} 分`;
+      document.getElementById('liveFraction').textContent = `(${correct}/${total})`;
+    }
+
+    function renderQuiz() {
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      const isChecked = checkedState[currentTab];
+
+      document.getElementById('partTitle').textContent = part.title;
+      document.getElementById('selectedHint').textContent = selectedWord ? `已選取：「${selectedWord}」` : '尚未選取單字';
+
+      const wbGrid = document.getElementById('wordBankGrid');
+      wbGrid.innerHTML = '';
+      part.wordBank.forEach(word => {
+        const used = answers.includes(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `wb-chip rounded-xl py-2 px-3 text-base font-bold bg-white text-slate-800 cursor-pointer ${selectedWord === word ? 'selected' : ''} ${used ? 'used' : ''}`;
+        btn.textContent = word;
+        btn.disabled = isChecked || used;
+        btn.onclick = () => {
+          speakText(word);
+          selectedWord = (selectedWord === word) ? null : word;
+          renderQuiz();
+        };
+        wbGrid.appendChild(btn);
+      });
+
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = '';
+      part.questions.forEach((q, idx) => {
+        const li = document.createElement('li');
+        li.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200';
+        const val = answers[idx];
+        const isCorrect = isChecked && normalizeWord(val) === normalizeWord(q.answer);
+        const isWrong = isChecked && !isCorrect;
+        const slotClass = isCorrect ? 'is-correct' : (isWrong ? 'is-wrong shake' : (selectedWord && !val ? 'active-slot' : ''));
+        const afterText = (q.after.startsWith('.') || q.after.startsWith(',') || q.after.startsWith(';') || q.after.startsWith('!')) ? q.after : ` ${q.after}`;
+        const fullSentence = `${q.before} ${q.answer}${afterText}`.replace(/'/g, "\\'");
+
+        let feedbackHtml = '';
+        if (isCorrect) {
+          feedbackHtml = `<div class="mt-2.5 text-base font-bold text-emerald-700">✅ 正確！ <strong>${q.answer}</strong>（${q.zh}）</div>`;
+        } else if (isWrong) {
+          feedbackHtml = `
+            <div class="mt-3 p-3.5 rounded-xl bg-rose-50 border-2 border-rose-200 text-base text-slate-800 space-y-1">
+              <div class="font-black text-rose-700">❌ 正確答案是：<strong>${q.answer}</strong>（${q.zh}）${val ? `（你填入的是：${val}）` : '（未作答）'}</div>
+              <div><strong class="text-rose-800">💡 句意解析：</strong>${q.hint}</div>
+            </div>
+          `;
+        }
+
+        li.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-baseline gap-2.5 flex-1">
+              <span class="font-black text-slate-700 w-7 shrink-0 text-right">${idx + 1}.</span>
+              <div class="flex-1">
+                ${q.before} <span class="blank-slot ${slotClass}" onclick="handleSlotClick(${idx})">${val ? val : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>${afterText}
+              </div>
+            </div>
+            <button type="button" onclick="speakText('${fullSentence}')" title="朗讀完整句子" class="shrink-0 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl px-2.5 py-1 text-base cursor-pointer">
+              🔊
+            </button>
+          </div>
+          ${feedbackHtml}
+        `;
+        qList.appendChild(li);
+      });
+
+      const banner = document.getElementById('partResultBanner');
+      if (isChecked) {
+        let correct = 0;
+        part.questions.forEach((q, idx) => {
+          if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+        });
+        const total = part.questions.length;
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById('resultEmoji').textContent = pct === 100 ? '🏆' : (pct >= 80 ? '🎉' : '💪');
+        document.getElementById('resultHeading').textContent = `Part ${part.partNumber} 批改完成！`;
+        document.getElementById('resultScoreText').textContent = `${pct} 分`;
+        document.getElementById('resultDetailText').textContent = `答對 ${correct} / ${total} 題（正確率 ${pct}%）`;
+        const nextBtn = document.getElementById('nextPartBtn');
+        nextBtn.textContent = (currentTab < PARTS_DATA.length - 1) ? `前往 Part ${currentTab + 2} ➔` : '查看總解答 ➔';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function handleSlotClick(idx) {
+      if (checkedState[currentTab]) return;
+      const answers = userAnswers[currentTab];
+      if (selectedWord) {
+        answers[idx] = selectedWord;
+        selectedWord = null;
+      } else if (answers[idx]) {
+        answers[idx] = null;
+      }
+      renderQuiz();
+    }
+
+    function checkCurrentPart() {
+      checkedState[currentTab] = true;
+      selectedWord = null;
+      const part = PARTS_DATA[currentTab];
+      const answers = userAnswers[currentTab];
+      let correct = 0;
+      part.questions.forEach((q, idx) => {
+        if (normalizeWord(answers[idx]) === normalizeWord(q.answer)) correct++;
+      });
+      if (correct === part.questions.length) {
+        AudioFX.success();
+        Confetti.fire(80);
+      } else if (correct >= Math.ceil(part.questions.length * 0.6)) {
+        AudioFX.success();
+        Confetti.fire(35);
+      } else {
+        AudioFX.error();
+      }
+      renderAll();
+      document.getElementById('partResultBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetCurrentPart() {
+      userAnswers[currentTab] = Array(PARTS_DATA[currentTab].questions.length).fill(null);
+      checkedState[currentTab] = false;
+      selectedWord = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToNextPart() {
+      if (currentTab < PARTS_DATA.length - 1) {
+        currentTab++;
+      } else {
+        currentTab = 'KEY';
+      }
+      selectedWord = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAnswerKey() {
+      const grid = document.getElementById('answerKeyGrid');
+      grid.innerHTML = '';
+      PARTS_DATA.forEach(part => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-4';
+        const items = part.questions.map((q, idx) => `
+          <li class="flex items-baseline gap-2">
+            <span class="font-semibold text-slate-500 w-6 text-right">${idx + 1}.</span>
+            <span class="font-black" style="color:#3730a3;">${q.answer}</span>
+            <span class="text-slate-500 text-sm">(${q.zh})</span>
+          </li>
+        `).join('');
+        card.innerHTML = `
+          <h3 class="text-lg font-black text-slate-900 border-b border-slate-200 pb-2 mb-3">Part ${part.partNumber}</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-base">${items}</ol>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderScoreHeader();
+      if (currentTab === 'KEY') {
+        document.getElementById('quizSection').classList.add('hidden');
+        document.getElementById('answerKeySection').classList.remove('hidden');
+        renderAnswerKey();
+      } else {
+        document.getElementById('quizSection').classList.remove('hidden');
+        document.getElementById('answerKeySection').classList.add('hidden');
+        renderQuiz();
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
